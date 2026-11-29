@@ -50,7 +50,7 @@ export default function ConexaoEmDestaque() {
           onClick={onToggleFavorito}
           aria-label={favorito ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
           aria-pressed={favorito}
-          className={`p-2 rounded-lg hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-blue-light ${
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-blue-light ${
             favorito ? 'text-cosmic-gold' : 'text-neutral-400 hover:text-cosmic-gold'
           }`}
         >
