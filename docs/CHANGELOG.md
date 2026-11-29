@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-11-29: favoritar nas Conexões e Lista/Agrupado com alvo de toque de 44px
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** item pendente do PR #87: o botão de favoritar de `/conexoes` (36px) e os botões Lista/Agrupado das relações de santo (36px) ficavam abaixo dos 44px adotados no projeto.
+- **Solução:** `h-11 w-11` no favoritar de `ConexaoEmDestaque` e `min-h-[44px]` nos botões de `RelacionamentosSanto`.
+- **Benefício:** menos toques errados no celular.
+- **Arquivos:** `components/conexoes/ConexaoEmDestaque.js`, `components/RelacionamentosSanto.js`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 40/40; `npm run lint` 0 erros (18 avisos preexistentes); `npm run build` ok. Playwright (iPhone 13, build de produção): favoritar em `/conexoes` 44×44; Lista 44px e Agrupado 44px em `/santos/sao-francisco-de-assis`.
+- **Limitações:** só essas duas rotas foram medidas; sem captura visual comparada nem leitor de tela; `npm ci` falha porque o `package-lock.json` está fora de sincronia (usei `npm install` e descartei a mudança no lock). Resta o zoom do Leaflet (30px).
+
 ## 2026-11-28: botões e filtros com alvo de toque de 44px no celular
 
 - **PR:** [#87](https://github.com/edubriguenti/amigosdoceu/pull/87)
