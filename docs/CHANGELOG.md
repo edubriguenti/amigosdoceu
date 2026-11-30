@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-11-30: Santo André Apóstolo cadastrado e ligado à festa de 30/11
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** hoje (30/11) é a festa de Santo André, Apóstolo, mas a celebração não tinha santo ligado: o bloco "Hoje", "Santos do Dia" e o calendário não levavam a nenhuma página.
+- **Solução:** entrada `santo-andre-apostolo` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["santo-andre-apostolo"]` na celebração de 30/11 e relação "Primeiro chamado por Jesus" com `cristo:chamado-apostolos` em `data/relacoes.json`.
+- **Benefício:** no dia da festa a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `data/relacoes.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 40/40; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px, build de produção): página do santo com chip "Festa" e conexão; busca "andre" o encontra; calendário em `?dia=2026-11-30` mostra a celebração com link; sem rolagem horizontal nem erro de página.
+- **Limitações:** sem imagem; relação irmão de São Pedro não registrada (não há tipo "irmão" em `santos.relacionamentos`); sem captura comparada nem leitor de tela.
+
 ## 2026-11-29: favoritar nas Conexões e Lista/Agrupado com alvo de toque de 44px
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

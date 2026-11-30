@@ -721,7 +721,7 @@
       "tipo": "Festa",
       "descricao": "Irmão de São Pedro e primeiro chamado por Jesus",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["santo-andre-apostolo"]
     }
   },
   "dezembro": {
