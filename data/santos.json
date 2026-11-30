@@ -549,5 +549,30 @@
     "doutorIgreja": false,
     "popularidade": 65,
     "relacionamentos": []
+  },
+  {
+    "nome": "Santo André Apóstolo",
+    "slug": "santo-andre-apostolo",
+    "imagem": null,
+    "descricao": "André era pescador em Betsaida, na Galileia, e irmão de Simão Pedro. Segundo o Evangelho de João, foi discípulo de João Batista e, ao ouvi-lo apontar Jesus como o Cordeiro de Deus, seguiu o Mestre e passou com ele aquele dia; em seguida levou o irmão a Jesus, dizendo: \"Encontramos o Messias\". Por isso a tradição o chama de Protoclético, o primeiro chamado. Os Evangelhos o mostram também na multiplicação dos pães, quando apresenta o menino com cinco pães e dois peixes, e levando a Jesus os gregos que queriam vê-lo. Segundo a tradição antiga, pregou o Evangelho em regiões ao redor do Mar Negro e na Grécia, e foi crucificado em Patras, numa cruz em forma de X, hoje chamada cruz de Santo André. É padroeiro da Escócia, da Rússia e do Patriarcado Ecumênico de Constantinopla. A Igreja celebra sua festa em 30 de novembro.",
+    "oracao": "Santo André, primeiro a seguir Jesus e a levar outros até ele, ensinai-nos a responder sem demora ao chamado do Senhor e a conduzir nossos irmãos ao encontro de Cristo. Dai-nos a vossa generosidade com o pouco que temos e a vossa fidelidade até a cruz. Amém.",
+    "tags": [
+      "Apóstolo",
+      "Mártir",
+      "Pescador"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "~60",
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Escócia",
+      "Pescadores"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 70,
+    "relacionamentos": []
   }
 ]
