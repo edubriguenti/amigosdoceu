@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-01: São Francisco Xavier cadastrado e ligado à memória de 03/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a memória de São Francisco Xavier (03/12) era a próxima do calendário sem santo ligado; no dia, o bloco "Hoje", "Santos do Dia" e o "Conhecer" não levariam a nenhuma página.
+- **Solução:** entrada `sao-francisco-xavier` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["sao-francisco-xavier"]` na celebração de 03/12.
+- **Benefício:** em 03/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 40/40; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (iPhone 13 e 1280px, build de produção): `/santos/sao-francisco-xavier` com h1 e chip "Festa: 3 de dezembro", `/busca?q=xavier` o encontra, `/calendario?dia=2026-12-03` linka a página; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** sem imagem; sem relações em `relacoes.json` (não há tipo em `santos.relacionamentos` para co-padroeiros das missões); texto biográfico a revisar; sem captura comparada nem leitor de tela.
+
 ## 2026-11-30: Santo André Apóstolo cadastrado e ligado à festa de 30/11
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

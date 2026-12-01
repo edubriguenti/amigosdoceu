@@ -574,5 +574,30 @@
     "doutorIgreja": false,
     "popularidade": 70,
     "relacionamentos": []
+  },
+  {
+    "nome": "São Francisco Xavier",
+    "slug": "sao-francisco-xavier",
+    "imagem": null,
+    "descricao": "Francisco Xavier nasceu por volta de 1506 no castelo de Javier, em Navarra, na Espanha. Estudando em Paris, conheceu Inácio de Loyola e foi um dos sete primeiros companheiros que, em 1534, fizeram votos em Montmartre e deram origem à Companhia de Jesus. Ordenado sacerdote em 1537, partiu de Lisboa em 1541 como missionário e chegou a Goa, na Índia, em 1542. Dali levou o Evangelho à costa da Pescaria, a Malaca e às Molucas e, em 1549, ao Japão, onde fundou as primeiras comunidades cristãs. Ensinava o catecismo às crianças, cuidava dos doentes e dos presos e escrevia cartas que despertaram na Europa o desejo de missão. Morreu em 3 de dezembro de 1552, na ilha de Sanchão, diante da costa da China, quando esperava entrar naquele país. Foi canonizado em 1622, no mesmo dia que Santo Inácio de Loyola, e em 1927 declarado, com Santa Teresinha do Menino Jesus, padroeiro universal das missões. A Igreja celebra sua memória em 3 de dezembro.",
+    "oracao": "São Francisco Xavier, que atravessastes mares para anunciar Jesus Cristo, acendei em nós o zelo pela salvação de todos. Ensinai-nos a levar o Evangelho com alegria, a servir os pobres e os doentes e a rezar pelos missionários espalhados pelo mundo. Que a nossa vida seja um testemunho do amor de Deus. Amém.",
+    "tags": [
+      "Missões",
+      "Evangelização",
+      "Jesuíta"
+    ],
+    "dataNascimento": "1506",
+    "dataFalecimento": "1552",
+    "dataCanonizacao": "1622",
+    "pais": "Espanha",
+    "ordemReligiosa": "Companhia de Jesus",
+    "padroeiro": [
+      "Missões",
+      "Missionários"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": false,
+    "popularidade": 75,
+    "relacionamentos": []
   }
 ]
