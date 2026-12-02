@@ -599,5 +599,36 @@
     "doutorIgreja": false,
     "popularidade": 75,
     "relacionamentos": []
+  },
+  {
+    "nome": "Santo Ambrósio",
+    "slug": "santo-ambrosio",
+    "imagem": null,
+    "descricao": "Ambrósio nasceu por volta de 339, em Tréveris, filho de um alto funcionário do Império Romano, e fez carreira como advogado e governador da região de Ligúria e Emília, com sede em Milão. Em 374, quando ainda era catecúmeno e mediava uma disputa na eleição do bispo da cidade, o povo o aclamou bispo. Foi batizado, ordenado e consagrado em 7 de dezembro daquele ano. Distribuiu seus bens aos pobres e dedicou-se ao estudo da Escritura e dos Padres gregos. Pregava com tanta força que, ouvindo-o em Milão, Agostinho se deixou conduzir à fé e foi batizado por ele na Vigília Pascal de 387. Defendeu a liberdade da Igreja diante do poder imperial e combateu o arianismo. Compôs hinos que o povo cantava e que deram início ao canto litúrgico em latim no Ocidente. Morreu em Milão, em 4 de abril de 397. É um dos quatro grandes Doutores da Igreja do Ocidente e padroeiro de Milão. A Igreja celebra sua memória em 7 de dezembro, dia de sua ordenação episcopal.",
+    "oracao": "Santo Ambrósio, pastor zeloso e mestre da fé, que conduzistes Santo Agostinho ao Batismo e cantastes a glória de Deus em vossos hinos, alcançai-nos o amor pela Palavra de Deus e a coragem de defender a verdade com mansidão. Ensinai-nos a servir os pobres e a louvar o Senhor com o coração e com a voz. Amém.",
+    "tags": [
+      "Doutor da Igreja",
+      "Bispo",
+      "Hinos"
+    ],
+    "dataNascimento": "339",
+    "dataFalecimento": "397",
+    "dataCanonizacao": null,
+    "pais": "Itália",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Milão",
+      "Apicultores"
+    ],
+    "periodo": "Antiguidade Tardia",
+    "doutorIgreja": true,
+    "popularidade": 78,
+    "relacionamentos": [
+      {
+        "santoSlug": "santo-agostinho",
+        "tipo": "mentor",
+        "descricao": "Santo Ambrósio, bispo de Milão, pregou a Agostinho e o batizou na Vigília Pascal de 387"
+      }
+    ]
   }
 ]
