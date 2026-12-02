@@ -102,6 +102,7 @@ desses dados.
 
 ### 2.1 Calendário
 0. [x] Santos já cadastrados sem festa ligados ao calendário (São Sebastião 20/01, Dom Bosco 31/01, Cátedra de São Pedro 22/02, Santa Rita 22/05, São Bento 11/07) e removida a Santa Catarina duplicada em 25/03, que escondia a Anunciação.
+0q. [x] 02/12/2026: Santo Ambrósio cadastrado e ligado à memória de 07/12 (sem imagem ainda). Próximos dias sem santo ligado: 08/12 (Imaculada Conceição, solenidade mariana sem santo nem igreja; avaliar campo `aparicoes` na celebração, ligando a Lourdes), 13/12 (Santa Luzia), 14/12 (São João da Cruz). 24/11 (Santo André Dung-Lac) segue sem santo.
 0p. [x] 01/12/2026: São Francisco Xavier cadastrado e ligado à memória de 03/12 (sem imagem ainda). Próximos dias sem santo ligado: 07/12 (Santo Ambrósio), 13/12 (Santa Luzia), 14/12 (São João da Cruz). 24/11 (Santo André Dung-Lac) segue sem santo.
 0o. [x] 30/11/2026: Santo André Apóstolo cadastrado e ligado à festa de 30/11 (sem imagem ainda). Próximos dias sem santo ligado: 03/12 (São Francisco Xavier), 07/12 (Santo Ambrósio), 13/12 (Santa Luzia), 14/12 (São João da Cruz). 24/11 (Santo André Dung-Lac) segue sem santo.
 0n. [x] 22/11/2026: `/calendario` abre qualquer dia (dia comum mostra painel com atalho para a próxima celebração). Falta painel para tempos litúrgicos móveis. Próximo santo a cadastrar: 24/11 (Santo André Dung-Lac). Candidato de testes: `lib/jornada.js`, `lib/peregrinacoesRegras.js`.

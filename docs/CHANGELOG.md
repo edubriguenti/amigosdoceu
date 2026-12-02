@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-02: Santo Ambrósio cadastrado e ligado à memória de 07/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** no Chromium (build de produção) `/busca?q=ambrosio` devolvia só o item "Calendário" e a celebração de 07/12 não levava a página nenhuma; era a próxima do calendário sem santo ligado.
+- **Solução:** entrada `santo-ambrosio` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["santo-ambrosio"]` na celebração de 07/12 e relação `mentor` → `santo-agostinho` registrada só em Ambrósio (a página de Agostinho mostra o inverso).
+- **Benefício:** em 07/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca; Agostinho passa a apontar para quem o batizou.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 40/40; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px e 1280px, build de produção): `/santos/santo-ambrosio` com h1 e chip "Festa", `/busca?q=ambrosio` e `/calendario?dia=2026-12-07` linkam a página, `/santos/santo-agostinho` mostra a relação; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** sem imagem; texto biográfico a revisar; sem captura comparada nem leitor de tela. Observado, não corrigido: `/santos-do-dia` não atinge `networkidle` neste ambiente (requisições a hosts externos bloqueados), sem impacto visível.
+
 ## 2026-12-01: São Francisco Xavier cadastrado e ligado à memória de 03/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
