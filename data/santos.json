@@ -630,5 +630,30 @@
         "descricao": "Santo Ambrósio, bispo de Milão, pregou a Agostinho e o batizou na Vigília Pascal de 387"
       }
     ]
+  },
+  {
+    "nome": "Santa Luzia",
+    "slug": "santa-luzia",
+    "imagem": null,
+    "descricao": "Luzia nasceu em Siracusa, na Sicília, por volta do ano 283, em uma família cristã. Segundo a tradição, consagrou a virgindade a Cristo e distribuiu seus bens aos pobres. Foi denunciada como cristã durante a perseguição do imperador Diocleciano e morreu mártir em Siracusa, por volta de 304. Seu culto se espalhou cedo por toda a Igreja: seu nome consta no Cânon Romano da Missa. O nome Luzia vem de lux, luz, e por isso ela é invocada pela saúde dos olhos e é padroeira dos cegos e dos oculistas. A Igreja celebra sua memória em 13 de dezembro.",
+    "oracao": "Santa Luzia, virgem e mártir, que preferistes a morte a renegar Cristo, luz do mundo, alcançai-nos a graça de ver com os olhos da fé. Protegei a nossa vista e a de todos os que sofrem dos olhos; amparai os cegos e guiai-nos sempre para a luz do Senhor. Amém.",
+    "tags": [
+      "Mártir",
+      "Virgem",
+      "Visão"
+    ],
+    "dataNascimento": "283",
+    "dataFalecimento": "304",
+    "dataCanonizacao": null,
+    "pais": "Itália",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Cegos",
+      "Oculistas",
+      "Siracusa"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 85
   }
 ]
