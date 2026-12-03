@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-03: Santa Luzia cadastrada e ligada à memória de 13/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a memória de Santa Luzia (13/12), uma das mais populares do calendário, era a próxima sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma.
+- **Solução:** entrada `santa-luzia` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["santa-luzia"]` na celebração de 13/12.
+- **Benefício:** em 13/12 a home, Santos do Dia e o calendário levam à página dela; entra no Álbum Sagrado e na busca.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 40/40; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok (a primeira tentativa falhou ao buscar a fonte do Google, a segunda passou). Playwright (iPhone 13 e 1280px, build de produção): `/santos/santa-luzia` com h1 e chip "Festa", `/calendario?dia=2026-12-13` e `/busca?q=luzia` linkam a página; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** sem imagem; texto biográfico a revisar; sem relações em `relacoes.json`; sem captura comparada nem leitor de tela. Próximas memórias sem santo: 14/12 São João da Cruz, 26/12 Santo Estêvão, 27/12 São João Evangelista.
+
 ## 2026-12-02: Santo Ambrósio cadastrado e ligado à memória de 07/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
