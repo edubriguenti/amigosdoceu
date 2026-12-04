@@ -85,7 +85,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
   - Core: `nome`, `slug`, `imagem`, `local`, `data`, `historia`
   - Location: `latitude`, `longitude`, `linkGoogleMaps`, `tags[]`
 
-- **`calendario-liturgico.json`** - Liturgical calendar with daily celebrations (optional `igrejas: [slug]` links a celebration to churches when there is no saint, e.g. Dedicação de Latrão — feeds the "Conhecer" button on the home, Santos do Dia and the calendar panel; `santos: [slug]` links a celebration to saints — feeds Santos do Dia, the home "Hoje" block, the daily sticker and the saint's "Festa" chip)
+- **`calendario-liturgico.json`** - Liturgical calendar with daily celebrations (optional `aparicoes: [slug]` links a Marian celebration to apparitions (e.g. 08/12 → Lourdes; destination priority santo > igreja > aparição, see `hrefCelebracao()` in `lib/calendarioLink.js`); optional `igrejas: [slug]` links a celebration to churches when there is no saint, e.g. Dedicação de Latrão — feeds the "Conhecer" button on the home, Santos do Dia and the calendar panel; `santos: [slug]` links a celebration to saints — feeds Santos do Dia, the home "Hoje" block, the daily sticker and the saint's "Festa" chip)
 
 - **`data/peregrinacoes/`** - Pilgrimage routes (see "Peregrinações" below): `rotas.json` (route sheets), `<slug>.json` (stages, editorial) and `<slug>.medidas.json` (**generated**, never hand-edit)
 

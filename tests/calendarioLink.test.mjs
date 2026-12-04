@@ -27,3 +27,12 @@ test('lerDiaDaQuery aceita 29 de fevereiro só em ano bissexto', () => {
   assert.equal(lerDiaDaQuery('2028-02-29').dia, 29)
   assert.equal(lerDiaDaQuery('2027-02-29'), null)
 })
+
+test('hrefCelebracao: santo > igreja > aparição > dia do calendário', async () => {
+  const { hrefCelebracao } = await import('../lib/calendarioLink.js')
+  const iso = '2026-12-08'
+  assert.equal(hrefCelebracao({ santoSlug: 's', igrejaSlug: 'i', aparicaoSlug: 'a', iso }), '/santos/s')
+  assert.equal(hrefCelebracao({ igrejaSlug: 'i', aparicaoSlug: 'a', iso }), '/igrejas/i')
+  assert.equal(hrefCelebracao({ aparicaoSlug: 'a', iso }), '/aparicoes/a')
+  assert.equal(hrefCelebracao({ santoSlug: null, igrejaSlug: null, aparicaoSlug: null, iso }), '/calendario?dia=2026-12-08')
+})

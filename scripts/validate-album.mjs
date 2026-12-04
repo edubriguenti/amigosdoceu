@@ -95,6 +95,7 @@ for (const [, mes, corpo] of brutoCalendario.matchAll(/"([a-zç]+)": \{([\s\S]*?
 // cadastrado deve ter ao menos uma festa (senão nunca aparece como santo do dia).
 const slugsNoCalendario = new Set()
 const slugsIgrejas = new Set(fontes.igrejas.map((i) => i.slug))
+const slugsAparicoes = new Set(fontes.aparicoes.map((a) => a.slug))
 Object.entries(fontes.calendario).forEach(([mes, dias]) =>
   Object.entries(dias).forEach(([dia, cel]) => {
     if (cel.oracao && !fontes.oracoes.some((o) => o.slug === cel.oracao)) {
@@ -102,6 +103,9 @@ Object.entries(fontes.calendario).forEach(([mes, dias]) =>
     }
     ;(cel.igrejas || []).forEach((slug) => {
       if (!slugsIgrejas.has(slug)) erros.push(`calendário ${dia}/${mes}: igreja inexistente "${slug}"`)
+    })
+    ;(cel.aparicoes || []).forEach((slug) => {
+      if (!slugsAparicoes.has(slug)) erros.push(`calendário ${dia}/${mes}: aparição inexistente "${slug}"`)
     })
     ;(cel.santos || []).forEach((slug) => {
       slugsNoCalendario.add(slug)

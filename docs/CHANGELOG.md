@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-04: celebrações marianas ligadas às aparições (Imaculada Conceição → Lourdes)
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a solenidade da Imaculada Conceição (08/12) não levava a página nenhuma: sem santo nem igreja, o "Conhecer" da home caía em `/santos-do-dia` e o calendário não oferecia link. Aparecida (12/10) e Guadalupe (12/12) só linkavam a basílica, não a aparição.
+- **Solução:** novo campo opcional `aparicoes: [slug]` nas celebrações do calendário, tratado como `igrejas` (`aparicoesDaCelebracao` em `lib/hoje.js`; botões em Hoje, Santos do Dia, "próximas celebrações" e painel do calendário). Prioridade do destino: santo > igreja > aparição, centralizada em `hrefCelebracao()` (`lib/calendarioLink.js`), que substitui três ternários repetidos. 08/12 → Lourdes (a "Imaculada Conceição" da fala de Bernadette); 12/10 → Aparecida; 12/12 → Guadalupe. `validate:album` passa a checar os slugs.
+- **Benefício:** em 08/12 a home, Santos do Dia e o calendário levam à aparição; as duas festas marianas que já tinham basílica ganham também o link da aparição.
+- **Arquivos:** `data/calendario-liturgico.json`, `lib/hoje.js`, `lib/calendarioLink.js`, `components/HojeNoCeu.js`, `components/CalendarioMensal.js`, `pages/santos-do-dia.js`, `scripts/validate-album.mjs`, `tests/calendarioLink.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album` e `validate:relacoes` sem erros; `npm run build` ok (o lint não pegou um import removido por engano em `santos-do-dia`; o build pegou e foi corrigido). Playwright (390px e 1280px, build de produção): `/calendario?dia=2026-12-08|2026-10-12|2026-12-12` mostram "Conhecer a aparição →" (44px) para a aparição certa; o clique abre `/aparicoes/nossa-senhora-de-lourdes`; "próximas celebrações" de `/santos-do-dia` linka Lourdes; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** o bloco "Hoje" da home em 08/12 não foi exercitado no navegador (a janela de dias vem do servidor; hoje é 04/12), só o calendário e as "próximas"; sem captura comparada nem leitor de tela. Outras festas marianas sem link (ex.: 21/11 Apresentação, 11/02 Lourdes) não foram tocadas.
+
 ## 2026-12-03: Santa Luzia cadastrada e ligada à memória de 13/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

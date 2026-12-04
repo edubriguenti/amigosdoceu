@@ -584,7 +584,8 @@
       "descricao": "Padroeira do Brasil, venerada no Santuário Nacional de Aparecida (SP)",
       "cor": "branco",
       "santos": [],
-      "igrejas": ["basilica-aparecida"]
+      "igrejas": ["basilica-aparecida"],
+      "aparicoes": ["nossa-senhora-aparecida"]
     },
     "15": {
       "nome": "Santa Teresa de Ávila",
@@ -744,7 +745,8 @@
       "tipo": "Solenidade",
       "descricao": "Nossa Senhora concebida sem pecado original",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "aparicoes": ["nossa-senhora-de-lourdes"]
     },
     "12": {
       "nome": "Nossa Senhora de Guadalupe",
@@ -752,7 +754,8 @@
       "descricao": "Padroeira das Américas",
       "cor": "branco",
       "santos": [],
-      "igrejas": ["basilica-guadalupe"]
+      "igrejas": ["basilica-guadalupe"],
+      "aparicoes": ["nossa-senhora-de-guadalupe"]
     },
     "13": {
       "nome": "Santa Luzia",
