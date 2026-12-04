@@ -292,6 +292,19 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
                 ))}
               </div>
             )}
+            {celebracaoSelecionada.aparicoes?.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                {celebracaoSelecionada.aparicoes.map(slug => (
+                  <Link
+                    key={slug}
+                    href={`/aparicoes/${slug}`}
+                    className="inline-flex items-center min-h-11 text-sm text-blue-800 font-medium hover:underline"
+                  >
+                    Conhecer a aparição →
+                  </Link>
+                ))}
+              </div>
+            )}
             {celebracaoSelecionada.igrejas?.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                 {celebracaoSelecionada.igrejas.map(slug => (
