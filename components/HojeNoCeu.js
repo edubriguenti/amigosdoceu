@@ -36,10 +36,11 @@ function quando(emDias) {
   return emDias === 1 ? 'amanhã' : `em ${emDias} dias`
 }
 
-function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], proxima, onRezar }) {
+function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo = [], proxima, onRezar }) {
   const santo = santos[0]
   const igreja = igrejas[0]
   const aparicao = aparicoes[0]
+  const evento = cristo[0]
   return (
     <div className="p-6 flex flex-col">
       <h3 className={rotulo}>✨ Hoje na Igreja</h3>
@@ -80,7 +81,7 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], proxim
       )}
       <div className="mt-auto pt-5 flex flex-wrap gap-2">
         <Link
-          href={santo ? `/santos/${santo.slug}` : igreja ? `/igrejas/${igreja.slug}` : aparicao ? `/aparicoes/${aparicao.slug}` : '/santos-do-dia'}
+          href={santo ? `/santos/${santo.slug}` : igreja ? `/igrejas/${igreja.slug}` : aparicao ? `/aparicoes/${aparicao.slug}` : evento ? `/vida-de-cristo?evento=${evento.slug}` : '/santos-do-dia'}
           className={botaoSecundario}
         >
           Conhecer
@@ -223,7 +224,7 @@ export default function HojeNoCeu({ dias, hojeServidor }) {
           <p className="text-sm text-neutral-400 first-letter:uppercase">{dataPorExtenso(dia.data)}</p>
         </header>
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cosmic-border md:min-h-[17rem]">
-          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} proxima={dia.proxima} onRezar={abrirOracao} />
+          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} proxima={dia.proxima} onRezar={abrirOracao} />
           <FigurinhaDeHoje
             figurinha={dia.figurinha}
             ehSantoDoDia={dia.figurinhaEhSantoDoDia}

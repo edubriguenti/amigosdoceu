@@ -305,6 +305,19 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
                 ))}
               </div>
             )}
+            {celebracaoSelecionada.cristo?.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                {celebracaoSelecionada.cristo.map(slug => (
+                  <Link
+                    key={slug}
+                    href={`/vida-de-cristo?evento=${slug}`}
+                    className="inline-flex items-center min-h-11 text-sm text-blue-800 font-medium hover:underline"
+                  >
+                    Ver na Vida de Cristo →
+                  </Link>
+                ))}
+              </div>
+            )}
             {celebracaoSelecionada.igrejas?.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                 {celebracaoSelecionada.igrejas.map(slug => (

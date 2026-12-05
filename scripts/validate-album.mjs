@@ -96,6 +96,7 @@ for (const [, mes, corpo] of brutoCalendario.matchAll(/"([a-zç]+)": \{([\s\S]*?
 const slugsNoCalendario = new Set()
 const slugsIgrejas = new Set(fontes.igrejas.map((i) => i.slug))
 const slugsAparicoes = new Set(fontes.aparicoes.map((a) => a.slug))
+const slugsCristo = new Set(fontes.vidaCristo.map((v) => v.slug))
 Object.entries(fontes.calendario).forEach(([mes, dias]) =>
   Object.entries(dias).forEach(([dia, cel]) => {
     if (cel.oracao && !fontes.oracoes.some((o) => o.slug === cel.oracao)) {
@@ -106,6 +107,9 @@ Object.entries(fontes.calendario).forEach(([mes, dias]) =>
     })
     ;(cel.aparicoes || []).forEach((slug) => {
       if (!slugsAparicoes.has(slug)) erros.push(`calendário ${dia}/${mes}: aparição inexistente "${slug}"`)
+    })
+    ;(cel.cristo || []).forEach((slug) => {
+      if (!slugsCristo.has(slug)) erros.push(`calendário ${dia}/${mes}: evento da Vida de Cristo inexistente "${slug}"`)
     })
     ;(cel.santos || []).forEach((slug) => {
       slugsNoCalendario.add(slug)

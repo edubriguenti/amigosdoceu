@@ -34,5 +34,7 @@ test('hrefCelebracao: santo > igreja > aparição > dia do calendário', async (
   assert.equal(hrefCelebracao({ santoSlug: 's', igrejaSlug: 'i', aparicaoSlug: 'a', iso }), '/santos/s')
   assert.equal(hrefCelebracao({ igrejaSlug: 'i', aparicaoSlug: 'a', iso }), '/igrejas/i')
   assert.equal(hrefCelebracao({ aparicaoSlug: 'a', iso }), '/aparicoes/a')
+  assert.equal(hrefCelebracao({ aparicaoSlug: 'a', cristoSlug: 'c', iso }), '/aparicoes/a')
+  assert.equal(hrefCelebracao({ cristoSlug: 'nascimento', iso }), '/vida-de-cristo?evento=nascimento')
   assert.equal(hrefCelebracao({ santoSlug: null, igrejaSlug: null, aparicaoSlug: null, iso }), '/calendario?dia=2026-12-08')
 })

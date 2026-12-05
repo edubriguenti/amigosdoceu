@@ -19,7 +19,8 @@
       "tipo": "Solenidade",
       "descricao": "Manifestação de Jesus aos Reis Magos",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["adoracao-magos"]
     },
     "17": {
       "nome": "Santo Antão, Abade",
@@ -84,7 +85,8 @@
       "tipo": "Festa",
       "descricao": "Apresentação de Jesus no Templo",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["apresentacao-templo"]
     },
     "5": {
       "nome": "Santa Águeda, Virgem e Mártir",
@@ -142,7 +144,8 @@
       "tipo": "Solenidade",
       "descricao": "O Anjo Gabriel anuncia à Maria que ela será a Mãe de Deus",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["anunciacao"]
     }
   },
   "abril": {
@@ -223,7 +226,8 @@
       "tipo": "Festa",
       "descricao": "Maria visita sua prima Isabel e proclama o Magnificat",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["visitacao"]
     }
   },
   "junho": {
@@ -376,7 +380,8 @@
       "tipo": "Festa",
       "descricao": "Jesus se revela glorioso no monte a Pedro, Tiago e João",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["transfiguracao"]
     },
     "8": {
       "nome": "São Domingos de Gusmão",
@@ -490,7 +495,8 @@
       "tipo": "Festa",
       "descricao": "A Cruz de Cristo, sinal de salvação e de vitória",
       "cor": "vermelho",
-      "santos": []
+      "santos": [],
+      "cristo": ["crucificacao"]
     },
     "15": {
       "nome": "Nossa Senhora das Dores",
@@ -790,7 +796,8 @@
       "tipo": "Solenidade",
       "descricao": "Nascimento de Jesus",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "cristo": ["nascimento"]
     },
     "26": {
       "nome": "Santo Estêvão",
@@ -811,7 +818,8 @@
       "tipo": "Festa",
       "descricao": "Crianças mártires de Belém",
       "cor": "vermelho",
-      "santos": []
+      "santos": [],
+      "cristo": ["fuga-egito"]
     }
   }
 }
