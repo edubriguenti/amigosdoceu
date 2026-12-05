@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-05: festas do Senhor ligadas à Vida de Cristo (Natal → Nascimento)
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** o Natal (25/12) e outras solenidades e festas do Senhor não tinham santo, igreja nem aparição; o "Conhecer" da home caía em `/santos-do-dia` e o calendário não oferecia link. Apurado no calendário: Epifania, Apresentação, Anunciação, Visitação, Transfiguração, Exaltação da Santa Cruz, Natal e Santos Inocentes.
+- **Solução:** novo campo opcional `cristo: [slug]` nas celebrações (evento de `data/vida-cristo.json`), tratado como `aparicoes` (`cristoDaCelebracao` em `lib/hoje.js`; botões em Hoje, Santos do Dia, "próximas celebrações" e painel do calendário). Destino: `/vida-de-cristo?evento=<slug>`, última prioridade em `hrefCelebracao()` (santo > igreja > aparição > Vida de Cristo). Oito celebrações ligadas: 06/01 → adoracao-magos, 02/02 → apresentacao-templo, 25/03 → anunciacao, 31/05 → visitacao, 06/08 → transfiguracao, 14/09 → crucificacao, 25/12 → nascimento, 28/12 → fuga-egito. `validate:album` checa os slugs.
+- **Benefício:** no Natal e nas demais festas do Senhor, a home, Santos do Dia e o calendário levam ao evento correspondente da Vida de Cristo (que também cola a figurinha dele no Álbum).
+- **Arquivos:** `data/calendario-liturgico.json`, `lib/hoje.js`, `lib/calendarioLink.js`, `components/HojeNoCeu.js`, `components/CalendarioMensal.js`, `pages/santos-do-dia.js`, `scripts/validate-album.mjs`, `tests/calendarioLink.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album` e `validate:relacoes` sem erros; `npm run build` ok. Playwright (390px e 1280px, build de produção): `/calendario?dia=2026-12-25|2027-01-06|2026-12-28` mostram "Ver na Vida de Cristo →" (44px) com o href certo; o clique abre `/vida-de-cristo?evento=nascimento`; `/santos-do-dia` mostra os links nas próximas celebrações; sem rolagem horizontal e 0 erros de página. Varredura de 19 rotas nos dois tamanhos antes da mudança: sem rolagem horizontal; 500 só em imagens externas bloqueadas pelo proxy.
+- **Limitações:** o botão "Conhecer" do bloco Hoje e o "Ver na Vida de Cristo" do topo de Santos do Dia só aparecem no próprio dia (não exercitados no navegador; só o href é testado em unidade). Sem captura comparada nem leitor de tela. `package-lock.json` segue fora de sincronia (`npm ci` falha), não tocado. Sem link: 01/01 Mãe de Deus, 14/12 São João da Cruz, 26/12 Estêvão, 27/12 João Evangelista.
+
 ## 2026-12-04: celebrações marianas ligadas às aparições (Imaculada Conceição → Lourdes)
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

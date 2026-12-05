@@ -28,7 +28,7 @@ const botao =
 
 export default function SantosDoDia({ dias, hojeServidor, proximas }) {
   const dia = useDiaAtual(dias, hojeServidor)
-  const { celebracao, santos, igrejas, aparicoes, figurinha, oracao, proxima } = dia
+  const { celebracao, santos, igrejas, aparicoes, cristo, figurinha, oracao, proxima } = dia
   const santoPrincipal = santos[0]
 
   return (
@@ -94,6 +94,11 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
                 🌹 Ver aparição
               </Link>
             )}
+            {!santoPrincipal && !igrejas?.[0] && !aparicoes?.[0] && cristo?.[0] && (
+              <Link href={`/vida-de-cristo?evento=${cristo[0].slug}`} className={`${botao} bg-cosmic-surface-2 border border-cosmic-border hover:border-cosmic-gold/60`}>
+                ✝️ Ver na Vida de Cristo
+              </Link>
+            )}
             {figurinha && (
               <Link href={figurinha.href} className={`${botao} bg-cosmic-surface-2 border border-cosmic-border hover:border-cosmic-gold/60`}>
                 🃏 Ver no Álbum
@@ -155,6 +160,10 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
                     ) : prox.aparicoes?.[0] ? (
                       <Link href={`/aparicoes/${prox.aparicoes[0].slug}`} className="inline-flex items-center min-h-11 text-sm text-cosmic-blue-light hover:underline">
                         Ver aparição →
+                      </Link>
+                    ) : prox.cristo?.[0] ? (
+                      <Link href={`/vida-de-cristo?evento=${prox.cristo[0].slug}`} className="inline-flex items-center min-h-11 text-sm text-cosmic-blue-light hover:underline">
+                        Ver na Vida de Cristo →
                       </Link>
                     ) : (
                       <Link href={hrefDiaCalendario(prox.iso)} className="inline-flex items-center min-h-11 text-sm text-cosmic-blue-light hover:underline">
