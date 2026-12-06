@@ -102,6 +102,7 @@ desses dados.
 
 ### 2.1 Calendário
 0. [x] Santos já cadastrados sem festa ligados ao calendário (São Sebastião 20/01, Dom Bosco 31/01, Cátedra de São Pedro 22/02, Santa Rita 22/05, São Bento 11/07) e removida a Santa Catarina duplicada em 25/03, que escondia a Anunciação.
+0u. [x] 06/12/2026: São João da Cruz cadastrado e ligado à memória de 14/12 (sem imagem ainda). Próximos dias sem santo ligado: 26/12 (Santo Estêvão), 27/12 (São João Evangelista), 01/01 (Mãe de Deus).
 0t. [x] 05/12/2026: campo `cristo` nas celebrações do calendário; Natal (25/12), Epifania, Apresentação, Anunciação, Visitação, Transfiguração, Exaltação da Santa Cruz e Santos Inocentes ligados a eventos da Vida de Cristo. Próximos dias sem link: 14/12 (São João da Cruz), 26/12 (Santo Estêvão), 27/12 (São João Evangelista), 01/01 (Mãe de Deus).
 0s. [x] 04/12/2026: campo `aparicoes` nas celebrações do calendário; 08/12 (Imaculada Conceição) → Lourdes, 12/10 → Aparecida, 12/12 → Guadalupe. Próximos dias sem santo ligado: 14/12 (São João da Cruz), 26/12 (Santo Estêvão), 27/12 (São João Evangelista).
 0r. [x] 03/12/2026: Santa Luzia cadastrada e ligada à memória de 13/12 (sem imagem ainda). Próximos dias sem santo ligado: 08/12 (Imaculada Conceição; avaliar campo `aparicoes` na celebração), 14/12 (São João da Cruz), 26/12 (Santo Estêvão), 27/12 (São João Evangelista). 24/11 (Santo André Dung-Lac) segue sem santo.

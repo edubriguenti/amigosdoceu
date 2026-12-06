@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-06: São João da Cruz cadastrado e ligado à memória de 14/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a memória de São João da Cruz (14/12), Doutor da Igreja, era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma. Varredura de 16 rotas (390px e 1280px) antes da mudança: sem rolagem horizontal e 0 erros de página.
+- **Solução:** entrada `sao-joao-da-cruz` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["sao-joao-da-cruz"]` na celebração de 14/12 e relação `mesmaOrdem` com `santa-teresa-de-avila` registrada só nele (a página de Teresa mostra o inverso).
+- **Benefício:** em 14/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca; Santa Teresa passa a apontar para o co-reformador do Carmelo.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px e 1280px, build de produção): `/santos/sao-joao-da-cruz` com h1 e chip "Festa: 14 de dezembro", `/busca?q=joao da cruz` e `/calendario?dia=2026-12-14` linkam a página, `/santos/santa-teresa-de-avila` mostra a relação; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** sem imagem; texto biográfico e oração a revisar; sem captura comparada nem leitor de tela. `package-lock.json` segue fora de sincronia (`npm install` o altera; revertido, não tocado). Próximas memórias sem santo: 26/12 Santo Estêvão, 27/12 São João Evangelista.
+
 ## 2026-12-05: festas do Senhor ligadas à Vida de Cristo (Natal → Nascimento)
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

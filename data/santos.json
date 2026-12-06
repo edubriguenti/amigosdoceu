@@ -655,5 +655,36 @@
     "periodo": "Antiguidade",
     "doutorIgreja": false,
     "popularidade": 85
+  },
+  {
+    "nome": "São João da Cruz",
+    "slug": "sao-joao-da-cruz",
+    "imagem": null,
+    "descricao": "Juan de Yepes nasceu em Fontiveros, na Espanha, em 1542, de uma família pobre. Entrou na Ordem do Carmo e, encorajado por Santa Teresa de Ávila, foi o primeiro frade a abraçar a reforma dos Carmelitas Descalços, em 1568. Por isso foi preso pelos próprios irmãos em Toledo, em 1577; depois de cerca de nove meses no cárcere, fugiu e continuou a reforma. Místico e poeta, deixou obras que estão entre as mais altas da literatura espanhola e da espiritualidade cristã, como a Subida do Monte Carmelo, a Noite Escura, o Cântico Espiritual e a Chama Viva de Amor, que falam da união da alma com Deus. Morreu em Úbeda, na noite de 14 de dezembro de 1591. Foi canonizado em 1726 e proclamado Doutor da Igreja em 1926. A Igreja celebra sua memória em 14 de dezembro.",
+    "oracao": "São João da Cruz, que buscastes a Deus na noite da fé e O encontrastes no amor, ensinai-nos a confiar quando não vemos o caminho. Libertai o nosso coração de tudo o que nos afasta do Senhor e conduzi-nos à união com Cristo, único tesouro que não passa. Amém.",
+    "tags": [
+      "Doutor da Igreja",
+      "Mistico",
+      "Poeta"
+    ],
+    "dataNascimento": "1542",
+    "dataFalecimento": "1591",
+    "dataCanonizacao": "1726",
+    "pais": "Espanha",
+    "ordemReligiosa": "Carmelitas",
+    "padroeiro": [
+      "Místicos",
+      "Poetas da Espanha"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": true,
+    "popularidade": 88,
+    "relacionamentos": [
+      {
+        "santoSlug": "santa-teresa-de-avila",
+        "tipo": "mesmaOrdem",
+        "descricao": "Reformaram juntos o Carmelo: Santa Teresa o convidou a ser o primeiro frade da reforma dos Carmelitas Descalços, em 1568"
+      }
+    ]
   }
 ]
