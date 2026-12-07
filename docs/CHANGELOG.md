@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-07: Santo Estêvão cadastrado e ligado à festa de 26/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a festa de Santo Estêvão (26/12), primeiro mártir, era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma.
+- **Solução:** entrada `santo-estevao` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["santo-estevao"]` na celebração de 26/12.
+- **Benefício:** em 26/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px e 1280px, build de produção): `/santos/santo-estevao` com h1 e chip "Festa: 26 de dezembro", `/busca?q=estevao` e `/calendario?dia=2026-12-26` linkam a página; sem rolagem horizontal e 0 erros de página.
+- **Limitações:** sem imagem; texto biográfico e oração a revisar; sem relações registradas (Paulo ainda não tem página); sem captura comparada nem leitor de tela. Próximas memórias sem santo: 27/12 São João Evangelista, 01/01 Mãe de Deus.
+
 ## 2026-12-06: São João da Cruz cadastrado e ligado à memória de 14/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

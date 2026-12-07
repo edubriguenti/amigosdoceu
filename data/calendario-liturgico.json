@@ -804,7 +804,7 @@
       "tipo": "Festa",
       "descricao": "O primeiro mártir da Igreja",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["santo-estevao"]
     },
     "27": {
       "nome": "São João, Apóstolo e Evangelista",
