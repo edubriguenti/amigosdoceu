@@ -686,5 +686,29 @@
         "descricao": "Reformaram juntos o Carmelo: Santa Teresa o convidou a ser o primeiro frade da reforma dos Carmelitas Descalços, em 1568"
       }
     ]
+  },
+  {
+    "nome": "Santo Estêvão",
+    "slug": "santo-estevao",
+    "imagem": null,
+    "descricao": "Estêvão foi um dos sete homens \"cheios do Espírito Santo e de sabedoria\" escolhidos pelos apóstolos, em Jerusalém, para o serviço das mesas e o cuidado das viúvas; por isso a Igreja o venera como o primeiro diácono. Os Atos dos Apóstolos o descrevem como homem de fé, cheio de graça e de poder, que fazia prodígios entre o povo. Acusado diante do Sinédrio, falou longamente sobre a história da salvação e, ao final, disse ver os céus abertos e o Filho do Homem à direita de Deus. Foi levado para fora da cidade e apedrejado, por volta do ano 36. Enquanto morria, rezou como o Senhor na cruz: \"Senhor Jesus, recebe o meu espírito\" e \"Senhor, não lhes imputes este pecado\". Entre os presentes estava um jovem chamado Saulo, o futuro apóstolo Paulo. É o primeiro mártir cristão, e seu nome, que em grego significa \"coroa\", deu origem à tradição de celebrá-lo logo depois do Natal. A Igreja celebra sua festa em 26 de dezembro.",
+    "oracao": "Santo Estêvão, primeiro mártir de Cristo, que vos mantivestes firme na fé e perdoastes os que vos feriam, obtende-nos a coragem de testemunhar o Evangelho e um coração capaz de perdoar. Que, como vós, tenhamos os olhos fixos em Jesus e entreguemos a Ele a nossa vida. Amém.",
+    "tags": [
+      "Mártir",
+      "Diácono",
+      "Protomártir"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "36",
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Diáconos",
+      "Pedreiros"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 75
   }
 ]
