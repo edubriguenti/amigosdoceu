@@ -710,5 +710,30 @@
     "periodo": "Antiguidade",
     "doutorIgreja": false,
     "popularidade": 75
+  },
+  {
+    "nome": "São João Evangelista",
+    "slug": "sao-joao-evangelista",
+    "imagem": null,
+    "descricao": "João, filho de Zebedeu e irmão de Tiago, era pescador na Galileia quando Jesus o chamou, junto com o irmão, à beira do lago. Tornou-se um dos Doze e, com Pedro e Tiago, esteve presente na Transfiguração. A tradição o identifica com o \"discípulo amado\": o que se reclinou no peito de Jesus na Última Ceia e foi o único dos apóstolos a permanecer ao pé da cruz, onde Jesus lhe confiou Maria como mãe. Depois de Pentecostes, trabalhou ao lado de Pedro em Jerusalém e, segundo a tradição, estabeleceu-se em Éfeso. É reconhecido como autor do quarto Evangelho, de três cartas e, segundo a tradição, do Apocalipse, escrito durante o exílio na ilha de Patmos. Seus escritos falam da Palavra que se fez carne e do mandamento do amor: \"Deus é amor\". Morreu em idade avançada, por volta do ano 100, e é o único apóstolo que a tradição não registra como mártir. A Igreja celebra sua festa em 27 de dezembro.",
+    "oracao": "São João, apóstolo e evangelista, discípulo amado do Senhor, que repousastes sobre o seu coração e permanecestes fiel ao pé da cruz, ensinai-nos a permanecer em Jesus e a amar como Ele amou. Alcançai-nos a graça de acolher Maria em nossa casa e de viver o mandamento do amor. Amém.",
+    "tags": [
+      "Apóstolo",
+      "Evangelista",
+      "Escritor"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "100",
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Teólogos",
+      "Escritores",
+      "Editores"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 85
   }
 ]

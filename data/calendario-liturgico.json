@@ -811,7 +811,7 @@
       "tipo": "Festa",
       "descricao": "O discípulo amado, autor do quarto Evangelho",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-joao-evangelista"]
     },
     "28": {
       "nome": "Santos Inocentes",
