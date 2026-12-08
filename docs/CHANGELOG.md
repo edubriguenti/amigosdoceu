@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-08: São João Evangelista cadastrado e ligado à festa de 27/12
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a festa de São João, Apóstolo e Evangelista (27/12) era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma. Varredura de 11 rotas (390px) antes da mudança: sem rolagem horizontal e 0 erros de página; só o `/mapa` com 6 imagens externas bloqueadas pelo proxy.
+- **Solução:** entrada `sao-joao-evangelista` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["sao-joao-evangelista"]` na celebração de 27/12.
+- **Benefício:** em 27/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px e 1280px, build de produção): `/santos/sao-joao-evangelista` com h1 e chip "Festa", `/busca?q=joao evangelista` e `/calendario?dia=2026-12-27` linkam a página; sem rolagem horizontal e 0 erros de página. (Uma primeira checagem deu 404 porque um servidor antigo ocupava a porta; refeita com o build novo.)
+- **Limitações:** sem imagem; texto biográfico e oração a revisar; sem relações registradas (Maria, Pedro e Tiago sem relação direta cadastrada); sem captura comparada nem leitor de tela. Próximo sem santo: 01/01 Mãe de Deus.
+
 ## 2026-12-07: Santo Estêvão cadastrado e ligado à festa de 26/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
