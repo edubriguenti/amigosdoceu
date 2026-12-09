@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-09: "Próxima celebração" do bloco Hoje com alvo de toque de 44px
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** em dias sem celebração, o link da "Próxima celebração" (ex.: Nossa Senhora de Guadalupe) no bloco "Hoje" da home era um link em linha de 17px de altura, abaixo do mínimo de 44px dos demais alvos do fluxo diário. Varredura de 21 rotas em 390px antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`; esse era o único alvo pequeno de conteúdo na home (os demais: link "Pular para conteúdo", e o zoom do Leaflet no `/mapa`, já conhecido).
+- **Solução:** a linha vira duas: texto "Próxima celebração, em N dias (data) · tipo" e, abaixo, o link com `min-h-[44px]` e seta "→".
+- **Benefício:** acertar o link no celular deixa de depender de precisão; o destino segue o de `hrefCelebracao()`.
+- **Arquivos:** `components/HojeNoCeu.js`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `npm run build` ok. Playwright (build de produção, 390px e 1280px): link com 44px de altura, href `/igrejas/basilica-guadalupe`, sem rolagem horizontal; captura em 390px conferida. (Um servidor antigo ocupava a porta e a primeira medição ainda deu 17px; refeita após matá-lo.)
+- **Limitações:** só aparece em dias sem celebração; sem teste automatizado de componente (o projeto só testa lógica pura); sem leitor de tela. O "Conhecer" desse estado continua levando a `/santos-do-dia`, não à próxima celebração. Próxima oportunidade de conteúdo: 01/01 Mãe de Deus sem link.
+
 ## 2026-12-08: São João Evangelista cadastrado e ligado à festa de 27/12
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

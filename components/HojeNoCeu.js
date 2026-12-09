@@ -66,16 +66,17 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo
             Nenhuma celebração especial no calendário hoje. É um bom dia para conhecer um santo novo.
           </p>
           {proxima && (
-            <p className="mt-3 text-sm text-neutral-300 leading-relaxed">
-              Próxima celebração, {quando(proxima.emDias)} ({proxima.data}):{' '}
+            <div className="mt-3 text-sm text-neutral-300 leading-relaxed">
+              <p>
+                Próxima celebração, {quando(proxima.emDias)} ({proxima.data}) · {proxima.tipo}
+              </p>
               <Link
                 href={hrefCelebracao(proxima)}
-                className="text-cosmic-blue-light hover:underline"
+                className="inline-flex min-h-[44px] items-center text-cosmic-blue-light hover:underline"
               >
-                {proxima.nome}
-              </Link>{' '}
-              · {proxima.tipo}
-            </p>
+                {proxima.nome} →
+              </Link>
+            </div>
           )}
         </>
       )}
