@@ -5,7 +5,8 @@
       "tipo": "Solenidade",
       "descricao": "Solenidade de Santa Maria, Mãe de Deus",
       "cor": "branco",
-      "santos": []
+      "santos": [],
+      "igrejas": ["santa-maria-maggiore"]
     },
     "2": {
       "nome": "Santos Basílio Magno e Gregório Nazianzeno",
@@ -374,6 +375,14 @@
       "descricao": "O Cura d'Ars, padroeiro dos párocos",
       "cor": "branco",
       "santos": []
+    },
+    "5": {
+      "nome": "Dedicação da Basílica de Santa Maria Maior",
+      "tipo": "Memória",
+      "descricao": "A primeira grande igreja dedicada a Nossa Senhora em Roma",
+      "cor": "branco",
+      "santos": [],
+      "igrejas": ["santa-maria-maggiore"]
     },
     "6": {
       "nome": "Transfiguração do Senhor",
