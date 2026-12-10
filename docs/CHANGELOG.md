@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-10: Mãe de Deus (01/01) ligada à Santa Maria Maggiore; nova memória de 05/08
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a Solenidade de Santa Maria, Mãe de Deus (01/01) era a próxima solenidade do calendário sem nenhum link: no dia, o "Conhecer" da home e o painel do calendário não levariam a página nenhuma. Varredura de 17 rotas (390px e 1280px, build de produção) antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`; único alvo pequeno de conteúdo foi o link "Pular para conteúdo" (oculto até o foco) e, no desktop, os links do cabeçalho da home (36px).
+- **Solução:** `"igrejas": ["santa-maria-maggiore"]` na celebração de 01/01 (a basílica mariana mais antiga de Roma, erguida logo após o Concílio de Éfeso, que proclamou Maria Mãe de Deus) e nova memória em 05/08, "Dedicação da Basílica de Santa Maria Maior", ligada à mesma igreja. Só dados; nenhum código alterado.
+- **Benefício:** em 01/01 e 05/08 a home, Santos do Dia, o calendário e a busca levam à página da basílica.
+- **Arquivos:** `data/calendario-liturgico.json`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album` sem erros; `npm run build` ok. Playwright (390px e 1280px): `/calendario?dia=2027-01-01` e `2027-08-05` mostram "Conhecer a igreja →" (44px) com href `/igrejas/santa-maria-maggiore`; o clique abre a página (h1 "Basílica de Santa Maria Maggiore", 0 erros); `/busca?q=maria maior` acha a basílica; sem rolagem horizontal. (Um servidor antigo ocupava a porta e a primeira checagem não viu a mudança; refeita após encerrá-lo.)
+- **Limitações:** a descrição da igreja não menciona o vínculo com Éfeso (texto não alterado); o bloco "Hoje" em 01/01 não foi exercitado (a janela de dias vem do servidor); sem captura comparada nem leitor de tela. Restam solenidades/festas sem link, entre elas 25/01 Conversão de São Paulo, 15/08 Assunção, 08/09 Natividade de Maria, 01/11 Todos os Santos e festas de apóstolos/evangelistas.
+
 ## 2026-12-09: "Próxima celebração" do bloco Hoje com alvo de toque de 44px
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
