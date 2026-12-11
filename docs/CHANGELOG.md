@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-11: São Paulo Apóstolo cadastrado e ligado a 25/01 e 29/06
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** o apóstolo Paulo não tinha página: a festa da Conversão (25/01) estava sem link e a solenidade de 29/06 (São Pedro e São Paulo) levava só a Pedro. Varredura de 17 rotas (390px e 1280px, build de produção) antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`.
+- **Solução:** entrada `sao-paulo-apostolo` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), relação `contemporaneo` com `sao-pedro` registrada só nele, e `santos` ligado nas celebrações de 25/01 e 29/06. Nenhum código alterado.
+- **Benefício:** nesses dias a home, Santos do Dia, o calendário e a busca levam à página de Paulo; entra no Álbum Sagrado; a página de Pedro passa a apontar para ele.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 41/41; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (390px e 1280px): `/calendario?dia=2027-01-25` e `2027-06-29` mostram o link para `/santos/sao-paulo-apostolo` (44px), a página tem h1 e "Festa", a busca por "paulo apostolo" acha o santo, `/santos/sao-pedro` linka Paulo; sem rolagem horizontal e 0 erros de página. (Uma primeira checagem de 29/06 falhou porque meu primeiro edit atingiu 22/02 por engano; corrigido e refeito. Servidor antigo na porta também precisou ser encerrado.)
+- **Limitações:** sem imagem; texto biográfico e oração a revisar; Paulo não tem relações com Estêvão, Barnabé etc. (sem página); sem captura comparada nem leitor de tela.
+
 ## 2026-12-10: Mãe de Deus (01/01) ligada à Santa Maria Maggiore; nova memória de 05/08
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

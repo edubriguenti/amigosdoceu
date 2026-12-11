@@ -102,6 +102,7 @@ desses dados.
 
 ### 2.1 Calendário
 0. [x] Santos já cadastrados sem festa ligados ao calendário (São Sebastião 20/01, Dom Bosco 31/01, Cátedra de São Pedro 22/02, Santa Rita 22/05, São Bento 11/07) e removida a Santa Catarina duplicada em 25/03, que escondia a Anunciação.
+0y. [x] 11/12/2026: São Paulo Apóstolo cadastrado e ligado à Conversão (25/01) e a São Pedro e São Paulo (29/06); sem imagem ainda. Próximas lacunas: 02/01 Basílio e Gregório Nazianzeno, 17/01 Santo Antão, 25/04 São Marcos, 15/08 Assunção, 08/09 Natividade de Maria, 01/11 Todos os Santos.
 0x. [x] 10/12/2026: Mãe de Deus (01/01) ligada à basílica de Santa Maria Maggiore e nova memória de 05/08 (Dedicação de Santa Maria Maior) com o mesmo link. Próximas solenidades/festas sem link: 25/01 Conversão de São Paulo, 25/04 São Marcos, 15/08 Assunção, 08/09 Natividade de Maria, 01/11 Todos os Santos.
 0w. [x] 08/12/2026: São João Evangelista cadastrado e ligado à festa de 27/12 (sem imagem ainda). Próximo dia sem santo ligado: 01/01 (Mãe de Deus; avaliar `aparicoes`/`cristo` em vez de santo).
 0v. [x] 07/12/2026: Santo Estêvão cadastrado e ligado à festa de 26/12 (sem imagem ainda). Próximos dias sem santo ligado: 27/12 (São João Evangelista), 01/01 (Mãe de Deus).

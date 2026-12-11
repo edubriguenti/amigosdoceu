@@ -735,5 +735,37 @@
     "periodo": "Antiguidade",
     "doutorIgreja": false,
     "popularidade": 85
+  },
+  {
+    "nome": "São Paulo Apóstolo",
+    "slug": "sao-paulo-apostolo",
+    "imagem": null,
+    "descricao": "Saulo nasceu em Tarso, na Cilícia, era cidadão romano e fariseu formado aos pés de Gamaliel. Perseguiu os primeiros cristãos e consentiu na morte de Estêvão, até que, a caminho de Damasco, o Senhor ressuscitado lhe apareceu e o chamou (At 9). Batizado, passou a se chamar Paulo e tornou-se o grande apóstolo dos gentios: fundou comunidades em Antioquia, na Ásia Menor, na Macedônia e na Grécia em três viagens missionárias, enfrentando prisões, naufrágios e açoites. Suas cartas aos romanos, coríntios, gálatas, efésios, filipenses, tessalonicenses e outros compõem boa parte do Novo Testamento e ensinam que somos salvos pela graça, mediante a fé em Cristo. Levado preso a Roma, foi martirizado por volta do ano 67, decapitado, segundo a tradição, sob Nero. Seu túmulo está sob a Basílica de São Paulo Fora dos Muros. A Igreja celebra a sua conversão em 25 de janeiro e, junto com São Pedro, a solenidade de 29 de junho.",
+    "oracao": "São Paulo, apóstolo dos gentios, que de perseguidor vos tornastes servo fiel de Cristo, rogai por nós. Alcançai-nos a graça da conversão contínua e o ardor missionário para anunciar o Evangelho a todos. Que possamos dizer como vós: \"Já não sou eu que vivo, é Cristo que vive em mim\". Amém.",
+    "tags": [
+      "Apóstolo",
+      "Missionário",
+      "Escritor"
+    ],
+    "dataNascimento": "~5",
+    "dataFalecimento": "~67",
+    "dataCanonizacao": "Pré-Congregação",
+    "pais": "Turquia",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Missionários",
+      "Teólogos",
+      "Escritores"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 94,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-pedro",
+        "tipo": "contemporaneo",
+        "descricao": "Apóstolos contemporâneos: Paulo subiu a Jerusalém para conhecer Pedro (Gl 1,18) e, segundo a tradição, ambos morreram mártires em Roma sob Nero"
+      }
+    ]
   }
 ]

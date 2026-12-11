@@ -56,7 +56,7 @@
       "tipo": "Festa",
       "descricao": "Conversão do Apóstolo Paulo",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-paulo-apostolo"]
     },
     "26": {
       "nome": "Santos Timóteo e Tito, Bispos",
@@ -293,7 +293,7 @@
       "tipo": "Solenidade",
       "descricao": "Apóstolos e colunas da Igreja",
       "cor": "vermelho",
-      "santos": ["sao-pedro"]
+      "santos": ["sao-pedro", "sao-paulo-apostolo"]
     }
   },
   "julho": {
