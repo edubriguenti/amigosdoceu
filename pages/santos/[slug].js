@@ -123,9 +123,10 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
               <ImagemSagrada
                   src={saint.imagem}
                   icone="✨"
+                  inteira
                   alt={`Imagem de ${saint.nome}${saint.periodo ? ' — ' + saint.periodo : ''}`}
                   sizes="(max-width: 768px) 100vw, 1024px"
-                  className="object-cover"
+                  className="object-contain"
                   priority
                 />
               <div className="absolute top-4 right-4 z-10">

@@ -10,9 +10,10 @@ export default function SaintCard({ saint }) {
           <ImagemSagrada
               src={saint.imagem}
               icone="✨"
+              inteira
               alt={`Imagem de ${saint.nome}${saint.periodo ? ' — ' + saint.periodo : ''}`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transform group-hover:scale-105 transition"
+              className="object-contain transform group-hover:scale-105 transition"
             />
         </div>
         <div className="mt-3">
