@@ -7,7 +7,8 @@ export default function SearchResults({
   onSortChange,
   sortOptions,
   children,
-  emptyMessage = "Nenhum resultado encontrado"
+  emptyMessage = "Nenhum resultado encontrado",
+  onClear
 }) {
   return (
     <div className="space-y-6">
@@ -85,6 +86,15 @@ export default function SearchResults({
           <p className="text-sm text-gray-500">
             Tente ajustar sua busca ou limpar os filtros
           </p>
+          {onClear && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="mt-6 min-h-[44px] px-5 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              Limpar busca e filtros
+            </button>
+          )}
         </motion.div>
       )}
     </div>

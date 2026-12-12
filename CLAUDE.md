@@ -100,7 +100,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 
 ### Routing Structure
 - `/` - Modernized home: search field (`BuscaHome`, GET form to `/busca?q=` — the home has no header, so this is its only way into the global search) + "Hoje" block (`HojeNoCeu`: celebration, prayer of the day prayed in place via `OracaoDoDiaModal`, daily sticker unlocked by that prayer, "Continuar minha jornada →") + 4 large hero buttons + "Explore também" grid. ISR (`revalidate: 3600`). **Renders without the global header** (`<Layout hideHeader fullBleed>`).
-- `/santos` - Saints gallery with search/filter
+- `/santos` - Saints gallery with category chips (`lib/santosCategorias.js`), search and filters; state lives in the URL (`?q=`, `?categoria=<id>`)
 - `/santos/[slug]` - Individual saint detail page
 - `/igrejas` - Churches gallery with search/filter
 - `/igrejas/[slug]` - Individual church detail page
@@ -167,6 +167,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 - `filterSaints()` / `filterChurches()` - Multi-criteria filtering (countries, tags, periods, orders, architectural styles)
 - `sortSaints()` / `sortChurches()` - Sorting by name, date, popularity, capacity
 - `getUniqueValues()` - Extracts unique filter options from data
+
+**`lib/santosCategorias.js`** - Pure quick categories for `/santos` (`CATEGORIAS`, `filtrarPorCategoria`, `contarPorCategoria`, `lerCategoriaDaQuery`, `opcoesDeTags`). Derived from existing saint fields (tags compared without accents), so new saints join automatically. Tested in `tests/santosCategorias.test.mjs` (a test fails if a category has no saint).
 
 **`lib/busca.js`** - Global search (`/busca`), pure logic: `montarIndice({ santos, oracoes, novenas, aparicoes, igrejas, vidaCristo, conexoes, peregrinacoes, celebracoes, secoes })` builds the index in `getStaticProps`. `secoes` = `SECOES_BUSCA` (section pages such as `/rosario`, `/calendario`, `/album-sagrado`, with synonyms like "terço"; tie-break first); `celebracoes` = `celebracoesDoCalendario(calendario)` (fixed-date celebrations; the item has `diaMes` and no year, so always render its link with `hrefResultado(item, diaLocal())`, which points to the next occurrence via `proximaOcorrencia()` in `lib/calendarioLink.js`). `SUGESTOES_BUSCA` are the empty-state chips (a test fails if one returns nothing). Normalized title/text are computed in the browser, not shipped, to keep the page data under Next's 128 kB warning; `buscar(indice, consulta)` ranks it (title start > title > other fields); `buscarAproximado(indice, consulta)` is the typo-tolerant fallback (edit distance ≤ 1–2 per word), used by `/busca` only when the exact search returns nothing. Pilgrimage routes add three kinds of items: the route, each stage (by its towns) and each stop without its own page, the last two deep-linking to `?etapa=<n>`. `destaque` breaks ties (route first, stops last). Tested in `tests/busca.test.mjs`.
 

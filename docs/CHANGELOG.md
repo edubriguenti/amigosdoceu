@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-12: /santos com categorias rápidas, busca/categoria na URL e filtro de tags sem duplicatas
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** com 34 santos, `/santos` abria com um parágrafo longo e um painel de filtros fechado; ao abrir, uma parede de ~60 checkboxes de tags com grafias duplicadas ("Mistica"/"Mística"). Não havia atalho para "Mártires", "Doutores" etc.; `?q=` era ignorado (o link da busca global não filtrava); o estado vazio não tinha ação. Medido em 390px e 1280px (build de produção): sem rolagem horizontal e 0 erros de página antes da mudança.
+- **Solução:** `lib/santosCategorias.js` (lógica pura) deriva 7 categorias dos campos existentes (Apóstolos, Mártires, Doutores da Igreja, Papas, Místicos, Ordens religiosas, Brasil), então santo novo entra sozinho; `components/santos/CategoriasSantos.js` (chips com contagem, `aria-pressed`, 44px, rolagem horizontal no celular, chip ativo centralizado); `pages/santos/index.js` lê e grava `?q=` e `?categoria=` (link compartilhável, sem histórico por tecla, id inválido ignorado); texto de abertura reduzido; estado vazio com "Limpar busca e filtros" (`SearchResults` ganhou `onClear` opcional); `filterSaints` compara tags sem acento e o filtro lista cada tag uma vez. `package-lock.json` regenerado: `npm ci` voltava a falhar (item aberto desde 2026-11-12).
+- **Benefício:** chegar a "mártires" ou "doutores" é um toque; a página é compartilhável por link; o estado vazio tem saída; o filtro de tags fica coerente.
+- **Arquivos:** `lib/santosCategorias.js`, `lib/searchUtils.js`, `components/santos/CategoriasSantos.js`, `components/SearchResults.js`, `pages/santos/index.js`, `tests/santosCategorias.test.mjs`, `package-lock.json`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 50/50 (9 novos, incluindo dados reais: nenhuma categoria vazia, contagem confere, sem tag duplicada por acento); `npm run lint` 0 erros (18 avisos preexistentes); `npm run build` ok; `npm ci --dry-run` ok. Playwright (390px e 1280px): clicar em Mártires dá 7 santos e `?categoria=martires`; recarregar mantém; `?q=teresa&categoria=doutores` dá 2; `?categoria=xyz` ignorada (34); busca sem resultado + "Limpar" volta a 34; filtro de tag "Mística" dá 3; chips com 44px; sem rolagem horizontal; `/igrejas`, `/` sem regressão; 0 erros de página. Capturas conferidas em 390px.
+- **Limitações:** as imagens do Wikimedia respondem 500 neste ambiente (proxy), então os cards aparecem sem foto nas capturas; no primeiro render a lista mostra todos e só então aplica `?q`/`?categoria` (pequeno salto); categorias por tag não cobrem "Mulheres" (não há campo de gênero); `/igrejas` não ganhou o mesmo tratamento; sem leitor de tela. Em testes anteriores um servidor antigo na porta serviu o build velho: encerrado por nome antes de medir.
+
 ## 2026-12-11: São Paulo Apóstolo cadastrado e ligado a 25/01 e 29/06
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

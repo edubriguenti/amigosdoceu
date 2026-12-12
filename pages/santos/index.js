@@ -5,11 +5,25 @@ import SearchBar from '../../components/SearchBar'
 import FilterPanel from '../../components/FilterPanel'
 import SearchResults from '../../components/SearchResults'
 import { useSearch } from '../../hooks/useSearch'
+import CategoriasSantos from '../../components/santos/CategoriasSantos'
 import { getUniqueValues } from '../../lib/searchUtils'
+import {
+  contarPorCategoria,
+  filtrarPorCategoria,
+  lerCategoriaDaQuery,
+  opcoesDeTags
+} from '../../lib/santosCategorias'
+import { useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/router'
 import saints from '../../data/santos.json'
 import { motion } from 'framer-motion'
 
+const CATEGORIAS_COM_TOTAL = contarPorCategoria(saints)
+
 export default function SantosPage() {
+  const router = useRouter()
+  const [categoria, setCategoria] = useState(null)
+  const [pronto, setPronto] = useState(false)
   const {
     query,
     setQuery,
@@ -17,11 +31,43 @@ export default function SantosPage() {
     updateFilter,
     sortBy,
     setSortBy,
-    results,
-    count,
+    results: resultadosBusca,
     clearFilters,
     hasActiveFilters
   } = useSearch(saints, 'saints');
+
+  // A categoria é um filtro a mais: aplicada sobre o resultado de busca + filtros.
+  const results = useMemo(
+    () => filtrarPorCategoria(resultadosBusca, categoria),
+    [resultadosBusca, categoria]
+  )
+  const count = results.length
+
+  // Lê ?q= e ?categoria= uma vez, quando o roteador está pronto (link compartilhável).
+  useEffect(() => {
+    if (!router.isReady || pronto) return
+    const q = router.query.q
+    if (typeof q === 'string' && q.trim()) setQuery(q)
+    setCategoria(lerCategoriaDaQuery(router.query.categoria))
+    setPronto(true)
+  }, [router.isReady, router.query, pronto, setQuery])
+
+  // Mantém a URL em sincronia sem criar histórico a cada tecla.
+  useEffect(() => {
+    if (!pronto) return
+    const params = new URLSearchParams()
+    if (query.trim()) params.set('q', query.trim())
+    if (categoria) params.set('categoria', categoria)
+    const qs = params.toString()
+    router.replace(qs ? `/santos?${qs}` : '/santos', undefined, { shallow: true, scroll: false })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, categoria, pronto])
+
+  const algumFiltro = hasActiveFilters || Boolean(categoria)
+  const limparTudo = () => {
+    clearFilters()
+    setCategoria(null)
+  }
 
   // Extrair valores únicos para os filtros
   const availableFilters = [
@@ -47,7 +93,7 @@ export default function SantosPage() {
       key: 'tags',
       label: 'Tags',
       type: 'checkbox',
-      options: getUniqueValues(saints, 'tags').filter(Boolean)
+      options: opcoesDeTags(saints)
     },
     {
       key: 'doutorIgreja',
@@ -75,13 +121,22 @@ export default function SantosPage() {
       />
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <section className="py-12">
-          <div className="max-w-3xl mb-8">
-            <h1 className="text-4xl font-serif mb-4">Santos</h1>
+          <div className="max-w-3xl mb-6">
+            <h1 className="text-4xl font-serif mb-3">Santos</h1>
             <p className="text-lg text-neutral-300">
-              Conheça as vidas inspiradoras dos santos — homens e mulheres que dedicaram suas vidas a Deus
-              e ao próximo. Cada história é um testemunho de fé, coragem e amor que continua a inspirar
-              milhões de pessoas ao redor do mundo.
+              {saints.length} homens e mulheres que dedicaram a vida a Deus e ao próximo.
+              Escolha uma categoria, busque por nome ou refine pelos filtros.
             </p>
+          </div>
+
+          {/* Categorias rápidas */}
+          <div className="mb-5">
+            <CategoriasSantos
+              categorias={CATEGORIAS_COM_TOTAL}
+              ativa={categoria}
+              onSelecionar={setCategoria}
+              total={saints.length}
+            />
           </div>
 
           {/* Barra de busca */}
@@ -100,8 +155,8 @@ export default function SantosPage() {
               onFilterChange={updateFilter}
               availableFilters={availableFilters}
               resultCount={count}
-              onClearFilters={clearFilters}
-              hasActiveFilters={hasActiveFilters}
+              onClearFilters={limparTudo}
+              hasActiveFilters={algumFiltro}
             />
           </div>
 
@@ -113,6 +168,7 @@ export default function SantosPage() {
             onSortChange={setSortBy}
             sortOptions={sortOptions}
             emptyMessage="Nenhum santo encontrado"
+            onClear={algumFiltro ? limparTudo : undefined}
           >
             <Gallery saints={results} />
           </SearchResults>
