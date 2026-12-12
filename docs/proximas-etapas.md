@@ -200,10 +200,10 @@ Branch sugerida: `improve/navegacao-mobile`
 - [x] Busca encontra celebrações e seções (2026-11-17): as 112 celebrações de data fixa (link para a próxima ocorrência em `/calendario?dia=`) e 16 páginas de seção ("rosário"/"terço" → `/rosario`, "álbum", "calendário", "mapa"); a sugestão "Páscoa", que dava 0 resultados, agora acha a Ressurreição. Restam: tempos e festas móveis (Advento, Quaresma, Páscoa, Pentecostes) não estão no calendário; busca no texto das orações; em "maria" a seção "Aparições marianas" vem antes da "Ave Maria" (o bônus de título conta substring, não início de palavra).
 - [x] Busca tolera erros de digitação (2026-11-20): `buscarAproximado` entra quando a busca exata não acha nada ("sao fransisco", "ressureição", "fatma"). Resta: "Você quis dizer…" e correção quando só parte dos termos erra.
 - [x] Favoritar nos cards (2026-11-18): ❤ visível em telas de toque (antes só com hover) e alvo de 44px. Resta: manter visível o ❤ de itens já favoritados no desktop; `/santos` ignora `?q=`.
-- [ ] `package-lock.json` fora de sincronia com o `package.json`: `npm ci` falha ("Missing: @emnapi/runtime… from lock file", visto em 2026-11-12); `npm install` funciona. Regenerar o lockfile num PR próprio.
+- [x] (2026-12-12: regenerado, `npm ci --dry-run` ok) `package-lock.json` fora de sincronia com o `package.json`: `npm ci` falha ("Missing: @emnapi/runtime… from lock file", visto em 2026-11-12); `npm install` funciona. Regenerar o lockfile num PR próprio.
 - [ ] Testes: `npm test` (runner nativo do Node, `tests/*.test.mjs`) cobre `lib/busca.js`, `lib/calendarioLink.js`, `lib/seoOracoes.js` e `lib/oracoesRezadas.js`. Próximos candidatos, todos lógica pura: `lib/jornada.js`, `lib/peregrinacoesRegras.js`.
 
-- Filtros e categorias de santos: apóstolos, mártires, doutores, papas, fundadores,
+- ✅ (2026-12-12, `/santos`: 7 categorias rápidas, `?q=`/`?categoria=` na URL, tags sem duplicatas; resta aplicar o mesmo em `/igrejas` e `/aparicoes`, filtro por padroeiro e "Mulheres") Filtros e categorias de santos: apóstolos, mártires, doutores, papas, fundadores,
   santos do Brasil, padroeiro de… (`lib/searchUtils.js` já tem a base).
 - Conexões da Bíblia como rede: passagem ↔ evento de Cristo ↔ santo ↔ igreja, usando o
   mesmo grafo de `lib/relacoesGrafo.js`, com os tipos novos `biblia:` e `trilha:`.
