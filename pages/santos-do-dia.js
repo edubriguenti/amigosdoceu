@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SeloTempo from '../components/SeloTempo'
 import Layout from '../components/Layout'
 import SEO from '../components/SEO'
 import SaintCard from '../components/SaintCard'
@@ -43,6 +44,7 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
         <header className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-serif mb-3">Santos do Dia</h1>
           <p className="text-lg text-neutral-300 first-letter:uppercase">{dataPorExtenso(dia.data)}</p>
+          <SeloTempo tempo={dia.tempo} className="justify-center mt-2" />
         </header>
 
         {/* Celebração do dia — um pequeno hub: conhecer, colecionar, rezar */}
@@ -57,6 +59,9 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
               </span>
               <h2 id="celebracao-hoje" className="text-3xl font-serif mb-3">{celebracao.nome}</h2>
               {celebracao.descricao && <p className="text-neutral-300">{celebracao.descricao}</p>}
+              {celebracao.cede && (
+                <p className="mt-3 text-sm text-neutral-400">Neste ano, {celebracao.cede.nome} cede lugar a esta celebração.</p>
+              )}
             </>
           ) : (
             <>
