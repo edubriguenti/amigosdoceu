@@ -222,3 +222,24 @@ test('dados reais: grafias erradas comuns acham o item certo; lixo continua sem 
   assert.ok(titulos('rozario').includes('Rosário'))
   assert.deepEqual(titulos('xyzabc'), [])
 })
+
+test('dados reais: datas móveis e tempos litúrgicos levam ao próximo dia no calendário', async () => {
+  const { itensMoveisParaBusca, TEMPOS_BUSCA } = await import('../lib/tempoLiturgico.js')
+  const indice = montarIndice({
+    santos: json('data/santos.json'), oracoes: json('data/oracoes.json'), novenas: json('data/novenas.json'),
+    aparicoes: json('data/aparicoes.json'), igrejas: json('data/igrejas.json'), vidaCristo: json('data/vida-cristo.json'),
+    conexoes: [], celebracoes: celebracoesDoCalendario(json('data/calendario-liturgico.json')),
+    moveis: itensMoveisParaBusca(), tempos: TEMPOS_BUSCA, secoes: SECOES_BUSCA,
+  })
+  assert.equal(new Set(indice.map((i) => i.id)).size, indice.length, 'ids únicos')
+  const primeiro = (q) => buscar(indice, q).find((r) => r.movel || r.tempo)
+  const hoje = '2026-12-13'
+  assert.equal(hrefResultado(primeiro('pentecostes'), hoje), '/calendario?dia=2027-05-16')
+  assert.equal(hrefResultado(primeiro('cinzas'), hoje), '/calendario?dia=2027-02-10')
+  assert.equal(hrefResultado(primeiro('corpus christi'), hoje), '/calendario?dia=2027-05-27')
+  // Já estamos no Advento: o tempo abre hoje. A Quaresma abre na Quarta-feira de Cinzas.
+  assert.equal(buscar(indice, 'advento')[0].tempo, 'advento')
+  assert.equal(hrefResultado(buscar(indice, 'advento')[0], hoje), '/calendario?dia=2026-12-13')
+  assert.equal(hrefResultado(primeiro('quaresma'), hoje), '/calendario?dia=2027-02-10')
+  assert.equal(hrefResultado(primeiro('semana santa'), hoje), '/calendario?dia=2027-03-21')
+})

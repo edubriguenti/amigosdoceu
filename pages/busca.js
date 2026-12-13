@@ -5,6 +5,7 @@ import Layout from '../components/Layout'
 import SEO from '../components/SEO'
 import { buscar, buscarAproximado, celebracoesDoCalendario, hrefResultado, montarIndice, SECOES_BUSCA, SUGESTOES_BUSCA, TIPOS_BUSCA } from '../lib/busca'
 import { diaLocal } from '../lib/datas'
+import { itensMoveisParaBusca, TEMPOS_BUSCA } from '../lib/tempoLiturgico'
 import santos from '../data/santos.json'
 import oracoes from '../data/oracoes.json'
 import novenas from '../data/novenas.json'
@@ -18,7 +19,7 @@ import { getRotasCompletas } from '../lib/peregrinacoesData'
 export async function getStaticProps() {
   const indice = montarIndice({
     santos, oracoes, novenas, aparicoes, igrejas, vidaCristo, conexoes: getAllConexoes(), peregrinacoes: getRotasCompletas(),
-    celebracoes: celebracoesDoCalendario(calendario), secoes: SECOES_BUSCA,
+    celebracoes: celebracoesDoCalendario(calendario), moveis: itensMoveisParaBusca(), tempos: TEMPOS_BUSCA, secoes: SECOES_BUSCA,
   })
   return { props: { indice } }
 }

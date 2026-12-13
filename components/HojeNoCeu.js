@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { FaceFigurinha, VersoFechado } from './album/Figurinha'
 import OracaoDoDiaModal from './OracaoDoDiaModal'
+import SeloTempo from './SeloTempo'
 import { useAlbum } from '../hooks/useAlbum'
 import { useOracoes } from '../hooks/useOracoes'
 import useDiaAtual from '../hooks/useDiaAtual'
@@ -57,6 +58,9 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo
           </p>
           {celebracao.descricao && (
             <p className="mt-3 text-sm text-neutral-400 leading-relaxed line-clamp-3">{celebracao.descricao}</p>
+          )}
+          {celebracao.cede && (
+            <p className="mt-2 text-xs text-neutral-400">Neste ano, {celebracao.cede.nome} cede lugar a esta celebração.</p>
           )}
         </>
       ) : (
@@ -223,6 +227,7 @@ export default function HojeNoCeu({ dias, hojeServidor }) {
             {ola || 'Hoje'}
           </h2>
           <p className="text-sm text-neutral-400 first-letter:uppercase">{dataPorExtenso(dia.data)}</p>
+          <SeloTempo tempo={dia.tempo} className="w-full mt-1" />
         </header>
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cosmic-border md:min-h-[17rem]">
           <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} proxima={dia.proxima} onRezar={abrirOracao} />

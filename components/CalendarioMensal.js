@@ -4,8 +4,14 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { hrefDiaCalendario, lerDiaDaQuery } from '../lib/calendarioLink'
 import { getCalendarioMes, getCelebracaoDoDia, getProximaCelebracaoApos, getSantosPorSlugs } from '../lib/calendarUtils'
+import { diaLocal } from '../lib/datas'
+import { tempoLiturgico } from '../lib/tempoLiturgico'
+import SeloTempo from './SeloTempo'
 
 const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+
+// Faixa do tempo litúrgico no pé de cada dia. O branco (Natal, Páscoa) vira dourado para aparecer no fundo claro.
+const FAIXA_TEMPO = { roxo: '#9333EA', rosa: '#EC4899', verde: '#16A34A', vermelho: '#DC2626', branco: '#D4A017' }
 
 export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = {}, rezarHrefs = {} }) {
   const hoje = new Date()
@@ -84,6 +90,7 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
     setDiaSelecionado(d.getDate())
   }
   const santosSelecionados = getSantosPorSlugs(celebracaoSelecionada?.santos)
+  const tempoSelecionado = diaSelecionado ? tempoLiturgico(diaLocal(new Date(ano, mes - 1, diaSelecionado))) : null
 
   // Criar array de dias do calendário
   const dias = []
@@ -97,6 +104,7 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
   for (let dia = 1; dia <= calendario.diasNoMes; dia++) {
     const data = new Date(ano, mes - 1, dia)
     const celebracao = getCelebracaoDoDia(data)
+    const tempo = tempoLiturgico(diaLocal(data))
     const ehHoje =
       dia === hoje.getDate() &&
       mes === hoje.getMonth() + 1 &&
@@ -106,9 +114,13 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
       dia,
       data,
       celebracao,
+      tempo,
       ehHoje
     })
   }
+
+  // Tempos litúrgicos que o mês atravessa, na ordem (ex.: "Tempo Comum · Tempo do Advento").
+  const temposDoMes = [...new Map(dias.filter(Boolean).map((d) => [d.tempo.id, d.tempo])).values()]
 
   // Função para determinar a cor de fundo baseada no tipo de celebração
   const getCorCelebracao = (tipo) => {
@@ -139,6 +151,14 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
 
         <div className="text-center">
           <h2 className="text-3xl font-serif">{calendario.mesNome} {ano}</h2>
+          <p className="mt-1 flex flex-wrap justify-center gap-x-3 text-sm text-neutral-300">
+            {temposDoMes.map((t) => (
+              <span key={t.id} className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: FAIXA_TEMPO[t.cor === 'rosa' ? 'roxo' : t.cor] }} aria-hidden="true" />
+                {t.nome}
+              </span>
+            ))}
+          </p>
           <button
             onClick={mesAtual}
             className="inline-flex items-center min-h-11 text-sm text-neutral-300 hover:text-white"
@@ -181,7 +201,7 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
               )
             }
 
-            const { dia, celebracao, ehHoje } = item
+            const { dia, celebracao, tempo, ehHoje } = item
 
             const selecionado = diaSelecionado === dia
             const classes = `aspect-square border-r border-b last:border-r-0 p-1 sm:p-2 relative overflow-hidden text-left ${
@@ -205,6 +225,11 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
                 {ehHoje && (
                   <div className="absolute top-1 right-1 w-2 h-2 bg-amber-500 rounded-full" />
                 )}
+                <div
+                  className="absolute inset-x-0 bottom-0 h-1"
+                  style={{ backgroundColor: FAIXA_TEMPO[tempo.cor] }}
+                  aria-hidden="true"
+                />
               </div>
             )
 
@@ -214,7 +239,7 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
                 type="button"
                 onClick={() => selecionarDia(selecionado ? null : dia)}
                 aria-pressed={selecionado}
-                aria-label={`${dia} de ${calendario.mesNome}: ${celebracao ? `${celebracao.nome}, ${celebracao.tipo}` : 'sem celebração'}`}
+                aria-label={`${dia} de ${calendario.mesNome}: ${celebracao ? `${celebracao.nome}, ${celebracao.tipo}` : 'sem celebração'}; ${tempo.rotulo}`}
                 className={`${classes} hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700`}
               >
                 {conteudo}
@@ -243,6 +268,14 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
           <span>Comemoração</span>
         </div>
       </div>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-300">
+        <span>Faixa do tempo:</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 h-1 rounded" style={{ backgroundColor: FAIXA_TEMPO.roxo }} aria-hidden="true" />Advento e Quaresma</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 h-1 rounded" style={{ backgroundColor: FAIXA_TEMPO.branco }} aria-hidden="true" />Natal e Páscoa</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 h-1 rounded" style={{ backgroundColor: FAIXA_TEMPO.verde }} aria-hidden="true" />Tempo Comum</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 h-1 rounded" style={{ backgroundColor: FAIXA_TEMPO.vermelho }} aria-hidden="true" />Paixão e Pentecostes</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 h-1 rounded" style={{ backgroundColor: FAIXA_TEMPO.rosa }} aria-hidden="true" />Gaudete e Laetare</span>
+      </div>
 
 
       {/* Detalhe do dia selecionado */}
@@ -253,7 +286,18 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
               {diaSelecionado} de {calendario.mesNome} · {celebracaoSelecionada.tipo}
             </div>
             <div className="text-lg font-semibold text-gray-900 mt-1">{celebracaoSelecionada.nome}</div>
+            <SeloTempo tempo={tempoSelecionado} claro className="mt-1" />
             <p className="text-sm text-gray-700 mt-1">{celebracaoSelecionada.descricao}</p>
+            {celebracaoSelecionada.cede && (
+              <p className="text-sm text-gray-700 mt-2">
+                Neste ano, {celebracaoSelecionada.cede.nome} ({celebracaoSelecionada.cede.tipo.toLowerCase()}) cede lugar a esta celebração.
+                {getSantosPorSlugs(celebracaoSelecionada.cede.santos).map((santo) => (
+                  <Link key={santo.slug} href={`/santos/${santo.slug}`} className="ml-2 inline-flex items-center min-h-11 text-blue-800 font-medium hover:underline">
+                    {santo.nome} →
+                  </Link>
+                ))}
+              </p>
+            )}
             {santosSelecionados.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                 {santosSelecionados.map(santo => (
@@ -334,8 +378,9 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
           </div>
         ) : diaSelecionado ? (
           <div className="p-4 rounded-lg border bg-white border-gray-200">
-            <div className="text-sm font-medium text-gray-700">{diaSelecionado} de {calendario.mesNome} · Dia comum</div>
-            <p className="text-sm text-gray-700 mt-1">Nenhuma celebração do calendário neste dia.</p>
+            <div className="text-sm font-medium text-gray-700">{diaSelecionado} de {calendario.mesNome}</div>
+            <SeloTempo tempo={tempoSelecionado} claro className="mt-1" />
+            <p className="text-sm text-gray-700 mt-1">Nenhuma celebração própria do calendário neste dia.</p>
             {proximaCelebracao && (
               <button
                 type="button"

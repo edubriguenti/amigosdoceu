@@ -24,7 +24,7 @@ Cada agente deve respeitar estritamente o ownership e as zonas proibidas definid
 - `npm run build` - Build for production
 - `npm start` - Start production server
 - `npm run lint` - ESLint (`eslint.config.mjs`, `next/core-web-vitals`). Must pass with **0 errors** before a PR.
-- `npm test` - Unit tests for pure logic in `lib/` (Node's built-in runner, `tests/*.test.mjs`, no extra dependency). Currently covers `lib/busca.js` (including a check of the real data: every empty-search suggestion has results), `lib/calendarioLink.js`, `lib/seoOracoes.js` and `lib/oracoesRezadas.js` (streak rules, idempotent registration, corrupt-data normalization) (plus a guard that every file in `pages/` uses `<SEO>`).
+- `npm test` - Unit tests for pure logic in `lib/` (Node's built-in runner, `tests/*.test.mjs`, no extra dependency). Currently covers `lib/busca.js` (including a check of the real data: every empty-search suggestion has results), `lib/calendarioLink.js`, `lib/tempoLiturgico.js` (Easter computus, seasons and week numbers 2000–2060, moveable feasts), `lib/seoOracoes.js` and `lib/oracoesRezadas.js` (streak rules, idempotent registration, corrupt-data normalization) (plus a guard that every file in `pages/` uses `<SEO>`).
 - `npm run validate:album` - Validate the Álbum Sagrado catalog (coverage, duplicates, rarities, images). Run after changing `data/album/album.json` or adding content.
 - `npm run validate:relacoes` - Validate the relations graph (`data/relacoes.json` + `santoRelacionado` + `santos.relacionamentos`): refs exist, no self-loops, no duplicates in either direction, no duplicating santo↔santo or derived relations; for `santos.relacionamentos`: known `tipo`, each pair on one saint only, `contemporaneo` only with overlapping lifespans. Run after changing any of those.
 - `npm run validate:peregrinacoes` - Validate the pilgrimage routes (`data/peregrinacoes/` + `public/rotas/`): contiguous numbered stages, refs exist, every stage has a prayer or meditation, generated track/GPX files present and in sync. Run after editing a route.
@@ -107,7 +107,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - `/aparicoes` - Marian apparitions gallery
 - `/aparicoes/[slug]` - Individual apparition detail page
 - `/santos-do-dia` - Saints celebrated today (ISR, server-rendered via `lib/hoje.js`)
-- `/calendario` - Full liturgical calendar view. Deep-link a day via `?dia=YYYY-MM-DD` (always build it with `hrefDiaCalendario()` from `lib/calendarioLink.js`); selecting a day keeps the URL in sync.
+- `/calendario` - Full liturgical calendar view (each day has a season colour bar; the day panel shows the season/week via `SeloTempo`). Deep-link a day via `?dia=YYYY-MM-DD` (always build it with `hrefDiaCalendario()` from `lib/calendarioLink.js`); selecting a day keeps the URL in sync.
 - `/mapa` - Map of sacred places in the antique-pilgrim-map style: churches, apparitions and the real pilgrimage tracks (each route also has a scallop-shell seal that opens its popup)
 - `/peregrinacoes`, `/peregrinacoes/[slug]` - **Peregrinações**: stage-by-stage itineraries for people who will actually walk (sticky map + scrolling stages). Deep-link a stage via `?etapa=<n>`. See "Peregrinações" below.
 - `/vida-de-cristo` - Visual timeline of Christ's life
@@ -177,6 +177,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 **`lib/calendarioLink.js`** - Pure, client-safe deep link to a calendar day: `hrefDiaCalendario(iso)` and `lerDiaDaQuery(valor)` (returns `null` for anything that is not a real `YYYY-MM-DD` date). Tested in `tests/calendarioLink.test.mjs`.
 
 **`lib/seoOracoes.js`** - Pure builders of `<SEO>` props for `/oracoes/[slug]`, `/novenas/[slug]` and `/rosario`: `seoOracao(oracao)`, `seoNovena(novena)`, `SEO_ROSARIO` (title, description ≤ 160 chars, canonical, keywords, `Article` + `BreadcrumbList` JSON-LD). Use as `<SEO {...seoOracao(oracao)} />`. Tested in `tests/seoOracoes.test.mjs`.
+
+**`lib/tempoLiturgico.js`** - Pure, client-safe liturgical seasons and moveable feasts (no JSON). `tempoLiturgico(iso)` → `{ id, nome, rotulo, semana, apelido, cor, falta }` (Advento, Natal, Tempo Comum with week numbers, Quaresma, Tríduo, Páscoa; rose on Gaudete/Laetare; `falta` = days to Christmas/Easter). `celebracaoMovel(iso)` → Cinzas, Ramos, Tríduo, Páscoa, Ascensão (Brazil: Sunday, Easter+42), Pentecostes, Trindade, Corpus Christi, Sagrado Coração, Cristo Rei, Sagrada Família, Batismo do Senhor etc. `getCelebracaoDoDia()` in `lib/calendarUtils.js` merges them with `prevalece()` (simplified precedence: a moveable celebration wins only with a stricter rank; the displaced fixed one is returned as `cede`, shown as "cede lugar"). Sundays do **not** replace saints' memorials (the Sunday shows in the season badge `components/SeloTempo.js`). No transfers of clashing solemnities. Search items for moveable feasts/seasons resolve their date on the client (`proximaDataMovel`, `proximoInicioDoTempo`). Tested in `tests/tempoLiturgico.test.mjs`.
 
 **`lib/datas.js`** - Civil dates as `YYYY-MM-DD`. `dataBrasil()` = date in São Paulo (the server/ISR "today"); `diaLocal()` = date in the user's environment. Client-safe (no JSON imports).
 
