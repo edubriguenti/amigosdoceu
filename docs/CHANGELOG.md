@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-14: datas do calendário brasileiro (Epifania no domingo) e transferência de solenidades
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** o site mostrava as solenidades sempre no dia do mês. No Brasil, a Epifania é celebrada no domingo entre 2 e 8 de janeiro: daqui a 20 dias o site diria "Epifania" na quarta-feira, 06/01/2027, quando as paróquias a celebram no domingo, 03/01. O mesmo com São Pedro e São Paulo (29/06/2026 é segunda; celebrada em 05/07), Assunção e Todos os Santos. As solenidades impedidas também não mudavam: em 2024 a Anunciação apareceria na Segunda-feira Santa (é celebrada em 08/04), e o Sagrado Coração de 2033, no mesmo dia que São João Batista (24/06), sumiria (empate de grau: a fixa vencia e escondia a móvel). O Batismo do Senhor caía no mesmo dia da Epifania quando ela é em 7/01 (2029). Item aberto em `docs/proximas-etapas.md` ("transferência de solenidades coincidentes, Epifania no domingo").
 - **Solução:** `lib/tempoLiturgico.js` ganha `transferenciasFixas(ano)`, `transferenciaNoDia(iso)`, `dataCelebradaDaFixa()` e `textoTransferencia()`; Epifania como âncora (domingo 2–8/01) e Batismo no domingo seguinte ou na segunda (Epifania em 7 ou 8/01), com a numeração do Tempo Comum ajustada. `getCelebracaoDoDia()` aplica as transferências: o dia de destino recebe a celebração (com santos, links e figurinha do dia) e a memória do dia cede lugar; o dia de origem mostra "Epifania do Senhor: neste ano, celebrada em domingo, 3 de janeiro" com link para o dia, na home (bloco Hoje), em Santos do Dia e no painel do `/calendario`. Na busca, "epifania" leva ao dia em que é celebrada de fato.
 - **Benefício:** as datas batem com as das paróquias no Brasil; nenhuma solenidade some por coincidência.
@@ -13,7 +13,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-13: tempo litúrgico e datas móveis (Advento, Quaresma, Páscoa, Pentecostes…)
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** o site só conhecia celebrações de data fixa. Hoje (13/12/2026, 3º Domingo do Advento, Gaudete) nada no site dizia que estamos no Advento; Páscoa, Cinzas, Ramos, Tríduo, Pentecostes, Corpus Christi e Cristo Rei não existiam no calendário nem na busca ("pentecostes" só achava a cena da Vida de Cristo; "advento" e "quaresma" não achavam nada). Item aberto em `docs/proximas-etapas.md` ("Falta painel para tempos litúrgicos móveis"). Varredura antes da mudança (390px e 1280px, build de produção): `/`, `/santos-do-dia`, `/calendario`, `/busca` sem rolagem horizontal e 0 erros de página.
 - **Solução:** `lib/tempoLiturgico.js` (lógica pura, sem JSON): cômputo da Páscoa, 1º Domingo do Advento, tempo do dia com semana e rótulo ("Segunda-feira da 3ª semana do Advento", "34º Domingo do Tempo Comum"), cor do dia (rosa no Gaudete e no Laetare), contagem até o Natal/Páscoa, e 17 celebrações móveis com cor, descrição e link para a Vida de Cristo. `getCelebracaoDoDia()` passa a incluí-las com precedência simplificada (a móvel só vence com grau mais alto; a fixa vencida aparece como "cede lugar"). UI: selo do tempo (`components/SeloTempo.js`) no bloco Hoje da home e em Santos do Dia; no `/calendario`, faixa colorida do tempo em cada dia, tempos do mês sob o título, legenda e o tempo/semana no painel do dia. Busca: datas móveis e tempos entram no índice e o link vai ao próximo dia em que caem.
 - **Benefício:** o usuário sabe em que tempo da Igreja está e quanto falta para o Natal ou a Páscoa; as maiores solenidades do ano passam a existir no calendário, na home (no dia), na busca e nas "próximas celebrações".
@@ -23,7 +23,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-12: /santos com categorias rápidas, busca/categoria na URL e filtro de tags sem duplicatas
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** com 34 santos, `/santos` abria com um parágrafo longo e um painel de filtros fechado; ao abrir, uma parede de ~60 checkboxes de tags com grafias duplicadas ("Mistica"/"Mística"). Não havia atalho para "Mártires", "Doutores" etc.; `?q=` era ignorado (o link da busca global não filtrava); o estado vazio não tinha ação. Medido em 390px e 1280px (build de produção): sem rolagem horizontal e 0 erros de página antes da mudança.
 - **Solução:** `lib/santosCategorias.js` (lógica pura) deriva 7 categorias dos campos existentes (Apóstolos, Mártires, Doutores da Igreja, Papas, Místicos, Ordens religiosas, Brasil), então santo novo entra sozinho; `components/santos/CategoriasSantos.js` (chips com contagem, `aria-pressed`, 44px, rolagem horizontal no celular, chip ativo centralizado); `pages/santos/index.js` lê e grava `?q=` e `?categoria=` (link compartilhável, sem histórico por tecla, id inválido ignorado); texto de abertura reduzido; estado vazio com "Limpar busca e filtros" (`SearchResults` ganhou `onClear` opcional); `filterSaints` compara tags sem acento e o filtro lista cada tag uma vez. `package-lock.json` regenerado: `npm ci` voltava a falhar (item aberto desde 2026-11-12).
 - **Benefício:** chegar a "mártires" ou "doutores" é um toque; a página é compartilhável por link; o estado vazio tem saída; o filtro de tags fica coerente.
@@ -33,7 +33,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-11: São Paulo Apóstolo cadastrado e ligado a 25/01 e 29/06
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** o apóstolo Paulo não tinha página: a festa da Conversão (25/01) estava sem link e a solenidade de 29/06 (São Pedro e São Paulo) levava só a Pedro. Varredura de 17 rotas (390px e 1280px, build de produção) antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`.
 - **Solução:** entrada `sao-paulo-apostolo` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), relação `contemporaneo` com `sao-pedro` registrada só nele, e `santos` ligado nas celebrações de 25/01 e 29/06. Nenhum código alterado.
 - **Benefício:** nesses dias a home, Santos do Dia, o calendário e a busca levam à página de Paulo; entra no Álbum Sagrado; a página de Pedro passa a apontar para ele.
@@ -43,7 +43,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-10: Mãe de Deus (01/01) ligada à Santa Maria Maggiore; nova memória de 05/08
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a Solenidade de Santa Maria, Mãe de Deus (01/01) era a próxima solenidade do calendário sem nenhum link: no dia, o "Conhecer" da home e o painel do calendário não levariam a página nenhuma. Varredura de 17 rotas (390px e 1280px, build de produção) antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`; único alvo pequeno de conteúdo foi o link "Pular para conteúdo" (oculto até o foco) e, no desktop, os links do cabeçalho da home (36px).
 - **Solução:** `"igrejas": ["santa-maria-maggiore"]` na celebração de 01/01 (a basílica mariana mais antiga de Roma, erguida logo após o Concílio de Éfeso, que proclamou Maria Mãe de Deus) e nova memória em 05/08, "Dedicação da Basílica de Santa Maria Maior", ligada à mesma igreja. Só dados; nenhum código alterado.
 - **Benefício:** em 01/01 e 05/08 a home, Santos do Dia, o calendário e a busca levam à página da basílica.
@@ -53,7 +53,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-09: "Próxima celebração" do bloco Hoje com alvo de toque de 44px
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** em dias sem celebração, o link da "Próxima celebração" (ex.: Nossa Senhora de Guadalupe) no bloco "Hoje" da home era um link em linha de 17px de altura, abaixo do mínimo de 44px dos demais alvos do fluxo diário. Varredura de 21 rotas em 390px antes da mudança: sem rolagem horizontal, 0 erros de página, 0 imagens sem `alt`; esse era o único alvo pequeno de conteúdo na home (os demais: link "Pular para conteúdo", e o zoom do Leaflet no `/mapa`, já conhecido).
 - **Solução:** a linha vira duas: texto "Próxima celebração, em N dias (data) · tipo" e, abaixo, o link com `min-h-[44px]` e seta "→".
 - **Benefício:** acertar o link no celular deixa de depender de precisão; o destino segue o de `hrefCelebracao()`.
@@ -63,7 +63,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-08: São João Evangelista cadastrado e ligado à festa de 27/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a festa de São João, Apóstolo e Evangelista (27/12) era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma. Varredura de 11 rotas (390px) antes da mudança: sem rolagem horizontal e 0 erros de página; só o `/mapa` com 6 imagens externas bloqueadas pelo proxy.
 - **Solução:** entrada `sao-joao-evangelista` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["sao-joao-evangelista"]` na celebração de 27/12.
 - **Benefício:** em 27/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
@@ -73,7 +73,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-07: Santo Estêvão cadastrado e ligado à festa de 26/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a festa de Santo Estêvão (26/12), primeiro mártir, era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma.
 - **Solução:** entrada `santo-estevao` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["santo-estevao"]` na celebração de 26/12.
 - **Benefício:** em 26/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
@@ -83,7 +83,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-06: São João da Cruz cadastrado e ligado à memória de 14/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a memória de São João da Cruz (14/12), Doutor da Igreja, era a próxima do calendário sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma. Varredura de 16 rotas (390px e 1280px) antes da mudança: sem rolagem horizontal e 0 erros de página.
 - **Solução:** entrada `sao-joao-da-cruz` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["sao-joao-da-cruz"]` na celebração de 14/12 e relação `mesmaOrdem` com `santa-teresa-de-avila` registrada só nele (a página de Teresa mostra o inverso).
 - **Benefício:** em 14/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca; Santa Teresa passa a apontar para o co-reformador do Carmelo.
@@ -93,7 +93,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-05: festas do Senhor ligadas à Vida de Cristo (Natal → Nascimento)
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** o Natal (25/12) e outras solenidades e festas do Senhor não tinham santo, igreja nem aparição; o "Conhecer" da home caía em `/santos-do-dia` e o calendário não oferecia link. Apurado no calendário: Epifania, Apresentação, Anunciação, Visitação, Transfiguração, Exaltação da Santa Cruz, Natal e Santos Inocentes.
 - **Solução:** novo campo opcional `cristo: [slug]` nas celebrações (evento de `data/vida-cristo.json`), tratado como `aparicoes` (`cristoDaCelebracao` em `lib/hoje.js`; botões em Hoje, Santos do Dia, "próximas celebrações" e painel do calendário). Destino: `/vida-de-cristo?evento=<slug>`, última prioridade em `hrefCelebracao()` (santo > igreja > aparição > Vida de Cristo). Oito celebrações ligadas: 06/01 → adoracao-magos, 02/02 → apresentacao-templo, 25/03 → anunciacao, 31/05 → visitacao, 06/08 → transfiguracao, 14/09 → crucificacao, 25/12 → nascimento, 28/12 → fuga-egito. `validate:album` checa os slugs.
 - **Benefício:** no Natal e nas demais festas do Senhor, a home, Santos do Dia e o calendário levam ao evento correspondente da Vida de Cristo (que também cola a figurinha dele no Álbum).
@@ -103,7 +103,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-04: celebrações marianas ligadas às aparições (Imaculada Conceição → Lourdes)
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a solenidade da Imaculada Conceição (08/12) não levava a página nenhuma: sem santo nem igreja, o "Conhecer" da home caía em `/santos-do-dia` e o calendário não oferecia link. Aparecida (12/10) e Guadalupe (12/12) só linkavam a basílica, não a aparição.
 - **Solução:** novo campo opcional `aparicoes: [slug]` nas celebrações do calendário, tratado como `igrejas` (`aparicoesDaCelebracao` em `lib/hoje.js`; botões em Hoje, Santos do Dia, "próximas celebrações" e painel do calendário). Prioridade do destino: santo > igreja > aparição, centralizada em `hrefCelebracao()` (`lib/calendarioLink.js`), que substitui três ternários repetidos. 08/12 → Lourdes (a "Imaculada Conceição" da fala de Bernadette); 12/10 → Aparecida; 12/12 → Guadalupe. `validate:album` passa a checar os slugs.
 - **Benefício:** em 08/12 a home, Santos do Dia e o calendário levam à aparição; as duas festas marianas que já tinham basílica ganham também o link da aparição.
@@ -113,7 +113,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-03: Santa Luzia cadastrada e ligada à memória de 13/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a memória de Santa Luzia (13/12), uma das mais populares do calendário, era a próxima sem santo ligado; no dia, a home, "Santos do Dia" e o "Conhecer" não levariam a página nenhuma.
 - **Solução:** entrada `santa-luzia` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["santa-luzia"]` na celebração de 13/12.
 - **Benefício:** em 13/12 a home, Santos do Dia e o calendário levam à página dela; entra no Álbum Sagrado e na busca.
@@ -123,7 +123,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-02: Santo Ambrósio cadastrado e ligado à memória de 07/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** no Chromium (build de produção) `/busca?q=ambrosio` devolvia só o item "Calendário" e a celebração de 07/12 não levava a página nenhuma; era a próxima do calendário sem santo ligado.
 - **Solução:** entrada `santo-ambrosio` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["santo-ambrosio"]` na celebração de 07/12 e relação `mentor` → `santo-agostinho` registrada só em Ambrósio (a página de Agostinho mostra o inverso).
 - **Benefício:** em 07/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca; Agostinho passa a apontar para quem o batizou.
@@ -133,7 +133,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-01: São Francisco Xavier cadastrado e ligado à memória de 03/12
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** a memória de São Francisco Xavier (03/12) era a próxima do calendário sem santo ligado; no dia, o bloco "Hoje", "Santos do Dia" e o "Conhecer" não levariam a nenhuma página.
 - **Solução:** entrada `sao-francisco-xavier` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente) e `"santos": ["sao-francisco-xavier"]` na celebração de 03/12.
 - **Benefício:** em 03/12 a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
@@ -143,7 +143,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-11-30: Santo André Apóstolo cadastrado e ligado à festa de 30/11
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** hoje (30/11) é a festa de Santo André, Apóstolo, mas a celebração não tinha santo ligado: o bloco "Hoje", "Santos do Dia" e o calendário não levavam a nenhuma página.
 - **Solução:** entrada `santo-andre-apostolo` em `data/santos.json` (`imagem: null`, placeholder temático; Wikimedia bloqueado pelo proxy deste ambiente), `"santos": ["santo-andre-apostolo"]` na celebração de 30/11 e relação "Primeiro chamado por Jesus" com `cristo:chamado-apostolos` em `data/relacoes.json`.
 - **Benefício:** no dia da festa a home, Santos do Dia e o calendário levam à página dele; entra no Álbum Sagrado e na busca.
@@ -153,7 +153,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-11-29: favoritar nas Conexões e Lista/Agrupado com alvo de toque de 44px
 
-- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **PR:** #105
 - **Problema:** item pendente do PR #87: o botão de favoritar de `/conexoes` (36px) e os botões Lista/Agrupado das relações de santo (36px) ficavam abaixo dos 44px adotados no projeto.
 - **Solução:** `h-11 w-11` no favoritar de `ConexaoEmDestaque` e `min-h-[44px]` nos botões de `RelacionamentosSanto`.
 - **Benefício:** menos toques errados no celular.
