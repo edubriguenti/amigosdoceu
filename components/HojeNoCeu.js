@@ -8,7 +8,7 @@ import { useAlbum } from '../hooks/useAlbum'
 import { useOracoes } from '../hooks/useOracoes'
 import useDiaAtual from '../hooks/useDiaAtual'
 import { dataPorExtenso } from '../lib/datas'
-import { hrefCelebracao } from '../lib/calendarioLink'
+import { hrefCelebracao, hrefDiaCalendario } from '../lib/calendarioLink'
 import { getNovenasEmAndamento } from '../lib/jornada'
 
 /**
@@ -37,7 +37,7 @@ function quando(emDias) {
   return emDias === 1 ? 'amanhã' : `em ${emDias} dias`
 }
 
-function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo = [], proxima, onRezar }) {
+function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo = [], proxima, transferida, onRezar }) {
   const santo = santos[0]
   const igreja = igrejas[0]
   const aparicao = aparicoes[0]
@@ -62,6 +62,7 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo
           {celebracao.cede && (
             <p className="mt-2 text-xs text-neutral-400">Neste ano, {celebracao.cede.nome} cede lugar a esta celebração.</p>
           )}
+          {celebracao.transferidaDe && <p className="mt-2 text-xs text-neutral-400">{celebracao.transferidaDe}</p>}
         </>
       ) : (
         <>
@@ -83,6 +84,14 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo
             </div>
           )}
         </>
+      )}
+      {transferida && (
+        <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
+          {transferida.texto}{' '}
+          <Link href={hrefDiaCalendario(transferida.iso)} className="inline-flex min-h-[44px] items-center text-cosmic-blue-light hover:underline">
+            Ver no calendário →
+          </Link>
+        </p>
       )}
       <div className="mt-auto pt-5 flex flex-wrap gap-2">
         <Link
@@ -230,7 +239,7 @@ export default function HojeNoCeu({ dias, hojeServidor }) {
           <SeloTempo tempo={dia.tempo} className="w-full mt-1" />
         </header>
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cosmic-border md:min-h-[17rem]">
-          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} proxima={dia.proxima} onRezar={abrirOracao} />
+          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} proxima={dia.proxima} transferida={dia.transferida} onRezar={abrirOracao} />
           <FigurinhaDeHoje
             figurinha={dia.figurinha}
             ehSantoDoDia={dia.figurinhaEhSantoDoDia}

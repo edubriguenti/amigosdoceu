@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  CELEBRACOES_MOVEIS, celebracaoMovel, datasMoveis, domingoDePascoa, grauDoTipo, prevalece,
-  primeiroDomingoDoAdvento, proximaDataMovel, tempoLiturgico,
+  CELEBRACOES_MOVEIS, celebracaoMovel, dataCelebradaDaFixa, datasMoveis, domingoDePascoa, grauDoTipo, prevalece,
+  primeiroDomingoDoAdvento, proximaDataMovel, tempoLiturgico, textoTransferencia, transferenciaNoDia, transferenciasFixas,
 } from '../lib/tempoLiturgico.js'
 
 test('domingoDePascoa confere com as tabelas', () => {
@@ -139,4 +139,94 @@ test('todo `cristo` das celebrações móveis existe em data/vida-cristo.json', 
   for (const c of CELEBRACOES_MOVEIS) {
     for (const s of c.cristo || []) assert.ok(slugs.has(s), `${c.id} → ${s}`)
   }
+})
+
+const domingo = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay() === 0
+
+test('Epifania no domingo entre 2 e 8/01 (Brasil) e Batismo do Senhor logo depois', () => {
+  assert.equal(dataCelebradaDaFixa(1, 6, 2027), '2027-01-03')
+  assert.equal(dataCelebradaDaFixa(1, 6, 2028), '2028-01-02')
+  assert.equal(dataCelebradaDaFixa(1, 6, 2030), '2030-01-06')
+  assert.equal(tempoLiturgico('2027-01-03').rotulo, 'Epifania do Senhor')
+  assert.equal(celebracaoMovel('2027-01-10')?.id, 'batismo-do-senhor')
+  // Epifania em 7/01 (2029): Batismo na segunda-feira, 8/01; a 1ª semana do Tempo Comum começa na terça.
+  assert.equal(dataCelebradaDaFixa(1, 6, 2029), '2029-01-07')
+  assert.equal(celebracaoMovel('2029-01-08')?.id, 'batismo-do-senhor')
+  assert.equal(tempoLiturgico('2029-01-08').rotulo, 'Batismo do Senhor')
+  assert.equal(tempoLiturgico('2029-01-09').rotulo, 'Terça-feira da 1ª semana do Tempo Comum')
+  assert.equal(tempoLiturgico('2029-01-14').rotulo, '2º Domingo do Tempo Comum')
+  // Epifania em 8/01 (2034): Batismo em 9/01.
+  assert.equal(dataCelebradaDaFixa(1, 6, 2034), '2034-01-08')
+  assert.equal(celebracaoMovel('2034-01-09')?.id, 'batismo-do-senhor')
+  for (let ano = 2000; ano <= 2100; ano++) {
+    const epifania = dataCelebradaDaFixa(1, 6, ano)
+    assert.ok(domingo(epifania) && epifania >= `${ano}-01-02` && epifania <= `${ano}-01-08`, epifania)
+    const batismo = Object.entries(datasMoveis(ano)).find(([, id]) => id === 'batismo-do-senhor')[0]
+    assert.ok(batismo > epifania && batismo <= `${ano}-01-13`, `${ano}: batismo ${batismo}`)
+    assert.equal(tempoLiturgico(batismo).id, 'natal', batismo)
+  }
+})
+
+test('Brasil: São Pedro e São Paulo, Assunção e Todos os Santos no domingo', () => {
+  assert.equal(dataCelebradaDaFixa(6, 29, 2026), '2026-07-05')
+  assert.equal(dataCelebradaDaFixa(6, 29, 2025), '2025-06-29') // já é domingo
+  assert.equal(dataCelebradaDaFixa(8, 15, 2026), '2026-08-16')
+  assert.equal(dataCelebradaDaFixa(8, 15, 2027), '2027-08-15')
+  assert.equal(dataCelebradaDaFixa(11, 1, 2027), '2027-11-07')
+  assert.equal(dataCelebradaDaFixa(11, 1, 2026), '2026-11-01')
+  // Finados (02/11) num domingo: Todos os Santos fica no sábado, 01/11.
+  assert.equal(dataCelebradaDaFixa(11, 1, 2025), '2025-11-01')
+  for (let ano = 2000; ano <= 2100; ano++) {
+    for (const [mes, dia, ate] of [[6, 29, '07-05'], [8, 15, '08-21'], [11, 1, '11-07']]) {
+      const iso = dataCelebradaDaFixa(mes, dia, ano)
+      const finadosNoDomingo = mes === 11 && domingo(`${ano}-11-02`)
+      if (!finadosNoDomingo) assert.ok(domingo(iso) && iso <= `${ano}-${ate}`, iso)
+    }
+  }
+})
+
+test('solenidades impedidas: São José, Anunciação, Imaculada e São João Batista', () => {
+  // São José: num domingo da Quaresma → segunda (2023); na Semana Santa → sábado antes de Ramos (2008, 2035).
+  assert.equal(dataCelebradaDaFixa(3, 19, 2023), '2023-03-20')
+  assert.equal(dataCelebradaDaFixa(3, 19, 2008), '2008-03-15')
+  assert.equal(dataCelebradaDaFixa(3, 19, 2035), '2035-03-17')
+  assert.equal(dataCelebradaDaFixa(3, 19, 2027), '2027-03-19')
+  // Anunciação: Semana Santa (2024, 2016) ou Oitava da Páscoa (2008) → segunda depois do 2º Domingo da Páscoa.
+  assert.equal(dataCelebradaDaFixa(3, 25, 2024), '2024-04-08')
+  assert.equal(dataCelebradaDaFixa(3, 25, 2016), '2016-04-04')
+  assert.equal(dataCelebradaDaFixa(3, 25, 2008), '2008-03-31')
+  assert.equal(dataCelebradaDaFixa(3, 25, 2029), '2029-04-09') // Domingo de Ramos
+  assert.equal(dataCelebradaDaFixa(3, 25, 2018), '2018-04-09') // Segunda-feira Santa
+  assert.equal(dataCelebradaDaFixa(3, 25, 2026), '2026-03-25')
+  // Imaculada Conceição num domingo do Advento → segunda (2024).
+  assert.equal(dataCelebradaDaFixa(12, 8, 2024), '2024-12-09')
+  assert.equal(dataCelebradaDaFixa(12, 8, 2026), '2026-12-08')
+  // Nascimento de São João Batista no dia do Sagrado Coração → 23/06 (2022, 2033).
+  assert.equal(dataCelebradaDaFixa(6, 24, 2022), '2022-06-23')
+  assert.equal(dataCelebradaDaFixa(6, 24, 2033), '2033-06-23')
+  assert.equal(dataCelebradaDaFixa(6, 24, 2026), '2026-06-24')
+  // Nenhuma transferência leva uma solenidade para dentro do Tríduo, da Semana Santa ou de outra móvel.
+  for (let ano = 2000; ano <= 2100; ano++) {
+    const moveis = datasMoveis(ano)
+    for (const [mmdd, { para }] of Object.entries(transferenciasFixas(ano))) {
+      assert.notEqual(para, `${ano}-${mmdd}`)
+      if (mmdd !== '01-06') assert.equal(moveis[para], undefined, `${ano} ${mmdd} → ${para} (${moveis[para]})`)
+      assert.notEqual(tempoLiturgico(para).id, 'triduo', `${ano} ${mmdd}`)
+      assert.doesNotMatch(tempoLiturgico(para).rotulo, /Semana Santa|Ramos/, `${ano} ${mmdd} → ${para}`)
+    }
+  }
+})
+
+test('transferenciaNoDia e textoTransferencia descrevem a saída e a chegada', () => {
+  assert.deepEqual(transferenciaNoDia('2027-01-06').chega, null)
+  assert.equal(transferenciaNoDia('2027-01-06').sai.para, '2027-01-03')
+  assert.equal(transferenciaNoDia('2027-01-03').chega.de, '2027-01-06')
+  assert.equal(transferenciaNoDia('2027-01-03').chega.mmdd, '01-06')
+  assert.deepEqual(transferenciaNoDia('2026-12-14'), { sai: null, chega: null })
+  assert.deepEqual(transferenciaNoDia('lixo'), { sai: null, chega: null })
+  assert.match(textoTransferencia({ de: '2027-01-06', motivo: 'Motivo' }), /^Transferida de quarta-feira, 6 de janeiro\. Motivo\.$/)
+  assert.equal(
+    textoTransferencia({ nome: 'Epifania do Senhor', para: '2027-01-03' }),
+    'Epifania do Senhor: neste ano, celebrada em domingo, 3 de janeiro.',
+  )
 })

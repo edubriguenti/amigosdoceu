@@ -243,3 +243,14 @@ test('dados reais: datas móveis e tempos litúrgicos levam ao próximo dia no c
   assert.equal(hrefResultado(primeiro('quaresma'), hoje), '/calendario?dia=2027-02-10')
   assert.equal(hrefResultado(primeiro('semana santa'), hoje), '/calendario?dia=2027-03-21')
 })
+
+test('celebração fixa transferida: o link vai ao dia em que ela é celebrada de fato', () => {
+  const epifania = { href: '/calendario', diaMes: '01-06' }
+  assert.equal(hrefResultado(epifania, '2026-12-14'), '/calendario?dia=2027-01-03')
+  // Entre o domingo da Epifania e 06/01, a próxima é a do ano seguinte.
+  assert.equal(hrefResultado(epifania, '2027-01-04'), '/calendario?dia=2028-01-02')
+  // Epifania depois de 06/01 (2029: domingo, 7/01): em 6/01 o link ainda aponta para o dia seguinte.
+  assert.equal(hrefResultado(epifania, '2029-01-06'), '/calendario?dia=2029-01-07')
+  assert.equal(hrefResultado({ href: '/calendario', diaMes: '06-29' }, '2026-06-01'), '/calendario?dia=2026-07-05')
+  assert.equal(hrefResultado({ href: '/calendario', diaMes: '02-29' }, '2026-12-14'), '/calendario?dia=2028-02-29')
+})
