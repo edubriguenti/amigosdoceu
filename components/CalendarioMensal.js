@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { hrefDiaCalendario, lerDiaDaQuery } from '../lib/calendarioLink'
-import { getCalendarioMes, getCelebracaoDoDia, getProximaCelebracaoApos, getSantosPorSlugs } from '../lib/calendarUtils'
+import { getCalendarioMes, getCelebracaoDoDia, getProximaCelebracaoApos, getSantosPorSlugs, getTransferenciaDoDia } from '../lib/calendarUtils'
 import { diaLocal } from '../lib/datas'
-import { tempoLiturgico } from '../lib/tempoLiturgico'
+import { tempoLiturgico, textoTransferencia } from '../lib/tempoLiturgico'
 import SeloTempo from './SeloTempo'
 
 const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
@@ -81,14 +81,30 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
     diaSelecionado && !celebracaoSelecionada
       ? getProximaCelebracaoApos(new Date(ano, mes - 1, diaSelecionado))
       : null
-  const irParaCelebracao = (celebracao) => {
-    const d = celebracao.data
-    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const irParaDia = (iso) => {
+    const [a, m, d] = iso.split('-').map(Number)
     router.replace(hrefDiaCalendario(iso), undefined, { shallow: true, scroll: false })
-    setMes(d.getMonth() + 1)
-    setAno(d.getFullYear())
-    setDiaSelecionado(d.getDate())
+    setMes(m)
+    setAno(a)
+    setDiaSelecionado(d)
   }
+  const irParaCelebracao = (celebracao) => irParaDia(diaLocal(celebracao.data))
+  // Celebração própria do dia que, neste ano, foi transferida (ex.: Epifania no domingo, no Brasil).
+  const transferidaSelecionada = diaSelecionado
+    ? celebracaoSelecionada?.transferida || getTransferenciaDoDia(new Date(ano, mes - 1, diaSelecionado))
+    : null
+  const avisoTransferida = transferidaSelecionada && (
+    <p className="text-sm text-gray-700 mt-2">
+      {textoTransferencia(transferidaSelecionada)}{' '}
+      <button
+        type="button"
+        onClick={() => irParaDia(transferidaSelecionada.para)}
+        className="inline-flex items-center min-h-11 text-left text-blue-800 font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
+      >
+        Ir para o dia →
+      </button>
+    </p>
+  )
   const santosSelecionados = getSantosPorSlugs(celebracaoSelecionada?.santos)
   const tempoSelecionado = diaSelecionado ? tempoLiturgico(diaLocal(new Date(ano, mes - 1, diaSelecionado))) : null
 
@@ -288,6 +304,12 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
             <div className="text-lg font-semibold text-gray-900 mt-1">{celebracaoSelecionada.nome}</div>
             <SeloTempo tempo={tempoSelecionado} claro className="mt-1" />
             <p className="text-sm text-gray-700 mt-1">{celebracaoSelecionada.descricao}</p>
+            {celebracaoSelecionada.transferidaDe && (
+              <p className="text-sm text-gray-700 mt-2">
+                {textoTransferencia({ de: celebracaoSelecionada.transferidaDe, motivo: celebracaoSelecionada.motivoTransferencia })}
+              </p>
+            )}
+            {avisoTransferida}
             {celebracaoSelecionada.cede && (
               <p className="text-sm text-gray-700 mt-2">
                 Neste ano, {celebracaoSelecionada.cede.nome} ({celebracaoSelecionada.cede.tipo.toLowerCase()}) cede lugar a esta celebração.
@@ -381,6 +403,7 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
             <div className="text-sm font-medium text-gray-700">{diaSelecionado} de {calendario.mesNome}</div>
             <SeloTempo tempo={tempoSelecionado} claro className="mt-1" />
             <p className="text-sm text-gray-700 mt-1">Nenhuma celebração própria do calendário neste dia.</p>
+            {avisoTransferida}
             {proximaCelebracao && (
               <button
                 type="button"

@@ -29,7 +29,7 @@ const botao =
 
 export default function SantosDoDia({ dias, hojeServidor, proximas }) {
   const dia = useDiaAtual(dias, hojeServidor)
-  const { celebracao, santos, igrejas, aparicoes, cristo, figurinha, oracao, proxima } = dia
+  const { celebracao, santos, igrejas, aparicoes, cristo, figurinha, oracao, proxima, transferida } = dia
   const santoPrincipal = santos[0]
 
   return (
@@ -62,6 +62,7 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
               {celebracao.cede && (
                 <p className="mt-3 text-sm text-neutral-400">Neste ano, {celebracao.cede.nome} cede lugar a esta celebração.</p>
               )}
+              {celebracao.transferidaDe && <p className="mt-3 text-sm text-neutral-400">{celebracao.transferidaDe}</p>}
             </>
           ) : (
             <>
@@ -81,6 +82,17 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
                 </p>
               )}
             </>
+          )}
+          {transferida && (
+            <p className="mt-4 text-sm text-neutral-300">
+              {transferida.texto}
+              <Link
+                href={hrefDiaCalendario(transferida.iso)}
+                className="flex items-center justify-center min-h-11 text-base text-cosmic-blue-light hover:underline"
+              >
+                Ver no calendário →
+              </Link>
+            </p>
           )}
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">

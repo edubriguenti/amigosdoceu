@@ -2,6 +2,15 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-14: datas do calendário brasileiro (Epifania no domingo) e transferência de solenidades
+
+- **PR:** #105
+- **Problema:** o site mostrava as solenidades sempre no dia do mês. No Brasil, a Epifania é celebrada no domingo entre 2 e 8 de janeiro: daqui a 20 dias o site diria "Epifania" na quarta-feira, 06/01/2027, quando as paróquias a celebram no domingo, 03/01. O mesmo com São Pedro e São Paulo (29/06/2026 é segunda; celebrada em 05/07), Assunção e Todos os Santos. As solenidades impedidas também não mudavam: em 2024 a Anunciação apareceria na Segunda-feira Santa (é celebrada em 08/04), e o Sagrado Coração de 2033, no mesmo dia que São João Batista (24/06), sumiria (empate de grau: a fixa vencia e escondia a móvel). O Batismo do Senhor caía no mesmo dia da Epifania quando ela é em 7/01 (2029). Item aberto em `docs/proximas-etapas.md` ("transferência de solenidades coincidentes, Epifania no domingo").
+- **Solução:** `lib/tempoLiturgico.js` ganha `transferenciasFixas(ano)`, `transferenciaNoDia(iso)`, `dataCelebradaDaFixa()` e `textoTransferencia()`; Epifania como âncora (domingo 2–8/01) e Batismo no domingo seguinte ou na segunda (Epifania em 7 ou 8/01), com a numeração do Tempo Comum ajustada. `getCelebracaoDoDia()` aplica as transferências: o dia de destino recebe a celebração (com santos, links e figurinha do dia) e a memória do dia cede lugar; o dia de origem mostra "Epifania do Senhor: neste ano, celebrada em domingo, 3 de janeiro" com link para o dia, na home (bloco Hoje), em Santos do Dia e no painel do `/calendario`. Na busca, "epifania" leva ao dia em que é celebrada de fato.
+- **Benefício:** as datas batem com as das paróquias no Brasil; nenhuma solenidade some por coincidência.
+- **Testes:** `npm test` 69/69 (5 novos: regras de 2000 a 2100, casos históricos 2008/2016/2018/2022/2023/2024, link da busca); `npm run lint` 0 erros; `validate:album`, `validate:relacoes`, `validate:peregrinacoes`, `validate:imagens` ok; `npm run build` ok. Conferido no navegador (390px e 1280px, build de produção): `/calendario?dia=2027-01-06`, `2027-01-03` e `2026-06-29`, botão "Ir para o dia" leva a 03/01, sem rolagem horizontal e 0 erros de página. `montarDia()` conferido para 10 datas (Epifania 2027/2028, Pedro e Paulo 2026/2027, Todos os Santos 2027, Imaculada 2024, Anunciação 2024).
+- **Limites:** não trata Corpus Christi em 24/06 (2038, sem precedente oficial); o chip "Festa" do santo continua mostrando a data do calendário (29/06).
+
 ## 2026-12-13: tempo litúrgico e datas móveis (Advento, Quaresma, Páscoa, Pentecostes…)
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
