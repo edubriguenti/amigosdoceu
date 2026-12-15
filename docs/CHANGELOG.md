@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-15: Rosário em modo contemplativo (tela cheia, conta por conta)
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** o Rosário em andamento era uma página comum (cabeçalho, barra, texto, sidebar de mistérios): ruim para rezar no celular, com distrações, texto pequeno e sem noção de "em que conta estou". Item aberto em `docs/proximas-etapas.md` (3.1: "Modo contemplativo em tela cheia").
+- **Solução:** `components/rosario/ModoContemplativo.js`, aberto pelo botão "🕯️ Modo contemplativo (tela cheia)" nos controles do terço: fundo escuro na cor do mistério, texto grande, rótulo do passo ("Ave-Maria 3/10", "2ª Década"), contas da década (feitas, atual, pendentes), barra de progresso, botões Anterior/Pausar/Próximo de 56px, teclado (→ ou espaço avança, ← volta, Esc sai), foco no diálogo e devolvido ao sair, rolagem da página travada e tela acesa via Wake Lock quando o navegador permite. Ao terminar a última oração o modo fecha sozinho e aparece a tela de conclusão de sempre (figurinha, sequência). `lib/rosarioContas.js` (lógica pura) calcula rótulos e contas a partir dos passos existentes; o hook `useRosario` não mudou.
+- **Benefício:** rezar o terço no celular com uma mão, sem distração e com a posição sempre visível.
+- **Arquivos:** `components/rosario/ModoContemplativo.js`, `components/RosarioVirtual.js`, `lib/rosarioContas.js`, `tests/rosarioContas.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 73/73 (4 novos: 3 Ave-Marias iniciais, 10 por década com contas coerentes, Pai-Nosso/Glória, passo inexistente); `npm run lint` 0 erros (18 avisos preexistentes); `npm run build` ok. Playwright (build de produção, 390px e 1280px): abrir o modo, →, espaço, ← e Esc funcionam (Sinal da Cruz → Credo → Pai-Nosso → Ave-Maria 1/3 → volta → Ave-Maria 2/10), sem rolagem horizontal, nenhum botão do diálogo abaixo de 44px, 0 erros de página; captura em 390px conferida.
+- **Limitações:** o modo não persiste entre visitas (abre só pelo botão); Wake Lock não foi verificável no Chromium headless; sem leitor de tela; não cobre Novenas.
+
 ## 2026-12-14: datas do calendário brasileiro (Epifania no domingo) e transferência de solenidades
 
 - **PR:** #105
