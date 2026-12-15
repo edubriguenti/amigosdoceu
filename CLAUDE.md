@@ -188,6 +188,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 **`lib/oracoesRezadas.js`** - Pure rules for prayed prayers (no React/localStorage): `registrarOracaoNoEstado`, `resumirOracoes` → `{ diasRezados, sequencia, total, rezouHoje }`. **Streak definition:** prayed today → streak ends today; not today but yesterday → streak continues (ends yesterday); neither → 0; several prayers on the same day count as 1 day.
 
+**`lib/rosarioContas.js`** - Pure: `contasDoPasso(passos, i)` (beads of the current group: 3 initial Ave-Marias or a decade, state feita/atual/pendente) and `rotuloDoPasso(passos, i)` ("Ave-Maria 3/10", "2ª Década"). Used by `components/rosario/ModoContemplativo.js` (full-screen rosary: keyboard ← → space Esc, Wake Lock when available). Tested in `tests/rosarioContas.test.mjs`.
+
 **`lib/geo.js`** - Pure geometry over `[lat, lng]` (Haversine distance, line length, bounds, Douglas-Peucker simplify, sampling). Shared by the maps and `scripts/build-rota.mjs`.
 
 **`lib/jornada.js`** - Pure, React-free readers of other features' localStorage for Minha Jornada (rosário, intenções, Vida de Cristo progress, peregrinações). Each one tolerates missing/corrupt data and returns defaults.

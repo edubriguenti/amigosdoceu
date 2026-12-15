@@ -6,6 +6,7 @@ import { refOracaoRosario } from '../lib/rosarioConclusao';
 import { motion, AnimatePresence } from 'framer-motion';
 import useRosario from '../hooks/useRosario';
 import rosarioData from '../data/rosario.json';
+import ModoContemplativo from './rosario/ModoContemplativo';
 
 export default function RosarioVirtual({ figurinhas = {} }) {
   const {
@@ -33,6 +34,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
   const [mostrarEstatisticas, setMostrarEstatisticas] = useState(false);
   const [figurinhaNova, setFigurinhaNova] = useState(false);
+  const [contemplativo, setContemplativo] = useState(false);
   const { loaded: oracoesCarregadas, resumo: resumoOracoes } = useOracoes();
 
   // Passo atual; além do último passo, o rosário está completo
@@ -58,6 +60,8 @@ export default function RosarioVirtual({ figurinhas = {} }) {
     }
     if (coletar(figurinhaConclusao.id, 'rosario').nova) setFigurinhaNova(true);
   }, [chegouAoFim, figurinhaConclusao]);
+
+  const mostrarContemplativo = contemplativo && emProgresso && !chegouAoFim;
 
   // Tela de seleção de mistério
   if (!emProgresso) {
@@ -199,6 +203,21 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 py-8 -mx-4 md:-mx-6 px-4">
+      {mostrarContemplativo && (
+        <ModoContemplativo
+          passos={passos}
+          passoAtual={passoAtual}
+          cor={misterioInfo.cor}
+          nomeMisterio={misterioInfo.nome}
+          tempo={formatarTempo(tempoDecorrido)}
+          pausado={pausado}
+          onAvancar={avancar}
+          onVoltar={voltar}
+          onPausar={pausar}
+          onRetomar={retomar}
+          onSair={() => setContemplativo(false)}
+        />
+      )}
       <div className="max-w-6xl mx-auto">
         {/* Header com timer e progresso */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
@@ -415,6 +434,15 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
+                  </button>
+                </div>
+                <div className="mt-4 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setContemplativo(true)}
+                    className="min-h-[44px] px-5 rounded-xl border-2 border-accent-600 text-accent-700 font-semibold hover:bg-accent-50 transition-colors"
+                  >
+                    🕯️ Modo contemplativo (tela cheia)
                   </button>
                 </div>
               </div>
