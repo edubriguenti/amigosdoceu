@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Layout from '../../components/Layout';
@@ -6,18 +6,23 @@ import SEO from '../../components/SEO';
 import useNovena from '../../hooks/useNovena';
 import PlaceholderSagrado from '../../components/PlaceholderSagrado';
 import novenas from '../../data/novenas.json';
+import { novenaDaEpoca } from '../../lib/novenasDaEpoca';
+import { diaLocal } from '../../lib/datas';
 
 export default function NovenasPage() {
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
   const { novenas: novenasUsuario, isLoaded } = useNovena();
+  // Novena em época (ex.: Natal de 16 a 24/12): depende do relógio do usuário, só após a hidratação.
+  const [daEpoca, setDaEpoca] = useState(null);
+  useEffect(() => setDaEpoca(novenaDaEpoca(diaLocal())), []);
 
   // Obter categorias únicas
   const categorias = ['Todas', ...new Set(novenas.map(n => n.categoria))];
 
   // Filtrar novenas
-  const novenasFiltradas = novenas.filter(novena => {
-    return categoriaFiltro === 'Todas' || novena.categoria === categoriaFiltro;
-  });
+  const novenasFiltradas = novenas
+    .filter(novena => categoriaFiltro === 'Todas' || novena.categoria === categoriaFiltro)
+    .sort((a, b) => (b.slug === daEpoca?.slug) - (a.slug === daEpoca?.slug));
 
   // Verificar se uma novena está em progresso
   const getNovenaStatus = (slug) => {
@@ -155,6 +160,14 @@ export default function NovenasPage() {
                               ✓ Completada {status.vezes}x
                             </span>
                           )}
+                        </div>
+                      )}
+
+                      {daEpoca?.slug === novena.slug && (
+                        <div className="absolute top-3 left-3">
+                          <span className="inline-block bg-secondary-500 text-neutral-900 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                            Em época: dia {daEpoca.dia} de {daEpoca.duracao}
+                          </span>
                         </div>
                       )}
 

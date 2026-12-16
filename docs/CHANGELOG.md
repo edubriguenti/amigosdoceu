@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-16: Novena de Natal e sugestão da novena certa na época certa
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** a Novena de Natal começa hoje (16/12) e o site não tinha nenhuma; as 5 novenas existentes não sabiam em que época do ano se rezam, então o bloco "Hoje" nunca as sugeria (só mostrava uma novena já iniciada). Itens abertos em `docs/proximas-etapas.md` (3.2, Advento sem oração própria).
+- **Solução:** (1) nova novena `novena-de-natal` em `data/novenas.json`: 9 dias (16 a 24/12) com leitura do Advento/Natal (Is 9, Is 7, Mq 5, Lc 1, Mt 1, Is 11, Lc 1, Lc 2), meditação, oração e intenção. (2) `lib/novenasDaEpoca.js` (lógica pura): `novenaDaEpoca(iso)` diz qual novena está em época e em que dia (Natal 16/12, São José 10/03, Santo Antônio 04/06, Aparecida 03/10, Espírito Santo 9 dias antes de Pentecostes e Divina Misericórdia a partir da Sexta-feira Santa, ambas calculadas por `datasMoveis`). (3) Home: bloco "🕯️ Novena da época" no painel Hoje, com "Começar a novena", que some quando a novena já está em andamento. (4) `/novenas`: a novena em época vem primeiro, com o selo "Em época: dia X de 9".
+- **Benefício:** quem abre a home em 16/12 vê o convite certo; a novena do Natal entra no Rosário/Novenas, busca, SEO e sitemap automaticamente.
+- **Arquivos:** `data/novenas.json`, `lib/novenasDaEpoca.js`, `components/HojeNoCeu.js`, `pages/novenas/index.js`, `tests/novenasDaEpoca.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 78/78 (5 novos: slugs existem com 9 dias, Natal de 16 a 24/12, novenas fixas e móveis em 2027, datas inválidas); `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens`, `validate:peregrinacoes` ok; `npm run build` ok. Playwright (build de produção, fuso de São Paulo, 16/12/2026): home e `/novenas` mostram a sugestão e o selo em 390px e 1280px, botão com 44px, sem rolagem horizontal, 0 erros de página; ao iniciar a novena a sugestão some e aparece "Novena em andamento" (verificado em 390px; em 1280px a navegação final da checagem estourou o tempo e não foi repetida). Captura de 390px conferida.
+- **Limitações:** as novenas de época fixas usam as datas tradicionais (não consideram transferências da festa); a sugestão não distingue quem já concluiu a novena em anos anteriores; novena sem imagem (placeholder temático); textos das orações são de redação própria, a revisar com o responsável editorial; sem leitor de tela.
+
 ## 2026-12-15: Rosário em modo contemplativo (tela cheia, conta por conta)
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
