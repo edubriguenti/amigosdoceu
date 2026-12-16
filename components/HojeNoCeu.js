@@ -10,6 +10,7 @@ import useDiaAtual from '../hooks/useDiaAtual'
 import { dataPorExtenso } from '../lib/datas'
 import { hrefCelebracao, hrefDiaCalendario } from '../lib/calendarioLink'
 import { getNovenasEmAndamento } from '../lib/jornada'
+import { novenaDaEpoca } from '../lib/novenasDaEpoca'
 
 /**
  * "Hoje no Amigos do Céu" — o ritual diário da home: a celebração, a oração e a figurinha.
@@ -216,6 +217,29 @@ function NovenaEmAndamento({ hoje }) {
   )
 }
 
+function NovenaDaEpoca({ hoje }) {
+  const [emAndamento, setEmAndamento] = useState(null)
+  useEffect(() => setEmAndamento(getNovenasEmAndamento(hoje)), [hoje])
+  const n = novenaDaEpoca(hoje)
+  // Só depois de ler o progresso (evita piscar) e só se essa novena ainda não foi começada.
+  if (!n || emAndamento === null || emAndamento.some((e) => e.slug === n.slug)) return null
+  const quando = n.falta === 1 ? 'amanhã' : `em ${n.falta} dias`
+  return (
+    <div className="px-6 py-4 border-t border-cosmic-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="min-w-0">
+        <h3 className={rotulo}>🕯️ Novena da época</h3>
+        <p className="mt-1 text-sm text-neutral-100">{n.nome}</p>
+        <p className="text-sm text-neutral-400">
+          Hoje seria o dia {n.dia} de {n.duracao}; {n.festa} é {quando}.
+        </p>
+      </div>
+      <Link href={`/novenas/${n.slug}`} className={botaoSecundario}>
+        Começar a novena
+      </Link>
+    </div>
+  )
+}
+
 export default function HojeNoCeu({ dias, hojeServidor }) {
   const dia = useDiaAtual(dias, hojeServidor)
   const [ola, setOla] = useState(null)
@@ -249,6 +273,7 @@ export default function HojeNoCeu({ dias, hojeServidor }) {
           <OracaoDeHoje oracao={dia.oracao} onRezar={abrirOracao} />
         </div>
         <NovenaEmAndamento hoje={dia.data} />
+        <NovenaDaEpoca hoje={dia.data} />
         <footer className="px-6 py-3 border-t border-cosmic-border text-right">
           <Link href="/minha-jornada" className="inline-flex items-center min-h-11 text-sm text-cosmic-blue-light hover:underline">
             Continuar minha jornada →

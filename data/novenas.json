@@ -433,5 +433,91 @@
         "intencao": "Pela Igreja Universal"
       }
     ]
+  },
+  {
+    "id": 6,
+    "nome": "Novena de Natal",
+    "slug": "novena-de-natal",
+    "imagem": null,
+    "descricao": "Nove dias para preparar o coração para o nascimento de Jesus, de 16 a 24 de dezembro, com as leituras do Advento.",
+    "duracao": 9,
+    "dataFesta": "25 de dezembro",
+    "categoria": "Jesus Cristo",
+    "tags": ["natal", "advento", "jesus", "maria", "são josé"],
+    "popularidade": 9,
+    "dias": [
+      {
+        "dia": 1,
+        "titulo": "O povo que andava nas trevas",
+        "leitura": "Isaías 9:1-6",
+        "meditacao": "Antes de nascer, o Salvador já era prometido: uma grande luz para quem caminha na escuridão. O Natal começa com a esperança de que Deus não abandona o seu povo.",
+        "oracao": "Senhor Jesus, luz que vem ao mundo, ilumina as sombras da minha vida e da minha família. Faze-me caminhar na tua luz e preparar o coração para o teu nascimento. Amém.",
+        "intencao": "Pela esperança de quem vive na escuridão"
+      },
+      {
+        "dia": 2,
+        "titulo": "O sinal do Emanuel",
+        "leitura": "Isaías 7:10-14",
+        "meditacao": "\"Deus conosco\": é o nome do Menino anunciado. Deus não envia só uma mensagem, ele mesmo vem morar entre nós.",
+        "oracao": "Deus Emanuel, tu escolheste estar conosco. Ensina-me a reconhecer a tua presença nas pequenas coisas de cada dia e a confiar quando tudo parece incerto. Amém.",
+        "intencao": "Pela confiança na presença de Deus"
+      },
+      {
+        "dia": 3,
+        "titulo": "De Belém, a menor das cidades",
+        "leitura": "Miqueias 5:1-4",
+        "meditacao": "O Messias nasce na pequenez de Belém. Deus prefere o escondido e o simples ao que impressiona.",
+        "oracao": "Senhor, que escolheste o que é pequeno para realizar grandes coisas, livra-me do orgulho e da pressa. Dá-me um coração simples, capaz de acolher o teu Filho. Amém.",
+        "intencao": "Pela humildade"
+      },
+      {
+        "dia": 4,
+        "titulo": "O sim de Maria",
+        "leitura": "Lucas 1:26-38",
+        "meditacao": "O anjo anuncia, Maria responde: \"Faça-se em mim segundo a tua palavra\". A salvação passa por um sim livre e confiante.",
+        "oracao": "Maria, serva do Senhor, ensina-me a dizer sim a Deus mesmo quando não entendo tudo. Que a tua obediência me inspire a acolher Jesus em minha vida. Ave-Maria. Amém.",
+        "intencao": "Pela capacidade de dizer sim a Deus"
+      },
+      {
+        "dia": 5,
+        "titulo": "A visita de Maria a Isabel",
+        "leitura": "Lucas 1:39-56",
+        "meditacao": "Maria vai depressa servir a prima Isabel, e a alegria do encontro faz o menino saltar de alegria. Quem leva Jesus leva alegria.",
+        "oracao": "Senhor, que Maria visitou Isabel levando-te em seu seio, faze de mim portador da tua alegria. Que eu saiba visitar, ouvir e servir quem precisa de mim. Amém.",
+        "intencao": "Pelas pessoas sozinhas ou doentes que precisam de uma visita"
+      },
+      {
+        "dia": 6,
+        "titulo": "São José, o homem justo",
+        "leitura": "Mateus 1:18-25",
+        "meditacao": "José acolhe o plano de Deus em silêncio, sem entender tudo. Ele recebe Maria em sua casa e dá ao Menino o nome de Jesus.",
+        "oracao": "São José, homem justo e silencioso, obtém-me a graça de confiar em Deus nas noites de dúvida. Protege as famílias e ensina os pais a cuidar com amor. Amém.",
+        "intencao": "Pelas famílias e pelos pais"
+      },
+      {
+        "dia": 7,
+        "titulo": "O broto do tronco de Jessé",
+        "leitura": "Isaías 11:1-10",
+        "meditacao": "Do tronco cortado brota uma vida nova. O Messias traz paz e justiça, onde até o lobo e o cordeiro convivem.",
+        "oracao": "Príncipe da Paz, planta em mim a tua paz. Reconcilia o que está dividido em minha casa, em meu trabalho e no mundo. Amém.",
+        "intencao": "Pela paz e pela reconciliação"
+      },
+      {
+        "dia": 8,
+        "titulo": "O Sol que nasce do alto",
+        "leitura": "Lucas 1:67-79",
+        "meditacao": "Zacarias, cheio do Espírito Santo, bendiz a Deus: uma luz vem do alto para guiar os nossos passos no caminho da paz.",
+        "oracao": "Bendito sejas, Senhor, pela tua misericórdia. Guia os meus passos no caminho da paz e faze-me testemunha da tua luz junto de quem me cerca. Amém.",
+        "intencao": "Em ação de graças pela misericórdia de Deus"
+      },
+      {
+        "dia": 9,
+        "titulo": "Hoje nasceu para vós um Salvador",
+        "leitura": "Lucas 2:1-14",
+        "meditacao": "O último dia da novena nos leva à manjedoura. Os pastores são os primeiros a ouvir a boa notícia: paz na terra aos que Deus ama.",
+        "oracao": "Senhor Jesus, Menino de Belém, vem nascer no meu coração e em cada lar. Que o teu Natal seja de paz, perdão e partilha para todos. Glória a Deus nas alturas! Amém.",
+        "intencao": "Por um Natal vivido com fé e com os que mais precisam"
+      }
+    ]
   }
 ]
