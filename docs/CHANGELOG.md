@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-17: categorias rápidas, busca e URL compartilhável em /igrejas e /aparicoes
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** `/santos` ganhou categorias, busca e filtros na URL (PR #103), mas `/aparicoes` era só uma grade sem busca nem filtro, e `/igrejas` tinha filtros que se perdiam ao recarregar ou compartilhar o link. Item aberto em `docs/proximas-etapas.md` (Etapa 5: "resta aplicar o mesmo em `/igrejas` e `/aparicoes`").
+- **Solução:** `lib/categoriasLugares.js` (lógica pura): categorias derivadas dos campos existentes (igrejas: Basílicas, Catedrais, Santuários, Marianas, Peregrinação, Patrimônio UNESCO, Brasil; aparições: Século XX, Século XIX, Antes de 1800, Américas, Europa), `buscarAparicoes` (sem acento, em nome, local, data, história e tags) e `hrefDaGaleria`. `hooks/useGaleriaNaUrl.js` lê e grava `?q=` e `?categoria=`. O chip de categoria virou `components/CategoriasRapidas.js` (genérico; `CategoriasSantos` é um wrapper). `/aparicoes` ganha busca, categorias, contagem e estado vazio com "Limpar"; `/igrejas` ganha categorias e URL compartilhável, combinadas com busca e filtros existentes.
+- **Benefício:** achar uma aparição ou igreja em um toque e compartilhar o link já filtrado; itens novos entram nas categorias sozinhos.
+- **Arquivos:** `lib/categoriasLugares.js`, `hooks/useGaleriaNaUrl.js`, `components/CategoriasRapidas.js`, `components/santos/CategoriasSantos.js`, `pages/igrejas/index.js`, `pages/aparicoes/index.js`, `tests/categoriasLugares.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`.
+- **Testes:** `npm test` 86/86 (8 novos, incluindo dados reais: toda categoria tem item, toda aparição cai em Américas ou Europa e em um século); `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:peregrinacoes`, `validate:imagens` sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px): deep-links `?categoria=` e `?q=`, clique em categoria atualiza a URL, busca + categoria combinadas, chips de 44px, sem rolagem horizontal, 0 erros de página; captura de 390px conferida.
+- **Limitações:** só 7 aparições e 13 igrejas, então as categorias são curtas; "Europa" é "o que não é Américas" (revisar ao cadastrar aparições na Ásia/África); sem leitor de tela; não cobre `/oracoes` nem `/novenas`.
+
 ## 2026-12-16: Novena de Natal e sugestão da novena certa na época certa
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

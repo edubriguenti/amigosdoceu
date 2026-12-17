@@ -5,9 +5,15 @@ import SearchBar from '../../components/SearchBar'
 import FilterPanel from '../../components/FilterPanel'
 import SearchResults from '../../components/SearchResults'
 import { useSearch } from '../../hooks/useSearch'
+import CategoriasRapidas from '../../components/CategoriasRapidas'
+import { useGaleriaNaUrl } from '../../hooks/useGaleriaNaUrl'
 import { getUniqueValues } from '../../lib/searchUtils'
+import { CATEGORIAS_IGREJAS, contarPorCategoria, filtrarPorCategoria } from '../../lib/categoriasLugares'
+import { useMemo } from 'react'
 import churches from '../../data/igrejas.json'
 import { motion } from 'framer-motion'
+
+const CATEGORIAS_COM_TOTAL = contarPorCategoria(CATEGORIAS_IGREJAS, churches)
 
 export default function IgrejasPage() {
   const {
@@ -17,11 +23,29 @@ export default function IgrejasPage() {
     updateFilter,
     sortBy,
     setSortBy,
-    results,
-    count,
+    results: resultadosBusca,
     clearFilters,
     hasActiveFilters
   } = useSearch(churches, 'churches');
+
+  const { categoria, setCategoria } = useGaleriaNaUrl({
+    base: '/igrejas',
+    categorias: CATEGORIAS_IGREJAS,
+    query,
+    setQuery
+  })
+
+  // A categoria é um filtro a mais, aplicado sobre busca + filtros.
+  const results = useMemo(
+    () => filtrarPorCategoria(CATEGORIAS_IGREJAS, resultadosBusca, categoria),
+    [resultadosBusca, categoria]
+  )
+  const count = results.length
+  const algumFiltro = hasActiveFilters || Boolean(categoria)
+  const limparTudo = () => {
+    clearFilters()
+    setCategoria(null)
+  }
 
   // Extrair valores únicos para os filtros
   const availableFilters = [
@@ -79,6 +103,16 @@ export default function IgrejasPage() {
             </p>
           </div>
 
+          <div className="mb-5">
+            <CategoriasRapidas
+              rotulo="Categorias de igrejas"
+              categorias={CATEGORIAS_COM_TOTAL}
+              ativa={categoria}
+              onSelecionar={setCategoria}
+              total={churches.length}
+            />
+          </div>
+
           {/* Barra de busca */}
           <div className="mb-6">
             <SearchBar
@@ -95,8 +129,8 @@ export default function IgrejasPage() {
               onFilterChange={updateFilter}
               availableFilters={availableFilters}
               resultCount={count}
-              onClearFilters={clearFilters}
-              hasActiveFilters={hasActiveFilters}
+              onClearFilters={limparTudo}
+              hasActiveFilters={algumFiltro}
             />
           </div>
 
@@ -108,6 +142,7 @@ export default function IgrejasPage() {
             onSortChange={setSortBy}
             sortOptions={sortOptions}
             emptyMessage="Nenhuma igreja encontrada"
+            onClear={algumFiltro ? limparTudo : undefined}
           >
             <ChurchGallery churches={results} />
           </SearchResults>
