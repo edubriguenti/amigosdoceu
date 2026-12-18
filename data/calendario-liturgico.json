@@ -13,7 +13,7 @@
       "tipo": "Memória",
       "descricao": "Bispos e Doutores da Igreja do século IV",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-basilio-magno", "sao-gregorio-nazianzeno"]
     },
     "6": {
       "nome": "Epifania do Senhor",
@@ -28,7 +28,7 @@
       "tipo": "Memória",
       "descricao": "Pai dos monges, modelo da vida no deserto",
       "cor": "branco",
-      "santos": []
+      "santos": ["santo-antao-abade"]
     },
     "20": {
       "nome": "São Sebastião",
@@ -42,14 +42,14 @@
       "tipo": "Memória",
       "descricao": "Jovem mártir romana, símbolo de pureza e fidelidade",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["santa-ines"]
     },
     "24": {
       "nome": "São Francisco de Sales, Bispo e Doutor",
       "tipo": "Memória",
       "descricao": "Padroeiro dos jornalistas e escritores, mestre da vida devota",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-francisco-de-sales"]
     },
     "25": {
       "nome": "Conversão de São Paulo",

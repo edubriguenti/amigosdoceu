@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-18: cinco santos de janeiro cadastrados e ligados ao calendário
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** em janeiro, as memórias de 2, 17, 21 e 24/01 não tinham santo cadastrado, então o bloco "Hoje", Santos do Dia, o "Conhecer" e o Álbum não tinham o que mostrar nesses dias (Etapa 2 de `docs/proximas-etapas.md`).
+- **Solução:** cadastro de Santo Antão Abade, Santa Inês, São Francisco de Sales, São Basílio Magno e São Gregório Nazianzeno em `data/santos.json` (descrição, oração, padroeiro, datas e, entre Basílio e Gregório, relação `contemporaneo`) e `santos: [...]` ligado nas memórias de 02, 17, 21 e 24/01 em `data/calendario-liturgico.json`. As figurinhas entram sozinhas no Álbum (34 → 39 santos).
+- **Benefício:** quatro dias de janeiro passam a ter santo com página, figurinha, busca e link no calendário.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 86/86; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album` (39 santos), `validate:relacoes`, `validate:imagens` sem erros; `npm run build` ok (uma primeira tentativa falhou ao baixar a fonte do Google e passou ao repetir). Playwright (build de produção, 390px e 1280px): páginas dos santos, `/calendario?dia=2027-01-02` e `/santos?q=basilio` respondem 200, sem rolagem horizontal e 0 erros de página.
+- **Limitações:** os 5 santos estão sem imagem (`imagem: null`, placeholder temático) porque o Wikimedia Commons não é acessível deste ambiente; textos de redação própria, a revisar com o responsável editorial; sem leitor de tela. Dias de janeiro ainda sem santo: 26/01 (Timóteo e Tito).
+
 ## 2026-12-17: categorias rápidas, busca e URL compartilhável em /igrejas e /aparicoes
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
