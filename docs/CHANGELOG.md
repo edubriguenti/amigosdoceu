@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-19: /padroeiros, "qual santo protege quem?"
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** o padroado dos santos (estudantes, músicos, causas impossíveis…) só aparecia como texto solto na página de cada santo; quem procura "a quem pedir ajuda" não tinha como navegar por causa. A busca de `/santos` achava por padroado, mas sem mostrar os tópicos.
+- **Solução:** `lib/padroeiros.js` (lógica pura) deriva um índice de `santos.padroeiro[]`: tópicos sem duplicata por acento/caixa, santos ordenados, filtro por tópico ou nome do santo. Nova página `/padroeiros` com busca, `?q=` na URL (link compartilhável), contagem, estado vazio com "Limpar busca", alvos de 44px e JSON-LD `ItemList`. Ligada em `/santos` (link acima das categorias), no menu "Mais", na busca global (seção "Padroeiros", com sinônimos como "protetor") e no sitemap.
+- **Benefício:** 62 padroados navegáveis; santos novos entram sozinhos.
+- **Arquivos:** `lib/padroeiros.js`, `pages/padroeiros.js`, `pages/santos/index.js`, `lib/navegacao.js`, `lib/busca.js`, `pages/sitemap.xml.js`, `tests/padroeiros.test.mjs`, `CLAUDE.md`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 91/91 (5 novos, incluindo dados reais); `npm run lint` 0 erros (18 avisos preexistentes); `npm run build` ok. Playwright (build de produção, 390px e 1280px): busca filtra, `?q=` abre filtrado, estado vazio, link em `/santos` e resultado em `/busca?q=padroeiro`, sem rolagem horizontal, 0 erros de página; captura de 390px conferida.
+- **Limitações:** o campo `padroeiro` mistura causas, profissões e lugares (ex.: "Rio de Janeiro"), sem agrupar por tipo; 4 santos (Leão Magno, Josafá, Basílio, Gregório Nazianzeno) estão sem padroado cadastrado; sem leitor de tela.
+
 ## 2026-12-18: cinco santos de janeiro cadastrados e ligados ao calendário
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

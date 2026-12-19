@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Layout from '../../components/Layout'
 import SEO from '../../components/SEO'
 import Gallery from '../../components/Gallery'
@@ -127,6 +128,12 @@ export default function SantosPage() {
               {saints.length} homens e mulheres que dedicaram a vida a Deus e ao próximo.
               Escolha uma categoria, busque por nome ou refine pelos filtros.
             </p>
+            <Link
+              href="/padroeiros"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-cosmic-gold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-gold rounded"
+            >
+              🛡️ Procurando um padroeiro? Veja quem protege cada causa →
+            </Link>
           </div>
 
           {/* Categorias rápidas */}
