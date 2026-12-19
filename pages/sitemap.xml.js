@@ -22,6 +22,7 @@ function formatDate(date) {
 const staticPages = [
   { url: '/', changefreq: 'daily', priority: '1.0' },
   { url: '/santos', changefreq: 'daily', priority: '0.9' },
+  { url: '/padroeiros', changefreq: 'weekly', priority: '0.8' },
   { url: '/igrejas', changefreq: 'weekly', priority: '0.9' },
   { url: '/aparicoes', changefreq: 'weekly', priority: '0.9' },
   { url: '/calendario', changefreq: 'daily', priority: '0.8' },

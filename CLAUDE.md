@@ -102,6 +102,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - `/` - Modernized home: search field (`BuscaHome`, GET form to `/busca?q=` — the home has no header, so this is its only way into the global search) + "Hoje" block (`HojeNoCeu`: celebration, prayer of the day prayed in place via `OracaoDoDiaModal`, daily sticker unlocked by that prayer, "Continuar minha jornada →") + 4 large hero buttons + "Explore também" grid. ISR (`revalidate: 3600`). **Renders without the global header** (`<Layout hideHeader fullBleed>`).
 - `/santos` - Saints gallery with category chips (`lib/santosCategorias.js`), search and filters; state lives in the URL (`?q=`, `?categoria=<id>`)
 - `/santos/[slug]` - Individual saint detail page
+- `/padroeiros` - Patronage index ("qual santo protege quem?"): topics derived from `santos.padroeiro[]` by `lib/padroeiros.js` (pure; `montarPadroados`, `filtrarPadroados`), search + `?q=` in the URL. Tested in `tests/padroeiros.test.mjs`.
 - `/igrejas` - Churches gallery with search/filter
 - `/igrejas/[slug]` - Individual church detail page
 - `/aparicoes` - Marian apparitions gallery
