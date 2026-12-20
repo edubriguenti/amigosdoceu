@@ -1,6 +1,7 @@
 {
   "_doc": "Relações editoriais entre entidades (arestas NÃO direcionadas). Refs no formato tipo:slug (santo, aparicao, igreja, cristo, oracao, novena). 'rotulo' descreve a relação, não o sentido da aresta. A ordem do array é a ordem de exibição. Santo↔santo fica em santos.json (relacionamentos); oração/novena ↔ santo vem de santoRelacionado. Valide com npm run validate:relacoes.",
   "relacoes": [
+    { "a": "santo:santa-monica", "b": "santo:santo-agostinho", "rotulo": "Mãe e filho" },
     { "a": "aparicao:nossa-senhora-de-fatima", "b": "igreja:santuario-fatima", "rotulo": "Santuário" },
     { "a": "aparicao:nossa-senhora-de-lourdes", "b": "igreja:santuario-lourdes", "rotulo": "Santuário" },
     { "a": "aparicao:nossa-senhora-de-guadalupe", "b": "igreja:basilica-guadalupe", "rotulo": "Basílica" },

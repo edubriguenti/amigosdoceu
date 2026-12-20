@@ -94,21 +94,21 @@
       "tipo": "Memória",
       "descricao": "Mártir siciliana dos primeiros séculos",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["santa-agueda"]
     },
     "6": {
       "nome": "São Paulo Miki e Companheiros, Mártires",
       "tipo": "Memória",
       "descricao": "Mártires do Japão, crucificados em Nagasáqui em 1597",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-paulo-miki"]
     },
     "14": {
       "nome": "Santos Cirilo, Monge, e Metódio, Bispo",
       "tipo": "Memória",
       "descricao": "Apóstolos dos eslavos, padroeiros da Europa",
       "cor": "branco",
-      "santos": []
+      "santos": ["santos-cirilo-e-metodio"]
     },
     "22": {
       "nome": "Cátedra de São Pedro, Apóstolo",
@@ -124,7 +124,7 @@
       "tipo": "Memória",
       "descricao": "Mártires de Cartago, em 203",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["santas-perpetua-e-felicidade"]
     },
     "19": {
       "nome": "São José",
@@ -220,7 +220,7 @@
       "tipo": "Memória",
       "descricao": "Apóstolo de Roma, fundador do Oratório",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-filipe-neri"]
     },
     "31": {
       "nome": "Visitação de Nossa Senhora",
@@ -358,7 +358,7 @@
       "tipo": "Memória",
       "descricao": "Fundador da Companhia de Jesus (jesuítas)",
       "cor": "branco",
-      "santos": []
+      "santos": ["santo-inacio-de-loyola"]
     }
   },
   "agosto": {
@@ -374,7 +374,7 @@
       "tipo": "Memória",
       "descricao": "O Cura d'Ars, padroeiro dos párocos",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-joao-maria-vianney"]
     },
     "5": {
       "nome": "Dedicação da Basílica de Santa Maria Maior",
@@ -411,14 +411,14 @@
       "tipo": "Memória",
       "descricao": "Fundadora das Clarissas, companheira de São Francisco",
       "cor": "branco",
-      "santos": []
+      "santos": ["santa-clara-de-assis"]
     },
     "14": {
       "nome": "São Maximiliano Maria Kolbe, Presbítero e Mártir",
       "tipo": "Memória",
       "descricao": "Franciscano que deu a vida por outro prisioneiro em Auschwitz",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-maximiliano-kolbe"]
     },
     "15": {
       "nome": "Assunção de Nossa Senhora",
@@ -460,7 +460,7 @@
       "tipo": "Memória",
       "descricao": "Mãe de Santo Agostinho, exemplo de oração perseverante",
       "cor": "branco",
-      "santos": []
+      "santos": ["santa-monica"]
     },
     "28": {
       "nome": "Santo Agostinho",

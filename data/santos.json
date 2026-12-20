@@ -863,5 +863,270 @@
     "doutorIgreja": true,
     "popularidade": 50,
     "relacionamentos": []
+  },
+  {
+    "nome": "Santa Águeda",
+    "slug": "santa-agueda",
+    "imagem": null,
+    "descricao": "Águeda viveu em Catânia, na Sicília, no século III. Segundo a tradição, consagrou a vida a Deus e recusou as pretensões de um magistrado romano, o que lhe custou prisão, torturas e a morte durante a perseguição do imperador Décio, por volta de 251. Seu culto se espalhou muito cedo por todo o Ocidente, e seu nome consta no Cânon Romano da Missa. Na tradição popular, é invocada contra incêndios e doenças do peito, e em sua festa se benzem pães. A Igreja celebra sua memória em 5 de fevereiro.",
+    "oracao": "Santa Águeda, virgem e mártir, que preferiste sofrer tudo a renunciar a Cristo, obtém-nos a graça da fidelidade nas provações e a coragem de testemunhar a fé com simplicidade. Protege nossas casas e acompanha os que sofrem na saúde. Amém.",
+    "tags": [
+      "Mártir",
+      "Virgem"
+    ],
+    "dataNascimento": "~230",
+    "dataFalecimento": "~251",
+    "dataCanonizacao": null,
+    "pais": "Itália",
+    "ordemReligiosa": "Leiga",
+    "padroeiro": [
+      "Catânia",
+      "Contra incêndios"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 62,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Paulo Miki e Companheiros",
+    "slug": "sao-paulo-miki",
+    "imagem": null,
+    "descricao": "Paulo Miki nasceu no Japão por volta de 1566, numa família de samurais, e foi educado pelos jesuítas. Tornou-se religioso da Companhia de Jesus e pregador eloquente. Em 1597, durante a perseguição ao cristianismo, foi preso com outros 25 cristãos, entre sacerdotes, religiosos e leigos, inclusive crianças. Foram obrigados a caminhar até Nagasaki e crucificados numa colina em 5 de fevereiro de 1597. Do alto da cruz, Paulo Miki perdoou seus algozes e exortou todos à fé. Foram canonizados por Pio IX em 1862. A Igreja celebra a memória dos Mártires do Japão em 6 de fevereiro.",
+    "oracao": "São Paulo Miki e companheiros mártires, que do alto da cruz perdoastes e proclamastes a alegria do Evangelho, alcançai-nos a fortaleza na fé, o perdão aos que nos ferem e o zelo pela missão da Igreja em todas as nações. Amém.",
+    "tags": [
+      "Mártir",
+      "Jesuíta",
+      "Missionário"
+    ],
+    "dataNascimento": "~1566",
+    "dataFalecimento": "1597",
+    "dataCanonizacao": "1862",
+    "pais": "Japão",
+    "ordemReligiosa": "Companhia de Jesus",
+    "padroeiro": [
+      "Mártires do Japão"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": false,
+    "popularidade": 58,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santos Cirilo e Metódio",
+    "slug": "santos-cirilo-e-metodio",
+    "imagem": null,
+    "descricao": "Irmãos nascidos em Tessalônica, no século IX, Cirilo (Constantino) e Metódio foram enviados pelo imperador de Bizâncio em missão aos povos eslavos da Morávia. Para que o Evangelho fosse ouvido na língua do povo, criaram um alfabeto, o glagolítico, e traduziram a Sagrada Escritura e a liturgia para o eslavo. Defenderam essa escolha diante de Roma, onde o papa Adriano II a aprovou. Cirilo morreu em Roma, em 869, como monge; Metódio foi consagrado bispo e continuou a missão até 885. São Padroeiros da Europa, ao lado de São Bento, por decisão de São João Paulo II em 1980. A Igreja celebra sua memória em 14 de fevereiro.",
+    "oracao": "Santos Cirilo e Metódio, apóstolos dos eslavos, que levastes o Evangelho aos povos em sua própria língua, ajudai-nos a anunciar a fé com respeito às culturas e a trabalhar pela unidade dos cristãos. Amém.",
+    "tags": [
+      "Missionário",
+      "Bispo",
+      "Monge"
+    ],
+    "dataNascimento": "~826",
+    "dataFalecimento": "885",
+    "dataCanonizacao": null,
+    "pais": "Grécia",
+    "ordemReligiosa": "Monges",
+    "padroeiro": [
+      "Europa",
+      "Povos eslavos"
+    ],
+    "periodo": "Idade Média",
+    "doutorIgreja": false,
+    "popularidade": 55,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santas Perpétua e Felicidade",
+    "slug": "santas-perpetua-e-felicidade",
+    "imagem": null,
+    "descricao": "Vibia Perpétua, jovem de família nobre, e Felicidade, sua escrava, estavam entre os catecúmenos presos em Cartago, no norte da África, durante a perseguição do imperador Septímio Severo. Perpétua, mãe de um bebê, deixou um diário da prisão, um dos mais antigos textos cristãos escritos por uma mulher, no qual narra visões e a firmeza diante do pai que lhe suplicava renegar a fé. Felicidade deu à luz na prisão. Ambas foram mortas na arena em 7 de março de 203. Seus nomes constam no Cânon Romano da Missa.",
+    "oracao": "Santas Perpétua e Felicidade, que irmanadas em Cristo venceste as diferenças do mundo e enfrentaste a morte com serenidade, ajudai as mães, os que sofrem perseguição e todos nós a permanecermos fiéis ao Senhor. Amém.",
+    "tags": [
+      "Mártir",
+      "Leiga"
+    ],
+    "dataNascimento": "~181",
+    "dataFalecimento": "203",
+    "dataCanonizacao": null,
+    "pais": "Tunísia",
+    "ordemReligiosa": "Leigas",
+    "padroeiro": [
+      "Mães"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 52,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Filipe Néri",
+    "slug": "sao-filipe-neri",
+    "imagem": null,
+    "descricao": "Filipe Néri nasceu em Florença, em 1515, e aos 18 anos foi a Roma, onde viveu como leigo, ensinando crianças e servindo doentes e peregrinos. Ordenado sacerdote em 1551, tornou-se confessor muito procurado e reuniu em torno de si um grupo de jovens para oração, leitura e obras de caridade, origem do Oratório. Conhecido pelo bom humor e pela alegria cristã, dizia que um coração alegre é mais fácil de ser santo. Fundou a Congregação do Oratório, aprovada em 1575. Morreu em Roma, em 26 de maio de 1595, e foi canonizado em 1622. É chamado \"o Apóstolo de Roma\".",
+    "oracao": "São Filipe Néri, mestre da alegria cristã, que conduzistes tantas almas a Deus com bondade e bom humor, ensinai-nos a servir o Senhor com um coração alegre, simples e humilde. Amém.",
+    "tags": [
+      "Sacerdote",
+      "Fundador",
+      "Confessor"
+    ],
+    "dataNascimento": "1515",
+    "dataFalecimento": "1595",
+    "dataCanonizacao": "1622",
+    "pais": "Itália",
+    "ordemReligiosa": "Congregação do Oratório",
+    "padroeiro": [
+      "Roma",
+      "Humoristas"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": false,
+    "popularidade": 70,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santo Inácio de Loyola",
+    "slug": "santo-inacio-de-loyola",
+    "imagem": null,
+    "descricao": "Íñigo López de Loyola nasceu em 1491, no País Basco, e foi soldado até ser ferido em Pamplona, em 1521. Durante a longa convalescença, a leitura da vida de Cristo e dos santos o converteu. Retirou-se em Manresa, onde começou a escrever os Exercícios Espirituais. Estudou em Paris, onde reuniu companheiros, entre eles Francisco Xavier, e em 1540 o papa Paulo III aprovou a Companhia de Jesus. Foi seu primeiro superior-geral, em Roma, até a morte, em 31 de julho de 1556. Foi canonizado em 1622. Seu lema, \"Para a maior glória de Deus\", resume a espiritualidade jesuíta.",
+    "oracao": "Tomai, Senhor, e recebei toda a minha liberdade, a minha memória, o meu entendimento e toda a minha vontade. Tudo o que tenho e possuo, vós me destes; a vós, Senhor, o restituo. Dai-me somente o vosso amor e a vossa graça; isto me basta. Santo Inácio de Loyola, rogai por nós. Amém.",
+    "tags": [
+      "Fundador",
+      "Jesuíta",
+      "Sacerdote"
+    ],
+    "dataNascimento": "1491",
+    "dataFalecimento": "1556",
+    "dataCanonizacao": "1622",
+    "pais": "Espanha",
+    "ordemReligiosa": "Companhia de Jesus",
+    "padroeiro": [
+      "Retiros espirituais",
+      "Soldados"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": false,
+    "popularidade": 80,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-francisco-xavier",
+        "tipo": "mentor",
+        "descricao": "Reuniu Francisco Xavier entre os primeiros companheiros da Companhia de Jesus"
+      }
+    ]
+  },
+  {
+    "nome": "São João Maria Vianney",
+    "slug": "sao-joao-maria-vianney",
+    "imagem": null,
+    "descricao": "João Maria Vianney, o Cura d'Ars, nasceu em 1786, perto de Lyon, na França, numa família camponesa. Teve grande dificuldade nos estudos, mas foi ordenado sacerdote em 1815. Em 1818 foi enviado a Ars, pequena aldeia de pouca prática religiosa, que transformou com a oração, a penitência, a catequese e, sobretudo, o confessionário, onde passava até 16 horas por dia. Peregrinos de toda a França o procuravam. Morreu em 4 de agosto de 1859, foi canonizado em 1925 e proclamado por Pio XI padroeiro de todos os párocos.",
+    "oracao": "São João Maria Vianney, pastor humilde e incansável, que fizeste do confessionário um lugar de misericórdia, intercede pelos nossos sacerdotes, para que sejam santos e fiéis, e por todos nós, para que busquemos o perdão e a paz de Deus. Amém.",
+    "tags": [
+      "Sacerdote",
+      "Confessor",
+      "Pároco"
+    ],
+    "dataNascimento": "1786",
+    "dataFalecimento": "1859",
+    "dataCanonizacao": "1925",
+    "pais": "França",
+    "ordemReligiosa": "Clero diocesano",
+    "padroeiro": [
+      "Párocos",
+      "Sacerdotes"
+    ],
+    "periodo": "Contemporâneo",
+    "doutorIgreja": false,
+    "popularidade": 78,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santa Clara de Assis",
+    "slug": "santa-clara-de-assis",
+    "imagem": null,
+    "descricao": "Clara nasceu em Assis, por volta de 1194, de família nobre. Tocada pela pregação de São Francisco, deixou a casa paterna na noite de Domingo de Ramos de 1212 e consagrou-se a Deus na pequena igreja da Porciúncula. Estabeleceu-se em São Damião, onde fundou a Ordem das Damas Pobres, as Clarissas, que viviam na pobreza evangélica, na oração e no trabalho. Foi a primeira mulher a escrever uma regra religiosa aprovada pela Igreja. Morreu em 11 de agosto de 1253 e foi canonizada dois anos depois, em 1255. Foi proclamada padroeira da televisão por Pio XII em 1958.",
+    "oracao": "Santa Clara, luz da pobreza evangélica, que seguistes a Cristo com alegria e liberdade, ensinai-nos a confiar na Providência, a amar a oração e a ver o mundo com os olhos de Deus. Amém.",
+    "tags": [
+      "Fundadora",
+      "Virgem",
+      "Religiosa"
+    ],
+    "dataNascimento": "1194",
+    "dataFalecimento": "1253",
+    "dataCanonizacao": "1255",
+    "pais": "Itália",
+    "ordemReligiosa": "Ordem de Santa Clara",
+    "padroeiro": [
+      "Televisão",
+      "Assis"
+    ],
+    "periodo": "Idade Média",
+    "doutorIgreja": false,
+    "popularidade": 80,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-francisco-de-assis",
+        "tipo": "discipulo",
+        "descricao": "Seguiu o ideal de pobreza de Francisco e fundou o ramo feminino da família franciscana"
+      }
+    ]
+  },
+  {
+    "nome": "Santa Mônica",
+    "slug": "santa-monica",
+    "imagem": null,
+    "descricao": "Mônica nasceu em Tagaste, no norte da África, por volta de 331. Casada com Patrício, pagão de temperamento difícil, rezou durante anos pela conversão do marido, que se batizou pouco antes de morrer, e pela do filho Agostinho, que viveu muitos anos afastado da fé. Seguiu-o a Roma e a Milão, onde o encontrou com Santo Ambrósio, e viu o filho batizado na Vigília Pascal de 387. Morreu em Óstia, a caminho de volta à África, no mesmo ano. Sua perseverança na oração e nas lágrimas é exemplo para as mães. A Igreja celebra sua memória em 27 de agosto, véspera da de Santo Agostinho.",
+    "oracao": "Santa Mônica, mãe que rezou com lágrimas e perseverança, intercede por nossas famílias, pelos filhos que se afastaram de Deus e pelas mães que choram por eles. Alcança-nos a confiança de que nenhuma oração feita com fé se perde. Amém.",
+    "tags": [
+      "Mãe",
+      "Viúva",
+      "Leiga"
+    ],
+    "dataNascimento": "~331",
+    "dataFalecimento": "387",
+    "dataCanonizacao": null,
+    "pais": "Argélia",
+    "ordemReligiosa": "Leiga",
+    "padroeiro": [
+      "Mães",
+      "Viúvas"
+    ],
+    "periodo": "Antiguidade Tardia",
+    "doutorIgreja": false,
+    "popularidade": 85,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Maximiliano Maria Kolbe",
+    "slug": "sao-maximiliano-kolbe",
+    "imagem": null,
+    "descricao": "Raimundo Kolbe nasceu em 1894, na Polônia, e entrou para os Frades Menores Conventuais, tomando o nome de Maximiliano Maria. Fundou a Milícia da Imaculada e a revista \"O Cavaleiro da Imaculada\", e criou Niepokalanów, perto de Varsóvia, e uma missão no Japão. Preso pelos nazistas em 1941 e levado a Auschwitz, ofereceu-se para morrer no lugar de um pai de família condenado ao bunker da fome. Morreu em 14 de agosto de 1941, aos 47 anos. Foi canonizado por São João Paulo II em 1982, que o chamou de \"mártir da caridade\".",
+    "oracao": "São Maximiliano Kolbe, que deste a vida por um irmão e consagraste tudo à Imaculada, ensina-nos o amor que se doa até o fim e a confiança filial em Maria. Intercede pelos que sofrem nas prisões e nas guerras. Amém.",
+    "tags": [
+      "Mártir",
+      "Frade",
+      "Sacerdote"
+    ],
+    "dataNascimento": "1894",
+    "dataFalecimento": "1941",
+    "dataCanonizacao": "1982",
+    "pais": "Polônia",
+    "ordemReligiosa": "Frades Menores Conventuais",
+    "padroeiro": [
+      "Prisioneiros",
+      "Dependentes químicos",
+      "Famílias"
+    ],
+    "periodo": "Contemporâneo",
+    "doutorIgreja": false,
+    "popularidade": 82,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-joao-paulo-ii",
+        "tipo": "canonizadoPor",
+        "descricao": "Canonizado em 10 de outubro de 1982"
+      }
+    ]
   }
 ]
