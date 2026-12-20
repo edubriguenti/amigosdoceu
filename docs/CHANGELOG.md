@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-20: dez santos do calendário cadastrados (fev–ago) e ligados aos dias
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** 55 dias do calendário ainda não tinham santo ou lugar ligado; nesses dias o bloco "Hoje", Santos do Dia, o "Conhecer" e o Álbum não tinham o que mostrar (Etapa 2 de `docs/proximas-etapas.md`).
+- **Solução:** cadastro de Santa Águeda, São Paulo Miki e Companheiros, Santos Cirilo e Metódio, Santas Perpétua e Felicidade, São Filipe Néri, Santo Inácio de Loyola, São João Maria Vianney, Santa Clara de Assis, São Maximiliano Kolbe e Santa Mônica em `data/santos.json`, ligados às memórias de 05/02, 06/02, 14/02, 07/03, 26/05, 31/07, 04/08, 11/08, 14/08 e 27/08. Relações: Inácio → mentor de Francisco Xavier, Clara → discípula de Francisco de Assis, Kolbe → canonizado por João Paulo II (em `santos.relacionamentos`) e Mônica ↔ Agostinho (`data/relacoes.json`). As figurinhas entram sozinhas no Álbum (39 → 49 santos).
+- **Benefício:** dez dias do ano passam a ter santo com página, figurinha, busca e link no calendário.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `data/relacoes.json`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 91/91; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens`, `validate:peregrinacoes` sem erros; `npm run build` ok. Build de produção: páginas dos santos, `/calendario?dia=2027-08-27`, `/busca?q=vianney` e `/album-sagrado` respondem 200; em 390px e 1280px sem rolagem horizontal e 0 erros de página (1280px com espera `load`, pois `networkidle` estoura com imagens externas bloqueadas pelo proxy). Captura de tela não conferida.
+- **Limitações:** os 10 santos estão sem imagem (`imagem: null`, placeholder temático) porque o Wikimedia Commons não é acessível deste ambiente; textos de redação própria, a revisar com o responsável editorial; sem leitor de tela. Ainda sem santo: 26/01 (Timóteo e Tito), apóstolos e evangelistas, festas marianas de agosto/setembro, entre outros (45 dias).
+
 ## 2026-12-19: /padroeiros, "qual santo protege quem?"
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)
