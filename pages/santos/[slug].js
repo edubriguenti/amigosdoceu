@@ -9,6 +9,7 @@ import { motion } from 'framer-motion'
 import FigurinhaNoSite from '../../components/album/FigurinhaNoSite'
 import EntidadesRelacionadas from '../../components/EntidadesRelacionadas'
 import BotaoRezei from '../../components/BotaoRezei'
+import CreditoImagem from '../../components/CreditoImagem'
 import { resumoFigurinha } from '../../lib/albumData'
 import { getRelacionadas, getFestaDoSanto } from '../../lib/relacoes'
 
@@ -119,7 +120,7 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
       <article className="py-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="max-w-4xl mx-auto px-4">
-            <div className="relative img-hero rounded-lg shadow-lg mb-6 overflow-hidden">
+            <div className="relative img-hero rounded-lg shadow-lg mb-2 overflow-hidden">
               <ImagemSagrada
                   src={saint.imagem}
                   icone="✨"
@@ -133,7 +134,8 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
                 <FavoritoButton tipo="santos" item={saint} variant="button" size="md" />
               </div>
             </div>
-            <h1 className="text-3xl font-serif mb-3">{saint.nome}</h1>
+            <CreditoImagem credito={saint.imagemCredito} />
+            <h1 className="text-3xl font-serif mt-4 mb-3">{saint.nome}</h1>
             {festa && (
               <p className="mb-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cosmic-gold/40 bg-cosmic-gold/10 text-sm text-cosmic-gold">

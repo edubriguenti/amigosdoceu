@@ -771,7 +771,7 @@
   {
     "nome": "Santo Antão, Abade",
     "slug": "santo-antao-abade",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/6/68/San_Antonio_Abad_%28Zurbar%C3%A1n%29.jpg",
     "descricao": "Antão nasceu por volta de 251, no Egito, de família cristã e abastada. Aos vinte anos, ouvindo no Evangelho as palavras \"vai, vende o que tens e dá aos pobres\" (Mt 19,21), distribuiu a herança e retirou-se para a solidão. Viveu décadas no deserto, entre oração, trabalho manual e combate espiritual, e atraiu discípulos que formaram as primeiras comunidades de monges. Por isso é chamado o pai dos monges. Santo Atanásio de Alexandria escreveu sua Vida, que difundiu o ideal monástico no Oriente e no Ocidente e marcou a conversão de Santo Agostinho. Antão saiu do deserto apenas para fortalecer os cristãos perseguidos e para apoiar Atanásio contra o arianismo. Morreu por volta de 356, com cerca de 105 anos. A Igreja celebra sua memória em 17 de janeiro.",
     "oracao": "Santo Antão, pai dos monges, que deixastes tudo para seguir a Cristo no silêncio do deserto, ensinai-nos a desapegar o coração e a perseverar na oração e no trabalho. Defendei-nos nas tentações e conduzi-nos pelo caminho da humildade. Amém.",
     "tags": ["Monges", "Pobreza"],
@@ -789,7 +789,7 @@
   {
     "nome": "Santa Inês",
     "slug": "santa-ines",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/1/10/Alonso_Cano_-_Saint_Agnes_-_c._1624%E2%80%931638.jpg",
     "descricao": "Inês nasceu em Roma, por volta do ano 291, em uma família cristã. Ainda menina, com cerca de doze ou treze anos, recusou-se a renunciar à fé e a casar-se com um pretendente pagão, consagrando-se a Cristo. Foi denunciada como cristã e martirizada em Roma, por volta de 304, durante a perseguição de Diocleciano. Santo Ambrósio e o Papa Dâmaso a celebraram em seus escritos, e seu culto se espalhou cedo por toda a Igreja. Seu nome aparece no Cânon Romano da Missa. Está sepultada em Roma, na Basílica de Santa Inês Fora dos Muros. Em sua festa são abençoados dois cordeiros, de cuja lã são feitos os pálios dos arcebispos metropolitanos. A Igreja celebra sua memória em 21 de janeiro.",
     "oracao": "Santa Inês, virgem e mártir, que preferistes a morte a trair o amor de Cristo, alcançai-nos a pureza de coração e a coragem de testemunhar a fé. Protegei os jovens e as crianças e ajudai-nos a seguir o Cordeiro de Deus por onde quer que Ele nos conduza. Amém.",
     "tags": ["Mártir", "Virgem", "Juventude"],
@@ -807,7 +807,7 @@
   {
     "nome": "São Francisco de Sales",
     "slug": "sao-francisco-de-sales",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Saint_Francois_de_Sales%2C_eveque_de_Geneve_MET_DP819836.jpg/960px-Saint_Francois_de_Sales%2C_eveque_de_Geneve_MET_DP819836.jpg",
     "descricao": "Francisco nasceu em 21 de agosto de 1567, no castelo de Sales, na Saboia, e estudou Direito em Pádua antes de seguir o chamado ao sacerdócio. Ordenado em 1593, pregou entre os calvinistas do Chablais com mansidão e paciência, conquistando muitos pela caridade e pelos escritos distribuídos de casa em casa. Foi nomeado bispo de Genebra, com sede em Annecy, em 1602. Escreveu a Introdução à Vida Devota (Filoteia), que ensina que a santidade é possível a todos, em qualquer estado de vida, e o Tratado do Amor de Deus. Com Santa Joana de Chantal fundou a Ordem da Visitação, em 1610. Morreu em Lyon, em 28 de dezembro de 1622. Foi canonizado em 1665 e declarado Doutor da Igreja em 1877. Em 1923 foi proclamado padroeiro dos jornalistas e escritores. A Igreja celebra sua memória em 24 de janeiro.",
     "oracao": "São Francisco de Sales, apóstolo da doçura, que ensinastes que a santidade se vive no dia a dia, obtende-nos a mansidão no falar e no escrever e o desejo de amar a Deus em todas as coisas. Protegei os que comunicam a verdade com caridade. Amém.",
     "tags": ["Bispo", "Doutor da Igreja", "Escritor"],
@@ -825,7 +825,7 @@
   {
     "nome": "São Basílio Magno",
     "slug": "sao-basilio-magno",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Novgorod_School_-_Saint_Basil_the_Great_-_NG.M.01523_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
     "descricao": "Basílio nasceu por volta de 330, em Cesareia da Capadócia (atual Turquia), em uma família de santos: sua avó Macrina, seus irmãos Gregório de Nissa e Pedro de Sebaste e sua irmã Macrina são venerados pela Igreja. Estudou em Constantinopla e Atenas, onde se tornou amigo de Gregório Nazianzeno. Depois de visitar monges no Egito e na Síria, retirou-se para a vida ascética no Ponto e escreveu as Regras que ainda orientam o monaquismo oriental. Ordenado sacerdote e, em 370, eleito bispo de Cesareia, defendeu a fé de Niceia contra o arianismo, enfrentou o poder imperial e organizou uma grande obra de assistência aos pobres e doentes. Escreveu sobre o Espírito Santo e sobre a obra da criação (Hexamerão). A liturgia que leva seu nome ainda é celebrada no Oriente. Morreu em 1º de janeiro de 379. É Doutor da Igreja. A Igreja celebra sua memória, com Gregório Nazianzeno, em 2 de janeiro.",
     "oracao": "São Basílio Magno, pastor e mestre da fé, que uniu a oração à caridade para com os pobres, alcançai-nos o amor ao estudo da Palavra de Deus e a generosidade com os necessitados. Intercedei pela unidade dos cristãos do Oriente e do Ocidente. Amém.",
     "tags": ["Bispo", "Doutor da Igreja", "Monges", "Caridade"],
@@ -849,7 +849,7 @@
   {
     "nome": "São Gregório Nazianzeno",
     "slug": "sao-gregorio-nazianzeno",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Gregory_of_Nazianzus_from_Vasilyevskiy_chin_%2815th_c.%2C_GTG%29.jpg",
     "descricao": "Gregório nasceu por volta de 329, em Arianzo, perto de Nazianzo, na Capadócia (atual Turquia), filho do bispo local. Estudou em Cesareia, Alexandria e Atenas, onde firmou amizade com Basílio de Cesareia. Ordenado sacerdote e depois bispo, foi chamado a Constantinopla em 379 para sustentar a fé de Niceia numa cidade dominada pelo arianismo. Ali pronunciou os célebres Cinco Discursos Teológicos sobre a Trindade, que lhe renderam o título de \"o Teólogo\" na tradição oriental. Presidiu brevemente o Concílio de Constantinopla, em 381, e retirou-se depois para Nazianzo, onde escreveu cartas, discursos e poemas. Morreu por volta de 390. É Doutor da Igreja, e seus discursos de Natal e de Páscoa são lidos até hoje na liturgia. A Igreja celebra sua memória, com Basílio Magno, em 2 de janeiro.",
     "oracao": "São Gregório Nazianzeno, mestre do mistério da Santíssima Trindade, que uniu a sabedoria à poesia e à amizade, alcançai-nos a graça de conhecer e amar o Deus uno e trino e de professar a fé com palavras fiéis e corações humildes. Amém.",
     "tags": ["Bispo", "Doutor da Igreja", "Poeta", "Escritor"],
@@ -867,7 +867,7 @@
   {
     "nome": "Santa Águeda",
     "slug": "santa-agueda",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Francisco_de_Zurbar%C3%A1n_031.jpg/960px-Francisco_de_Zurbar%C3%A1n_031.jpg",
     "descricao": "Águeda viveu em Catânia, na Sicília, no século III. Segundo a tradição, consagrou a vida a Deus e recusou as pretensões de um magistrado romano, o que lhe custou prisão, torturas e a morte durante a perseguição do imperador Décio, por volta de 251. Seu culto se espalhou muito cedo por todo o Ocidente, e seu nome consta no Cânon Romano da Missa. Na tradição popular, é invocada contra incêndios e doenças do peito, e em sua festa se benzem pães. A Igreja celebra sua memória em 5 de fevereiro.",
     "oracao": "Santa Águeda, virgem e mártir, que preferiste sofrer tudo a renunciar a Cristo, obtém-nos a graça da fidelidade nas provações e a coragem de testemunhar a fé com simplicidade. Protege nossas casas e acompanha os que sofrem na saúde. Amém.",
     "tags": [
@@ -891,7 +891,7 @@
   {
     "nome": "São Paulo Miki e Companheiros",
     "slug": "sao-paulo-miki",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/The_Martyrdom_of_Saint_Paul_Miki_and_Companions_%281596%29.jpg/960px-The_Martyrdom_of_Saint_Paul_Miki_and_Companions_%281596%29.jpg",
     "descricao": "Paulo Miki nasceu no Japão por volta de 1566, numa família de samurais, e foi educado pelos jesuítas. Tornou-se religioso da Companhia de Jesus e pregador eloquente. Em 1597, durante a perseguição ao cristianismo, foi preso com outros 25 cristãos, entre sacerdotes, religiosos e leigos, inclusive crianças. Foram obrigados a caminhar até Nagasaki e crucificados numa colina em 5 de fevereiro de 1597. Do alto da cruz, Paulo Miki perdoou seus algozes e exortou todos à fé. Foram canonizados por Pio IX em 1862. A Igreja celebra a memória dos Mártires do Japão em 6 de fevereiro.",
     "oracao": "São Paulo Miki e companheiros mártires, que do alto da cruz perdoastes e proclamastes a alegria do Evangelho, alcançai-nos a fortaleza na fé, o perdão aos que nos ferem e o zelo pela missão da Igreja em todas as nações. Amém.",
     "tags": [
@@ -915,7 +915,7 @@
   {
     "nome": "Santos Cirilo e Metódio",
     "slug": "santos-cirilo-e-metodio",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Saints_Cyril_and_Methodius.jpg/960px-Saints_Cyril_and_Methodius.jpg",
     "descricao": "Irmãos nascidos em Tessalônica, no século IX, Cirilo (Constantino) e Metódio foram enviados pelo imperador de Bizâncio em missão aos povos eslavos da Morávia. Para que o Evangelho fosse ouvido na língua do povo, criaram um alfabeto, o glagolítico, e traduziram a Sagrada Escritura e a liturgia para o eslavo. Defenderam essa escolha diante de Roma, onde o papa Adriano II a aprovou. Cirilo morreu em Roma, em 869, como monge; Metódio foi consagrado bispo e continuou a missão até 885. São Padroeiros da Europa, ao lado de São Bento, por decisão de São João Paulo II em 1980. A Igreja celebra sua memória em 14 de fevereiro.",
     "oracao": "Santos Cirilo e Metódio, apóstolos dos eslavos, que levastes o Evangelho aos povos em sua própria língua, ajudai-nos a anunciar a fé com respeito às culturas e a trabalhar pela unidade dos cristãos. Amém.",
     "tags": [
@@ -940,7 +940,7 @@
   {
     "nome": "Santas Perpétua e Felicidade",
     "slug": "santas-perpetua-e-felicidade",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Sanctae_Perpetua_Felicitas.jpg",
     "descricao": "Vibia Perpétua, jovem de família nobre, e Felicidade, sua escrava, estavam entre os catecúmenos presos em Cartago, no norte da África, durante a perseguição do imperador Septímio Severo. Perpétua, mãe de um bebê, deixou um diário da prisão, um dos mais antigos textos cristãos escritos por uma mulher, no qual narra visões e a firmeza diante do pai que lhe suplicava renegar a fé. Felicidade deu à luz na prisão. Ambas foram mortas na arena em 7 de março de 203. Seus nomes constam no Cânon Romano da Missa.",
     "oracao": "Santas Perpétua e Felicidade, que irmanadas em Cristo venceste as diferenças do mundo e enfrentaste a morte com serenidade, ajudai as mães, os que sofrem perseguição e todos nós a permanecermos fiéis ao Senhor. Amém.",
     "tags": [
@@ -963,7 +963,7 @@
   {
     "nome": "São Filipe Néri",
     "slug": "sao-filipe-neri",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Guido_Reni_-_St_Filippo_Neri_in_Ecstasy_-_WGA19295.jpg",
     "descricao": "Filipe Néri nasceu em Florença, em 1515, e aos 18 anos foi a Roma, onde viveu como leigo, ensinando crianças e servindo doentes e peregrinos. Ordenado sacerdote em 1551, tornou-se confessor muito procurado e reuniu em torno de si um grupo de jovens para oração, leitura e obras de caridade, origem do Oratório. Conhecido pelo bom humor e pela alegria cristã, dizia que um coração alegre é mais fácil de ser santo. Fundou a Congregação do Oratório, aprovada em 1575. Morreu em Roma, em 26 de maio de 1595, e foi canonizado em 1622. É chamado \"o Apóstolo de Roma\".",
     "oracao": "São Filipe Néri, mestre da alegria cristã, que conduzistes tantas almas a Deus com bondade e bom humor, ensinai-nos a servir o Senhor com um coração alegre, simples e humilde. Amém.",
     "tags": [
@@ -988,7 +988,7 @@
   {
     "nome": "Santo Inácio de Loyola",
     "slug": "santo-inacio-de-loyola",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/St._Ignatius_of_Loyola_by_Peter_Paul_Rubens.jpg/960px-St._Ignatius_of_Loyola_by_Peter_Paul_Rubens.jpg",
     "descricao": "Íñigo López de Loyola nasceu em 1491, no País Basco, e foi soldado até ser ferido em Pamplona, em 1521. Durante a longa convalescença, a leitura da vida de Cristo e dos santos o converteu. Retirou-se em Manresa, onde começou a escrever os Exercícios Espirituais. Estudou em Paris, onde reuniu companheiros, entre eles Francisco Xavier, e em 1540 o papa Paulo III aprovou a Companhia de Jesus. Foi seu primeiro superior-geral, em Roma, até a morte, em 31 de julho de 1556. Foi canonizado em 1622. Seu lema, \"Para a maior glória de Deus\", resume a espiritualidade jesuíta.",
     "oracao": "Tomai, Senhor, e recebei toda a minha liberdade, a minha memória, o meu entendimento e toda a minha vontade. Tudo o que tenho e possuo, vós me destes; a vós, Senhor, o restituo. Dai-me somente o vosso amor e a vossa graça; isto me basta. Santo Inácio de Loyola, rogai por nós. Amém.",
     "tags": [
@@ -1019,7 +1019,8 @@
   {
     "nome": "São João Maria Vianney",
     "slug": "sao-joao-maria-vianney",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Ars_Jean-Marie_Vianney_Cabuchet.jpg/960px-Ars_Jean-Marie_Vianney_Cabuchet.jpg",
+    "imagemCredito": {"autor": "Andreas König", "licenca": "CC BY-SA 3.0", "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br", "fonteUrl": "https://commons.wikimedia.org/wiki/File:Ars_Jean-Marie_Vianney_Cabuchet.jpg"},
     "descricao": "João Maria Vianney, o Cura d'Ars, nasceu em 1786, perto de Lyon, na França, numa família camponesa. Teve grande dificuldade nos estudos, mas foi ordenado sacerdote em 1815. Em 1818 foi enviado a Ars, pequena aldeia de pouca prática religiosa, que transformou com a oração, a penitência, a catequese e, sobretudo, o confessionário, onde passava até 16 horas por dia. Peregrinos de toda a França o procuravam. Morreu em 4 de agosto de 1859, foi canonizado em 1925 e proclamado por Pio XI padroeiro de todos os párocos.",
     "oracao": "São João Maria Vianney, pastor humilde e incansável, que fizeste do confessionário um lugar de misericórdia, intercede pelos nossos sacerdotes, para que sejam santos e fiéis, e por todos nós, para que busquemos o perdão e a paz de Deus. Amém.",
     "tags": [
@@ -1044,7 +1045,7 @@
   {
     "nome": "Santa Clara de Assis",
     "slug": "santa-clara-de-assis",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Simone_Martini_047.jpg/960px-Simone_Martini_047.jpg",
     "descricao": "Clara nasceu em Assis, por volta de 1194, de família nobre. Tocada pela pregação de São Francisco, deixou a casa paterna na noite de Domingo de Ramos de 1212 e consagrou-se a Deus na pequena igreja da Porciúncula. Estabeleceu-se em São Damião, onde fundou a Ordem das Damas Pobres, as Clarissas, que viviam na pobreza evangélica, na oração e no trabalho. Foi a primeira mulher a escrever uma regra religiosa aprovada pela Igreja. Morreu em 11 de agosto de 1253 e foi canonizada dois anos depois, em 1255. Foi proclamada padroeira da televisão por Pio XII em 1958.",
     "oracao": "Santa Clara, luz da pobreza evangélica, que seguistes a Cristo com alegria e liberdade, ensinai-nos a confiar na Providência, a amar a oração e a ver o mundo com os olhos de Deus. Amém.",
     "tags": [
@@ -1075,7 +1076,7 @@
   {
     "nome": "Santa Mônica",
     "slug": "santa-monica",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/9/92/Monica_of_Hippo_by_Gozzoli.jpg",
     "descricao": "Mônica nasceu em Tagaste, no norte da África, por volta de 331. Casada com Patrício, pagão de temperamento difícil, rezou durante anos pela conversão do marido, que se batizou pouco antes de morrer, e pela do filho Agostinho, que viveu muitos anos afastado da fé. Seguiu-o a Roma e a Milão, onde o encontrou com Santo Ambrósio, e viu o filho batizado na Vigília Pascal de 387. Morreu em Óstia, a caminho de volta à África, no mesmo ano. Sua perseverança na oração e nas lágrimas é exemplo para as mães. A Igreja celebra sua memória em 27 de agosto, véspera da de Santo Agostinho.",
     "oracao": "Santa Mônica, mãe que rezou com lágrimas e perseverança, intercede por nossas famílias, pelos filhos que se afastaram de Deus e pelas mães que choram por eles. Alcança-nos a confiança de que nenhuma oração feita com fé se perde. Amém.",
     "tags": [
@@ -1100,7 +1101,7 @@
   {
     "nome": "São Maximiliano Maria Kolbe",
     "slug": "sao-maximiliano-kolbe",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Fr.Maximilian_Kolbe_1936.jpg",
     "descricao": "Raimundo Kolbe nasceu em 1894, na Polônia, e entrou para os Frades Menores Conventuais, tomando o nome de Maximiliano Maria. Fundou a Milícia da Imaculada e a revista \"O Cavaleiro da Imaculada\", e criou Niepokalanów, perto de Varsóvia, e uma missão no Japão. Preso pelos nazistas em 1941 e levado a Auschwitz, ofereceu-se para morrer no lugar de um pai de família condenado ao bunker da fome. Morreu em 14 de agosto de 1941, aos 47 anos. Foi canonizado por São João Paulo II em 1982, que o chamou de \"mártir da caridade\".",
     "oracao": "São Maximiliano Kolbe, que deste a vida por um irmão e consagraste tudo à Imaculada, ensina-nos o amor que se doa até o fim e a confiança filial em Maria. Intercede pelos que sofrem nas prisões e nas guerras. Amém.",
     "tags": [
@@ -1132,7 +1133,7 @@
   {
     "nome": "São Marcos Evangelista",
     "slug": "sao-marcos-evangelista",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/GRM_Inv._J-3179.jpg/960px-GRM_Inv._J-3179.jpg",
     "descricao": "Marcos, chamado também João Marcos, é o autor do segundo Evangelho, o mais antigo e o mais breve. Os Atos dos Apóstolos mostram sua mãe, Maria, abrindo a casa de Jerusalém onde a comunidade se reunia para rezar. Acompanhou Paulo e Barnabé na primeira viagem missionária e, mais tarde, esteve com Pedro, que o chama de \"meu filho Marcos\" na primeira carta. A tradição antiga, a partir de Papias de Hierápolis, o apresenta como intérprete de Pedro, de cuja pregação teria nascido o seu Evangelho. Segundo a tradição, fundou a Igreja de Alexandria, no Egito, e ali morreu mártir. Suas relíquias repousam em Veneza, de que é padroeiro, na Basílica de São Marcos. O símbolo do leão alado lembra o início do Evangelho, com a voz que clama no deserto. A Igreja celebra sua festa em 25 de abril.",
     "oracao": "São Marcos, evangelista, que anunciastes com simplicidade e vigor a Boa-Nova de Jesus Cristo, Filho de Deus, fazei-nos ouvir a voz que clama no deserto e seguir o Senhor com fé corajosa. Amém.",
     "tags": [
@@ -1164,7 +1165,7 @@
   {
     "nome": "São Lucas Evangelista",
     "slug": "sao-lucas-evangelista",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Mistr_Theodorik%2C_Sv._Luk%C3%A1%C5%A1_Evangelista%2C_N%C3%A1rodn%C3%AD_galerie_v_Praze.jpg/960px-Mistr_Theodorik%2C_Sv._Luk%C3%A1%C5%A1_Evangelista%2C_N%C3%A1rodn%C3%AD_galerie_v_Praze.jpg",
     "descricao": "Lucas, nascido em Antioquia da Síria, era médico e, segundo a tradição, de origem pagã. É o autor do terceiro Evangelho e dos Atos dos Apóstolos, obra única em dois volumes dedicada a Teófilo. Companheiro de Paulo em partes de suas viagens, é lembrado nas cartas do apóstolo como \"o querido médico\" e como o único que permanecia a seu lado na prisão. O seu Evangelho guarda a infância de Jesus, as parábolas da misericórdia, como o Bom Samaritano e o Filho Pródigo, e a atenção especial aos pobres, às mulheres e aos pecadores. Uma tradição antiga lhe atribui o costume de retratar Nossa Senhora, o que o fez padroeiro dos pintores. A Igreja celebra sua festa em 18 de outubro.",
     "oracao": "São Lucas, médico e evangelista, que anunciastes a misericórdia de Deus e a ternura de Cristo pelos pobres e pecadores, intercedei por todos os que cuidam dos doentes e dai-nos um coração aberto ao Evangelho da compaixão. Amém.",
     "tags": [
@@ -1196,7 +1197,7 @@
   {
     "nome": "São Mateus Apóstolo e Evangelista",
     "slug": "sao-mateus-apostolo",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Guido_Reni_-_St_Matthew_and_the_Angel_-_WGA19308.jpg",
     "descricao": "Mateus, também chamado Levi, era cobrador de impostos em Cafarnaum, ofício malvisto pelos judeus por servir ao poder romano. Jesus o viu sentado na coletoria, disse-lhe \"Segue-me\", e ele se levantou e o seguiu; em sua casa, o Senhor sentou-se à mesa com publicanos e pecadores. Foi um dos Doze, e a tradição lhe atribui o primeiro Evangelho, escrito para leitores de origem judaica, que mostra Jesus como o Messias prometido nas Escrituras. Contém o Sermão da Montanha e as bem-aventuranças. Sobre seu fim, as tradições divergem. A Igreja celebra sua festa em 21 de setembro.",
     "oracao": "São Mateus, que deixastes tudo ao primeiro chamado de Jesus, ensinai-nos a responder sem demora à sua voz, a desprender o coração do dinheiro e a acolher os pecadores como o Senhor os acolheu. Amém.",
     "tags": [
@@ -1221,7 +1222,7 @@
   {
     "nome": "São Tomé Apóstolo",
     "slug": "sao-tome-apostolo",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Georges_de_La_Tour_-_St._Thomas_-_Google_Art_Project.jpg/960px-Georges_de_La_Tour_-_St._Thomas_-_Google_Art_Project.jpg",
     "descricao": "Tomé, chamado Dídimo, \"o gêmeo\", era um dos Doze. No Evangelho de João, ele se oferece para subir a Jerusalém com Jesus, dizendo: \"Vamos também nós, para morrermos com ele\", e pergunta na Última Ceia: \"Senhor, não sabemos para onde vais; como podemos conhecer o caminho?\". Ausente quando Jesus ressuscitado apareceu aos discípulos, disse que só creria se visse e tocasse as chagas. Oito dias depois, o Senhor o convidou a tocá-las, e Tomé exclamou: \"Meu Senhor e meu Deus!\". Segundo antiga tradição, levou o Evangelho à Índia, onde morreu mártir, e as comunidades cristãs de São Tomé, no sul do país, remontam a ele. A Igreja celebra sua festa em 3 de julho.",
     "oracao": "São Tomé, que da dúvida passastes à mais bela profissão de fé, ajudai-nos a reconhecer Cristo vivo no meio de nós e a dizer, com o coração inteiro: Meu Senhor e meu Deus! Amém.",
     "tags": [
@@ -1247,7 +1248,7 @@
   {
     "nome": "São Tiago Maior",
     "slug": "sao-tiago-maior",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/El_Greco_and_Studio_-_Saint_James_the_Greater%2C_Frati_68d.jpg/960px-El_Greco_and_Studio_-_Saint_James_the_Greater%2C_Frati_68d.jpg",
     "descricao": "Tiago, filho de Zebedeu e irmão de João, era pescador na Galileia e foi chamado por Jesus junto com o irmão, que o Senhor apelidou de \"filhos do trovão\". Com Pedro e João, esteve ao lado de Jesus na Transfiguração, na ressurreição da filha de Jairo e na agonia do Getsêmani. Foi o primeiro dos Doze a dar a vida por Cristo: Herodes Agripa o mandou matar à espada, por volta do ano 44, em Jerusalém. A tradição conta que seus restos foram levados à Galícia, na Espanha, onde nasceu Santiago de Compostela, destino do Caminho de Santiago e uma das maiores peregrinações do mundo. É padroeiro da Espanha e dos peregrinos. A Igreja celebra sua festa em 25 de julho.",
     "oracao": "São Tiago, apóstolo e peregrino, que bebestes o cálice do Senhor e fostes fiel até o martírio, guiai os nossos passos no caminho da fé e conduzi-nos, com alegria, ao encontro de Cristo. Amém.",
     "tags": [
@@ -1273,7 +1274,7 @@
   {
     "nome": "São Joaquim e Santa Ana",
     "slug": "sao-joaquim-e-santa-ana",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Giotto_di_Bondone_-_No._6_Scenes_from_the_Life_of_Joachim_-_6._Meeting_at_the_Golden_Gate_-_WGA09176.jpg",
     "descricao": "Joaquim e Ana são os pais de Nossa Senhora e, portanto, os avós de Jesus. Seus nomes não aparecem nos Evangelhos: vêm de um escrito antigo, o Protoevangelho de Tiago, do século II, que narra o casal já idoso e sem filhos, rezando com confiança até que Deus lhes concedesse Maria. A Igreja não toma esse relato como história garantida, mas acolhe com carinho a devoção, que se espalhou no Oriente e no Ocidente. Ana é invocada como protetora das mães e das famílias, e o casal, como o dos avós. A Igreja celebra a memória dos dois em 26 de julho, dia em que muitos homenageiam os avós.",
     "oracao": "São Joaquim e Santa Ana, avós de Jesus e pais da Virgem Maria, protegei os nossos avós e as nossas famílias. Ensinai-nos a esperar em Deus e a transmitir a fé aos que vêm depois de nós. Amém.",
     "tags": [
@@ -1299,7 +1300,8 @@
   {
     "nome": "Santa Marta de Betânia",
     "slug": "santa-marta-de-betania",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Santa_Marta_%28Juan_de_Vald%C3%A9s_Leal%29.jpg/960px-Santa_Marta_%28Juan_de_Vald%C3%A9s_Leal%29.jpg",
+    "imagemCredito": {"autor": "Jl FilpoC", "licenca": "CC BY-SA 4.0", "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br", "fonteUrl": "https://commons.wikimedia.org/wiki/File:Santa_Marta_(Juan_de_Vald%C3%A9s_Leal).jpg"},
     "descricao": "Marta vivia em Betânia, perto de Jerusalém, com os irmãos Maria e Lázaro, e acolhia Jesus em sua casa. O Evangelho de Lucas a mostra atarefada com o serviço enquanto Maria escutava o Mestre; Jesus, com carinho, a chama duas vezes pelo nome e lembra que uma só coisa é necessária. No Evangelho de João, diante do túmulo do irmão, é ela quem confessa: \"Eu creio que tu és o Cristo, o Filho de Deus\", e ouve a palavra \"Eu sou a ressurreição e a vida\". Marta une serviço e oração: lembra que a hospitalidade e o trabalho bem-feito também são caminho para Deus. É padroeira das donas de casa e de quem cozinha e serve. A Igreja celebra sua memória em 29 de julho.",
     "oracao": "Santa Marta, que servistes o Senhor em vossa casa e professastes a fé na ressurreição, ensinai-nos a unir o trabalho e a oração, e a receber cada pessoa como se recebêssemos o próprio Cristo. Amém.",
     "tags": [
@@ -1324,7 +1326,7 @@
   {
     "nome": "Santa Maria Madalena",
     "slug": "santa-maria-madalena",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Georges_de_La_Tour_-_Magdalen_of_Night_Light_-_WGA12337.jpg",
     "descricao": "Maria de Magdala, na Galileia, foi libertada por Jesus de sete demônios e passou a segui-lo e a servi-lo com seus bens, junto com outras mulheres. Esteve ao pé da cruz e viu o lugar onde Jesus foi sepultado. Na manhã da Páscoa, foi ao túmulo, chorou diante dele vazio, e o Ressuscitado a chamou pelo nome; ela foi a primeira a vê-lo e a anunciar aos discípulos: \"Vi o Senhor\". Por isso a tradição a chama de \"apóstola dos apóstolos\", e em 2016 o Papa Francisco elevou a data de sua memória à categoria de festa. No Ocidente, a figura de Maria Madalena foi muitas vezes confundida com a da pecadora arrependida e com Maria de Betânia, mas os Evangelhos não as identificam. A Igreja celebra sua festa em 22 de julho.",
     "oracao": "Santa Maria Madalena, que fostes a primeira a ver o Senhor ressuscitado e a anunciá-lo, alcançai-nos o dom de procurar Jesus com amor perseverante e de reconhecê-lo quando ele nos chamar pelo nome. Amém.",
     "tags": [
@@ -1350,7 +1352,7 @@
   {
     "nome": "São Vicente de Paulo",
     "slug": "sao-vicente-de-paulo",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Simon_Fran%C3%A7ois_de_Tours_-_Portrait_Vincent_de_Paul_%284x5_cropped%29.jpeg",
     "descricao": "Vicente nasceu em 1581, em Pouy, na França, de família camponesa, e foi ordenado sacerdote em 1600. Marcado pelo encontro com os doentes e os camponeses abandonados, dedicou a vida aos pobres. Fundou, em 1625, a Congregação da Missão, os padres lazaristas, para evangelizar o campo e formar o clero, e, em 1633, com Santa Luísa de Marillac, as Filhas da Caridade, irmãs que serviam os pobres em suas casas, nos hospitais e nas ruas. Organizou a ajuda aos feridos de guerra, a crianças abandonadas e a prisioneiros. Morreu em Paris, em 27 de setembro de 1660, e foi canonizado em 1737. Leão XIII o proclamou padroeiro de todas as obras de caridade. As Conferências Vicentinas, que levam seu nome, continuam o serviço aos pobres no mundo todo.",
     "oracao": "São Vicente de Paulo, pai dos pobres, que vistes no rosto de cada necessitado o rosto de Cristo, dai-nos um coração generoso e ativo no serviço dos que sofrem, e ensinai-nos a amar sem esperar recompensa. Amém.",
     "tags": [
@@ -1376,7 +1378,7 @@
   {
     "nome": "São Luís Gonzaga",
     "slug": "sao-luis-gonzaga",
-    "imagem": null,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Schultz_Saint_Aloysius_Gonzaga.jpg/960px-Schultz_Saint_Aloysius_Gonzaga.jpg",
     "descricao": "Luís nasceu em 1568, em Castiglione delle Stiviere, na Itália, primogênito do marquês de Castiglione. Criado na corte, renunciou ao título e à herança para entrar na Companhia de Jesus em 1585, apesar da oposição do pai. Noviço e estudante em Roma, distinguiu-se pela oração, pela penitência e pela caridade. Quando uma epidemia de peste atingiu a cidade, em 1591, passou a cuidar dos doentes nos hospitais, contraiu a doença e morreu em 21 de junho de 1591, com apenas 23 anos. Foi canonizado em 1726 e, em 1926, Pio XI o proclamou padroeiro da juventude cristã. A Igreja celebra sua memória em 21 de junho.",
     "oracao": "São Luís Gonzaga, jovem que preferistes Cristo às riquezas e ao poder, e que gastastes a vida a serviço dos doentes, protegei a juventude e alcançai-nos a pureza de coração e a coragem de seguir o Senhor. Amém.",
     "tags": [
