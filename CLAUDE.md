@@ -76,6 +76,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - **`santos.json`** - Saints database with fields:
   - Core: `nome`, `slug`, `imagem`, `descricao`, `oracao`, `tags`
   - Metadata: `dataNascimento`, `dataFalecimento`, `dataCanonizacao`, `pais`, `ordemReligiosa`, `padroeiro[]`, `periodo`, `doutorIgreja`, `popularidade`
+  - `imagemCredito` (opcional): `{ autor, licenca, licencaUrl, fonteUrl }` — obrigatório quando a imagem exige atribuição (CC BY / CC BY-SA); aparece em `/santos/[slug]` via `components/CreditoImagem.js`
 
 - **`igrejas.json`** - Churches/basilicas with fields:
   - Core: `nome`, `local`, `slug`, `imagem`, `descricao`
