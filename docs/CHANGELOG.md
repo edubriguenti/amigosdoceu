@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-21: dez santos do calendário (jun–out) cadastrados e ligados aos dias
+
+- **PR:** a registrar após a abertura (ver histórico do repositório)
+- **Problema:** 45 dias do calendário ainda não tinham santo ou lugar ligado; entre eles os evangelistas, apóstolos e santos de grande devoção (Etapa 2 de `docs/proximas-etapas.md`).
+- **Solução:** cadastro de São Marcos, São Lucas e São Mateus (evangelistas), São Tomé, São Tiago Maior, Santa Maria Madalena, Santa Marta de Betânia, São Joaquim e Santa Ana (uma entrada, pais de Nossa Senhora), São Vicente de Paulo e São Luís Gonzaga em `data/santos.json`, ligados a 25/04, 18/10, 21/09, 03/07, 25/07, 22/07, 29/07, 26/07, 27/09 e 21/06. Relações: Marcos → discípulo de Pedro, Lucas → discípulo de Paulo e Luís Gonzaga → mesma ordem de Inácio (em `santos.relacionamentos`); Tiago ↔ João Evangelista, Tiago ↔ Catedral de Santiago de Compostela, e apóstolos/discípulos ↔ eventos da Vida de Cristo (`data/relacoes.json`). As figurinhas entram sozinhas no Álbum (49 → 59 santos).
+- **Benefício:** dez dias do ano passam a ter santo com página, figurinha, busca e link no calendário; Tiago passa a aparecer na rota do Caminho Francês e na Conexões.
+- **Arquivos:** `data/santos.json`, `data/calendario-liturgico.json`, `data/relacoes.json`, `docs/proximas-etapas.md`, `docs/CHANGELOG.md`.
+- **Testes:** `npm test` 91/91; `npm run lint` 0 erros (18 avisos preexistentes); `validate:album`, `validate:relacoes`, `validate:imagens`, `validate:peregrinacoes` sem erros; `npm run build` ok. Build de produção em 390px e 1280px: `/santos/sao-tiago-maior`, `/santos/santa-maria-madalena`, `/calendario?dia=2027-07-25`, `/busca?q=lucas` e `/album-sagrado` respondem 200, sem rolagem horizontal e 0 erros de página; captura de 390px de `/santos/sao-tiago-maior` conferida (placeholder temático, chip "Festa: 25 de julho").
+- **Limitações:** os 10 santos estão sem imagem (`imagem: null`) porque o Wikimedia Commons não é acessível deste ambiente; textos de redação própria, a revisar com o responsável editorial (em especial o que é tradição e não Evangelho: Joaquim e Ana vêm do Protoevangelho de Tiago; relíquias e mortes de apóstolos); sem leitor de tela. Ainda sem santo: 35 dias (Timóteo e Tito, Estanislau, Atanásio, Filipe e Tiago, Matias, Justino, Carlos Lwanga, Bonifácio, Barnabé, São João Batista, Irineu, Boaventura, Afonso de Ligório, Domingos, Lourenço, Assunção, Bernardo, Pio X, Bartolomeu, Gregório Magno, Natividade de Maria, João Crisóstomo e outros).
+
 ## 2026-12-20: dez santos do calendário cadastrados (fev–ago) e ligados aos dias
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

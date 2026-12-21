@@ -162,7 +162,7 @@
       "tipo": "Festa",
       "descricao": "Autor do segundo Evangelho, companheiro de São Pedro e de São Paulo",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-marcos-evangelista"]
     },
     "29": {
       "nome": "Santa Catarina de Sena",
@@ -272,7 +272,7 @@
       "tipo": "Memória",
       "descricao": "Jovem jesuíta, padroeiro da juventude",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-luis-gonzaga"]
     },
     "24": {
       "nome": "Nascimento de São João Batista",
@@ -302,7 +302,7 @@
       "tipo": "Festa",
       "descricao": "O apóstolo que proclamou: \"Meu Senhor e meu Deus!\"",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-tome-apostolo"]
     },
     "9": {
       "nome": "Santa Paulina do Coração Agonizante de Jesus",
@@ -330,28 +330,28 @@
       "tipo": "Festa",
       "descricao": "A primeira testemunha da Ressurreição do Senhor",
       "cor": "branco",
-      "santos": []
+      "santos": ["santa-maria-madalena"]
     },
     "25": {
       "nome": "São Tiago, Apóstolo",
       "tipo": "Festa",
       "descricao": "Irmão de São João, apóstolo e primeiro dos Doze a dar a vida por Cristo",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-tiago-maior"]
     },
     "26": {
       "nome": "São Joaquim e Santa Ana",
       "tipo": "Memória",
       "descricao": "Pais de Nossa Senhora e avós de Jesus",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-joaquim-e-santa-ana"]
     },
     "29": {
       "nome": "Santa Marta",
       "tipo": "Memória",
       "descricao": "Irmã de Maria e Lázaro, que acolheu Jesus em Betânia",
       "cor": "branco",
-      "santos": []
+      "santos": ["santa-marta-de-betania"]
     },
     "31": {
       "nome": "Santo Inácio de Loyola",
@@ -533,7 +533,7 @@
       "tipo": "Festa",
       "descricao": "Cobrador de impostos chamado por Jesus, autor do primeiro Evangelho",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-mateus-apostolo"]
     },
     "23": {
       "nome": "São Padre Pio de Pietrelcina",
@@ -547,7 +547,7 @@
       "tipo": "Memória",
       "descricao": "Padroeiro das obras de caridade",
       "cor": "branco",
-      "santos": []
+      "santos": ["sao-vicente-de-paulo"]
     },
     "29": {
       "nome": "São Miguel, São Gabriel e São Rafael",
@@ -621,7 +621,7 @@
       "tipo": "Festa",
       "descricao": "Autor do terceiro Evangelho e dos Atos dos Apóstolos",
       "cor": "vermelho",
-      "santos": []
+      "santos": ["sao-lucas-evangelista"]
     },
     "20": {
       "nome": "São Paulo da Cruz",
