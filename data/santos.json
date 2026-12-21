@@ -1128,5 +1128,281 @@
         "descricao": "Canonizado em 10 de outubro de 1982"
       }
     ]
+  },
+  {
+    "nome": "São Marcos Evangelista",
+    "slug": "sao-marcos-evangelista",
+    "imagem": null,
+    "descricao": "Marcos, chamado também João Marcos, é o autor do segundo Evangelho, o mais antigo e o mais breve. Os Atos dos Apóstolos mostram sua mãe, Maria, abrindo a casa de Jerusalém onde a comunidade se reunia para rezar. Acompanhou Paulo e Barnabé na primeira viagem missionária e, mais tarde, esteve com Pedro, que o chama de \"meu filho Marcos\" na primeira carta. A tradição antiga, a partir de Papias de Hierápolis, o apresenta como intérprete de Pedro, de cuja pregação teria nascido o seu Evangelho. Segundo a tradição, fundou a Igreja de Alexandria, no Egito, e ali morreu mártir. Suas relíquias repousam em Veneza, de que é padroeiro, na Basílica de São Marcos. O símbolo do leão alado lembra o início do Evangelho, com a voz que clama no deserto. A Igreja celebra sua festa em 25 de abril.",
+    "oracao": "São Marcos, evangelista, que anunciastes com simplicidade e vigor a Boa-Nova de Jesus Cristo, Filho de Deus, fazei-nos ouvir a voz que clama no deserto e seguir o Senhor com fé corajosa. Amém.",
+    "tags": [
+      "Evangelista",
+      "Apóstolo",
+      "Mártir"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "~68",
+    "dataCanonizacao": null,
+    "pais": "Egito",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Veneza",
+      "Notários",
+      "Vidraceiros"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 75,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-pedro",
+        "tipo": "discipulo",
+        "descricao": "Segundo a tradição, foi intérprete de Pedro, e seu Evangelho guarda a pregação do apóstolo"
+      }
+    ]
+  },
+  {
+    "nome": "São Lucas Evangelista",
+    "slug": "sao-lucas-evangelista",
+    "imagem": null,
+    "descricao": "Lucas, nascido em Antioquia da Síria, era médico e, segundo a tradição, de origem pagã. É o autor do terceiro Evangelho e dos Atos dos Apóstolos, obra única em dois volumes dedicada a Teófilo. Companheiro de Paulo em partes de suas viagens, é lembrado nas cartas do apóstolo como \"o querido médico\" e como o único que permanecia a seu lado na prisão. O seu Evangelho guarda a infância de Jesus, as parábolas da misericórdia, como o Bom Samaritano e o Filho Pródigo, e a atenção especial aos pobres, às mulheres e aos pecadores. Uma tradição antiga lhe atribui o costume de retratar Nossa Senhora, o que o fez padroeiro dos pintores. A Igreja celebra sua festa em 18 de outubro.",
+    "oracao": "São Lucas, médico e evangelista, que anunciastes a misericórdia de Deus e a ternura de Cristo pelos pobres e pecadores, intercedei por todos os que cuidam dos doentes e dai-nos um coração aberto ao Evangelho da compaixão. Amém.",
+    "tags": [
+      "Evangelista",
+      "Médico",
+      "Escritor"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "~84",
+    "dataCanonizacao": null,
+    "pais": "Síria",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Médicos",
+      "Pintores",
+      "Artistas"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 75,
+    "relacionamentos": [
+      {
+        "santoSlug": "sao-paulo-apostolo",
+        "tipo": "discipulo",
+        "descricao": "Companheiro e colaborador de Paulo em várias viagens missionárias, como narram os Atos dos Apóstolos"
+      }
+    ]
+  },
+  {
+    "nome": "São Mateus Apóstolo e Evangelista",
+    "slug": "sao-mateus-apostolo",
+    "imagem": null,
+    "descricao": "Mateus, também chamado Levi, era cobrador de impostos em Cafarnaum, ofício malvisto pelos judeus por servir ao poder romano. Jesus o viu sentado na coletoria, disse-lhe \"Segue-me\", e ele se levantou e o seguiu; em sua casa, o Senhor sentou-se à mesa com publicanos e pecadores. Foi um dos Doze, e a tradição lhe atribui o primeiro Evangelho, escrito para leitores de origem judaica, que mostra Jesus como o Messias prometido nas Escrituras. Contém o Sermão da Montanha e as bem-aventuranças. Sobre seu fim, as tradições divergem. A Igreja celebra sua festa em 21 de setembro.",
+    "oracao": "São Mateus, que deixastes tudo ao primeiro chamado de Jesus, ensinai-nos a responder sem demora à sua voz, a desprender o coração do dinheiro e a acolher os pecadores como o Senhor os acolheu. Amém.",
+    "tags": [
+      "Apóstolo",
+      "Evangelista"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": null,
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Contadores",
+      "Banqueiros",
+      "Funcionários da alfândega"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 72,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Tomé Apóstolo",
+    "slug": "sao-tome-apostolo",
+    "imagem": null,
+    "descricao": "Tomé, chamado Dídimo, \"o gêmeo\", era um dos Doze. No Evangelho de João, ele se oferece para subir a Jerusalém com Jesus, dizendo: \"Vamos também nós, para morrermos com ele\", e pergunta na Última Ceia: \"Senhor, não sabemos para onde vais; como podemos conhecer o caminho?\". Ausente quando Jesus ressuscitado apareceu aos discípulos, disse que só creria se visse e tocasse as chagas. Oito dias depois, o Senhor o convidou a tocá-las, e Tomé exclamou: \"Meu Senhor e meu Deus!\". Segundo antiga tradição, levou o Evangelho à Índia, onde morreu mártir, e as comunidades cristãs de São Tomé, no sul do país, remontam a ele. A Igreja celebra sua festa em 3 de julho.",
+    "oracao": "São Tomé, que da dúvida passastes à mais bela profissão de fé, ajudai-nos a reconhecer Cristo vivo no meio de nós e a dizer, com o coração inteiro: Meu Senhor e meu Deus! Amém.",
+    "tags": [
+      "Apóstolo",
+      "Mártir",
+      "Missionário"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "~72",
+    "dataCanonizacao": null,
+    "pais": "Índia",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Índia",
+      "Arquitetos",
+      "Pedreiros"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 74,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Tiago Maior",
+    "slug": "sao-tiago-maior",
+    "imagem": null,
+    "descricao": "Tiago, filho de Zebedeu e irmão de João, era pescador na Galileia e foi chamado por Jesus junto com o irmão, que o Senhor apelidou de \"filhos do trovão\". Com Pedro e João, esteve ao lado de Jesus na Transfiguração, na ressurreição da filha de Jairo e na agonia do Getsêmani. Foi o primeiro dos Doze a dar a vida por Cristo: Herodes Agripa o mandou matar à espada, por volta do ano 44, em Jerusalém. A tradição conta que seus restos foram levados à Galícia, na Espanha, onde nasceu Santiago de Compostela, destino do Caminho de Santiago e uma das maiores peregrinações do mundo. É padroeiro da Espanha e dos peregrinos. A Igreja celebra sua festa em 25 de julho.",
+    "oracao": "São Tiago, apóstolo e peregrino, que bebestes o cálice do Senhor e fostes fiel até o martírio, guiai os nossos passos no caminho da fé e conduzi-nos, com alegria, ao encontro de Cristo. Amém.",
+    "tags": [
+      "Apóstolo",
+      "Mártir",
+      "Pescador"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": "44",
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Espanha",
+      "Peregrinos",
+      "Pescadores"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 80,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Joaquim e Santa Ana",
+    "slug": "sao-joaquim-e-santa-ana",
+    "imagem": null,
+    "descricao": "Joaquim e Ana são os pais de Nossa Senhora e, portanto, os avós de Jesus. Seus nomes não aparecem nos Evangelhos: vêm de um escrito antigo, o Protoevangelho de Tiago, do século II, que narra o casal já idoso e sem filhos, rezando com confiança até que Deus lhes concedesse Maria. A Igreja não toma esse relato como história garantida, mas acolhe com carinho a devoção, que se espalhou no Oriente e no Ocidente. Ana é invocada como protetora das mães e das famílias, e o casal, como o dos avós. A Igreja celebra a memória dos dois em 26 de julho, dia em que muitos homenageiam os avós.",
+    "oracao": "São Joaquim e Santa Ana, avós de Jesus e pais da Virgem Maria, protegei os nossos avós e as nossas famílias. Ensinai-nos a esperar em Deus e a transmitir a fé aos que vêm depois de nós. Amém.",
+    "tags": [
+      "Família",
+      "Mãe",
+      "Leiga"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": null,
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Avós",
+      "Mães",
+      "Famílias"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 78,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santa Marta de Betânia",
+    "slug": "santa-marta-de-betania",
+    "imagem": null,
+    "descricao": "Marta vivia em Betânia, perto de Jerusalém, com os irmãos Maria e Lázaro, e acolhia Jesus em sua casa. O Evangelho de Lucas a mostra atarefada com o serviço enquanto Maria escutava o Mestre; Jesus, com carinho, a chama duas vezes pelo nome e lembra que uma só coisa é necessária. No Evangelho de João, diante do túmulo do irmão, é ela quem confessa: \"Eu creio que tu és o Cristo, o Filho de Deus\", e ouve a palavra \"Eu sou a ressurreição e a vida\". Marta une serviço e oração: lembra que a hospitalidade e o trabalho bem-feito também são caminho para Deus. É padroeira das donas de casa e de quem cozinha e serve. A Igreja celebra sua memória em 29 de julho.",
+    "oracao": "Santa Marta, que servistes o Senhor em vossa casa e professastes a fé na ressurreição, ensinai-nos a unir o trabalho e a oração, e a receber cada pessoa como se recebêssemos o próprio Cristo. Amém.",
+    "tags": [
+      "Leiga",
+      "Mulher"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": null,
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Donas de casa",
+      "Cozinheiros",
+      "Hospitalidade"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 70,
+    "relacionamentos": []
+  },
+  {
+    "nome": "Santa Maria Madalena",
+    "slug": "santa-maria-madalena",
+    "imagem": null,
+    "descricao": "Maria de Magdala, na Galileia, foi libertada por Jesus de sete demônios e passou a segui-lo e a servi-lo com seus bens, junto com outras mulheres. Esteve ao pé da cruz e viu o lugar onde Jesus foi sepultado. Na manhã da Páscoa, foi ao túmulo, chorou diante dele vazio, e o Ressuscitado a chamou pelo nome; ela foi a primeira a vê-lo e a anunciar aos discípulos: \"Vi o Senhor\". Por isso a tradição a chama de \"apóstola dos apóstolos\", e em 2016 o Papa Francisco elevou a data de sua memória à categoria de festa. No Ocidente, a figura de Maria Madalena foi muitas vezes confundida com a da pecadora arrependida e com Maria de Betânia, mas os Evangelhos não as identificam. A Igreja celebra sua festa em 22 de julho.",
+    "oracao": "Santa Maria Madalena, que fostes a primeira a ver o Senhor ressuscitado e a anunciá-lo, alcançai-nos o dom de procurar Jesus com amor perseverante e de reconhecê-lo quando ele nos chamar pelo nome. Amém.",
+    "tags": [
+      "Leiga",
+      "Mulher",
+      "Discípula"
+    ],
+    "dataNascimento": null,
+    "dataFalecimento": null,
+    "dataCanonizacao": null,
+    "pais": "Israel",
+    "ordemReligiosa": null,
+    "padroeiro": [
+      "Penitentes",
+      "Perfumistas",
+      "Cabeleireiros"
+    ],
+    "periodo": "Antiguidade",
+    "doutorIgreja": false,
+    "popularidade": 85,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Vicente de Paulo",
+    "slug": "sao-vicente-de-paulo",
+    "imagem": null,
+    "descricao": "Vicente nasceu em 1581, em Pouy, na França, de família camponesa, e foi ordenado sacerdote em 1600. Marcado pelo encontro com os doentes e os camponeses abandonados, dedicou a vida aos pobres. Fundou, em 1625, a Congregação da Missão, os padres lazaristas, para evangelizar o campo e formar o clero, e, em 1633, com Santa Luísa de Marillac, as Filhas da Caridade, irmãs que serviam os pobres em suas casas, nos hospitais e nas ruas. Organizou a ajuda aos feridos de guerra, a crianças abandonadas e a prisioneiros. Morreu em Paris, em 27 de setembro de 1660, e foi canonizado em 1737. Leão XIII o proclamou padroeiro de todas as obras de caridade. As Conferências Vicentinas, que levam seu nome, continuam o serviço aos pobres no mundo todo.",
+    "oracao": "São Vicente de Paulo, pai dos pobres, que vistes no rosto de cada necessitado o rosto de Cristo, dai-nos um coração generoso e ativo no serviço dos que sofrem, e ensinai-nos a amar sem esperar recompensa. Amém.",
+    "tags": [
+      "Sacerdote",
+      "Fundador",
+      "Caridade"
+    ],
+    "dataNascimento": "1581",
+    "dataFalecimento": "1660",
+    "dataCanonizacao": "1737",
+    "pais": "França",
+    "ordemReligiosa": "Congregação da Missão",
+    "padroeiro": [
+      "Obras de caridade",
+      "Voluntários",
+      "Prisioneiros"
+    ],
+    "periodo": "Idade Moderna",
+    "doutorIgreja": false,
+    "popularidade": 78,
+    "relacionamentos": []
+  },
+  {
+    "nome": "São Luís Gonzaga",
+    "slug": "sao-luis-gonzaga",
+    "imagem": null,
+    "descricao": "Luís nasceu em 1568, em Castiglione delle Stiviere, na Itália, primogênito do marquês de Castiglione. Criado na corte, renunciou ao título e à herança para entrar na Companhia de Jesus em 1585, apesar da oposição do pai. Noviço e estudante em Roma, distinguiu-se pela oração, pela penitência e pela caridade. Quando uma epidemia de peste atingiu a cidade, em 1591, passou a cuidar dos doentes nos hospitais, contraiu a doença e morreu em 21 de junho de 1591, com apenas 23 anos. Foi canonizado em 1726 e, em 1926, Pio XI o proclamou padroeiro da juventude cristã. A Igreja celebra sua memória em 21 de junho.",
+    "oracao": "São Luís Gonzaga, jovem que preferistes Cristo às riquezas e ao poder, e que gastastes a vida a serviço dos doentes, protegei a juventude e alcançai-nos a pureza de coração e a coragem de seguir o Senhor. Amém.",
+    "tags": [
+      "Jesuíta",
+      "Juventude",
+      "Religioso"
+    ],
+    "dataNascimento": "1568",
+    "dataFalecimento": "1591",
+    "dataCanonizacao": "1726",
+    "pais": "Itália",
+    "ordemReligiosa": "Companhia de Jesus",
+    "padroeiro": [
+      "Juventude",
+      "Estudantes",
+      "Doentes de peste"
+    ],
+    "periodo": "Renascimento",
+    "doutorIgreja": false,
+    "popularidade": 76,
+    "relacionamentos": [
+      {
+        "santoSlug": "santo-inacio-de-loyola",
+        "tipo": "mesmaOrdem",
+        "descricao": "Ambos pertenceram à Companhia de Jesus, fundada por Inácio"
+      }
+    ]
   }
 ]

@@ -17,6 +17,17 @@
     { "a": "santo:sao-pedro", "b": "cristo:prisao-jesus", "rotulo": "Na prisão de Jesus" },
 
     { "a": "santo:sao-jose", "b": "cristo:sonho-sao-jose", "rotulo": "O sonho de José" },
-    { "a": "santo:sao-jose", "b": "cristo:fuga-egito", "rotulo": "Guardião da Sagrada Família" }
+    { "a": "santo:sao-jose", "b": "cristo:fuga-egito", "rotulo": "Guardião da Sagrada Família" },
+
+    { "a": "santo:sao-mateus-apostolo", "b": "cristo:chamado-apostolos", "rotulo": "Chamado por Jesus na coletoria" },
+    { "a": "santo:sao-tiago-maior", "b": "cristo:chamado-apostolos", "rotulo": "Chamado por Jesus" },
+    { "a": "santo:sao-tiago-maior", "b": "cristo:transfiguracao", "rotulo": "Testemunha" },
+    { "a": "santo:sao-tiago-maior", "b": "cristo:agonia-horto", "rotulo": "Testemunha" },
+    { "a": "santo:sao-tiago-maior", "b": "igreja:santiago-compostela", "rotulo": "Túmulo do apóstolo, segundo a tradição" },
+    { "a": "santo:sao-tiago-maior", "b": "santo:sao-joao-evangelista", "rotulo": "Irmãos, filhos de Zebedeu" },
+    { "a": "santo:sao-tome-apostolo", "b": "cristo:ressurreicao", "rotulo": "\"Meu Senhor e meu Deus!\"" },
+    { "a": "santo:santa-marta-de-betania", "b": "cristo:ressurreicao-lazaro", "rotulo": "Irmã de Lázaro" },
+    { "a": "santo:santa-maria-madalena", "b": "cristo:crucificacao", "rotulo": "Ao pé da cruz" },
+    { "a": "santo:santa-maria-madalena", "b": "cristo:ressurreicao", "rotulo": "Primeira testemunha" }
   ]
 }
