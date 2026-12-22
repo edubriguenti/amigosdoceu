@@ -6,6 +6,8 @@ import { hrefDiaCalendario, lerDiaDaQuery } from '../lib/calendarioLink'
 import { getCalendarioMes, getCelebracaoDoDia, getProximaCelebracaoApos, getSantosPorSlugs, getTransferenciaDoDia } from '../lib/calendarUtils'
 import { diaLocal } from '../lib/datas'
 import { tempoLiturgico, textoTransferencia } from '../lib/tempoLiturgico'
+import { antifonaDoO, diaDoTempo } from '../lib/diaDoTempo'
+import AntifonaDoDia from './AntifonaDoDia'
 import SeloTempo from './SeloTempo'
 
 const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
@@ -107,6 +109,8 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
   )
   const santosSelecionados = getSantosPorSlugs(celebracaoSelecionada?.santos)
   const tempoSelecionado = diaSelecionado ? tempoLiturgico(diaLocal(new Date(ano, mes - 1, diaSelecionado))) : null
+
+  const isoSelecionado = diaSelecionado ? diaLocal(new Date(ano, mes - 1, diaSelecionado)) : null
 
   // Criar array de dias do calendário
   const dias = []
@@ -402,7 +406,9 @@ export default function CalendarioMensal({ mesInicial, anoInicial, albumHrefs = 
           <div className="p-4 rounded-lg border bg-white border-gray-200">
             <div className="text-sm font-medium text-gray-700">{diaSelecionado} de {calendario.mesNome}</div>
             <SeloTempo tempo={tempoSelecionado} claro className="mt-1" />
-            <p className="text-sm text-gray-700 mt-1">Nenhuma celebração própria do calendário neste dia.</p>
+            <div className="text-lg font-semibold text-gray-900 mt-1">{diaDoTempo(isoSelecionado)?.titulo}</div>
+            <p className="text-sm text-gray-700 mt-1">{diaDoTempo(isoSelecionado)?.texto}</p>
+            <AntifonaDoDia antifona={antifonaDoO(isoSelecionado)} claro className="mt-3" />
             {avisoTransferida}
             {proximaCelebracao && (
               <button

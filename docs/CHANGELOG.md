@@ -2,6 +2,15 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-22: o tempo litúrgico nos dias sem santo e correção de datas do calendário
+
+- **PR:** #114
+- **Problema:** (1) o calendário tratava datas biográficas como memórias: Frei Galvão em 10/05 (nascimento) e 23/12 (morte), Santa Paulina em 16/12 (nascimento) e São Bento em 21/03; o site anunciaria no dia 23/12 uma memória que não existe, e a memória de Frei Galvão (25/10) não aparecia. Em 30/09 constava Santa Teresinha (cuja memória é 01/10) no lugar de São Jerônimo. (2) Todo dia sem santo dizia "Um dia comum", inclusive no Advento, na Oitava do Natal, na Quaresma e no Tempo Pascal.
+- **Solução:** calendário corrigido. `lib/diaDoTempo.js` (lógica pura) apresenta o dia pelo tempo litúrgico na home, em Santos do Dia e no painel do `/calendario`; de 17 a 23/12 mostra a antífona do Ó do dia (`components/AntifonaDoDia.js`). Três orações tradicionais novas (Angelus, Regina Caeli, Oração diante do Crucifixo) são a oração do dia, quando o dia não tem oração própria nem de santo, no Advento/Natal, Tempo Pascal e Quaresma/Tríduo; ficam fora da rotação do Tempo Comum. A leitura orante do bloco Hoje passa a respeitar as quebras de linha.
+- **Benefício:** as datas deixam de anunciar memórias inexistentes, e os dias sem santo passam a ter conteúdo ligado ao que a Igreja vive.
+- **Testes:** `npm test` 95/95 (4 novos); `npm run lint` 0 erros (18 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px, 22/12/2026): home, Santos do Dia, painéis de 23/12, 25/10, 29/12 e 07/07/2027 e as três orações, sem rolagem horizontal e sem erros de página; em 390px o Angelus foi rezado até o fim e liberou a figurinha.
+- **Limitações:** textos das orações digitados de memória a partir da forma tradicional, e tradução das antífonas de redação própria: revisar com o responsável editorial antes de publicar. São Jerônimo está sem santo cadastrado. Só as datas listadas acima foram corrigidas; o calendário não foi conferido contra uma fonte oficial.
+
 ## 2026-12-21: dez santos do calendário (jun–out) cadastrados e ligados aos dias
 
 - **PR:** a registrar após a abertura (ver histórico do repositório)

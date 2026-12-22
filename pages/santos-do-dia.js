@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import SeloTempo from '../components/SeloTempo'
+import AntifonaDoDia from '../components/AntifonaDoDia'
 import Layout from '../components/Layout'
 import SEO from '../components/SEO'
 import SaintCard from '../components/SaintCard'
@@ -29,7 +30,7 @@ const botao =
 
 export default function SantosDoDia({ dias, hojeServidor, proximas }) {
   const dia = useDiaAtual(dias, hojeServidor)
-  const { celebracao, santos, igrejas, aparicoes, cristo, figurinha, oracao, proxima, transferida } = dia
+  const { celebracao, santos, igrejas, aparicoes, cristo, figurinha, oracao, proxima, transferida, diaDoTempo, antifona } = dia
   const santoPrincipal = santos[0]
 
   return (
@@ -66,10 +67,9 @@ export default function SantosDoDia({ dias, hojeServidor, proximas }) {
             </>
           ) : (
             <>
-              <h2 id="celebracao-hoje" className="text-2xl font-serif mb-3">Dia comum</h2>
-              <p className="text-neutral-300">
-                Hoje não há uma celebração específica no calendário litúrgico. Ainda assim, há uma oração e uma figurinha esperando por você.
-              </p>
+              <h2 id="celebracao-hoje" className="text-2xl font-serif mb-3">{diaDoTempo?.titulo}</h2>
+              <p className="text-neutral-300">{diaDoTempo?.texto}</p>
+              <AntifonaDoDia antifona={antifona} className="mt-5" />
               {proxima && (
                 <p className="mt-4 text-sm text-neutral-300">
                   Próxima celebração: {proxima.data} · {proxima.tipo}
