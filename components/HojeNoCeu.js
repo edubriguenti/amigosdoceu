@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { FaceFigurinha, VersoFechado } from './album/Figurinha'
 import OracaoDoDiaModal from './OracaoDoDiaModal'
 import SeloTempo from './SeloTempo'
+import AntifonaDoDia from './AntifonaDoDia'
 import { useAlbum } from '../hooks/useAlbum'
 import { useOracoes } from '../hooks/useOracoes'
 import useDiaAtual from '../hooks/useDiaAtual'
@@ -38,7 +39,7 @@ function quando(emDias) {
   return emDias === 1 ? 'amanhã' : `em ${emDias} dias`
 }
 
-function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo = [], proxima, transferida, onRezar }) {
+function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo = [], doTempo, antifona, proxima, transferida, onRezar }) {
   const santo = santos[0]
   const igreja = igrejas[0]
   const aparicao = aparicoes[0]
@@ -67,10 +68,9 @@ function HojeNaIgreja({ celebracao, santos, igrejas = [], aparicoes = [], cristo
         </>
       ) : (
         <>
-          <p className="mt-3 font-serif text-2xl text-neutral-100">Um dia comum</p>
-          <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
-            Nenhuma celebração especial no calendário hoje. É um bom dia para conhecer um santo novo.
-          </p>
+          <p className="mt-3 font-serif text-2xl text-neutral-100 leading-snug">{doTempo?.titulo}</p>
+          <p className="mt-3 text-sm text-neutral-400 leading-relaxed">{doTempo?.texto}</p>
+          <AntifonaDoDia antifona={antifona} className="mt-4" />
           {proxima && (
             <div className="mt-3 text-sm text-neutral-300 leading-relaxed">
               <p>
@@ -263,7 +263,7 @@ export default function HojeNoCeu({ dias, hojeServidor }) {
           <SeloTempo tempo={dia.tempo} className="w-full mt-1" />
         </header>
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cosmic-border md:min-h-[17rem]">
-          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} proxima={dia.proxima} transferida={dia.transferida} onRezar={abrirOracao} />
+          <HojeNaIgreja celebracao={dia.celebracao} santos={dia.santos} igrejas={dia.igrejas} aparicoes={dia.aparicoes} cristo={dia.cristo} doTempo={dia.diaDoTempo} antifona={dia.antifona} proxima={dia.proxima} transferida={dia.transferida} onRezar={abrirOracao} />
           <FigurinhaDeHoje
             figurinha={dia.figurinha}
             ehSantoDoDia={dia.figurinhaEhSantoDoDia}

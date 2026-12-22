@@ -133,13 +133,6 @@
       "cor": "branco",
       "santos": ["sao-jose"]
     },
-    "21": {
-      "nome": "São Bento de Núrsia",
-      "tipo": "Memória",
-      "descricao": "Pai do Monaquismo Ocidental",
-      "cor": "branco",
-      "santos": ["sao-bento-de-nursia"]
-    },
     "25": {
       "nome": "Anunciação do Senhor",
       "tipo": "Solenidade",
@@ -193,13 +186,6 @@
       "descricao": "Dois dos Doze Apóstolos de Jesus",
       "cor": "vermelho",
       "santos": []
-    },
-    "10": {
-      "nome": "Frei Galvão",
-      "tipo": "Memória",
-      "descricao": "Primeiro santo nascido no Brasil (nascimento)",
-      "cor": "branco",
-      "santos": ["frei-galvao"]
     },
     "14": {
       "nome": "São Matias, Apóstolo",
@@ -557,11 +543,11 @@
       "santos": ["sao-miguel-arcanjo"]
     },
     "30": {
-      "nome": "Santa Teresinha do Menino Jesus",
+      "nome": "São Jerônimo, Presbítero e Doutor",
       "tipo": "Memória",
-      "descricao": "Doutora da Igreja, mística e patrona das missões",
+      "descricao": "Tradutor da Bíblia para o latim (Vulgata)",
       "cor": "branco",
-      "santos": ["santa-teresinha-do-menino-jesus"]
+      "santos": []
     }
   },
   "outubro": {
@@ -636,6 +622,13 @@
       "descricao": "Papa e Pastor da Igreja Universal",
       "cor": "branco",
       "santos": ["sao-joao-paulo-ii"]
+    },
+    "25": {
+      "nome": "Santo Antônio de Sant’Ana Galvão (Frei Galvão)",
+      "tipo": "Memória",
+      "descricao": "Primeiro santo nascido no Brasil",
+      "cor": "branco",
+      "santos": ["frei-galvao"]
     },
     "28": {
       "nome": "São Simão e São Judas Tadeu, Apóstolos",
@@ -785,20 +778,6 @@
       "descricao": "Carmelita, místico e poeta, amigo de Santa Teresa de Ávila",
       "cor": "branco",
       "santos": ["sao-joao-da-cruz"]
-    },
-    "16": {
-      "nome": "Santa Paulina (nascimento)",
-      "tipo": "Memória",
-      "descricao": "Primeira santa brasileira (nascimento)",
-      "cor": "branco",
-      "santos": ["santa-paulina"]
-    },
-    "23": {
-      "nome": "Frei Galvão",
-      "tipo": "Memória",
-      "descricao": "Primeiro santo nascido no Brasil",
-      "cor": "branco",
-      "santos": ["frei-galvao"]
     },
     "25": {
       "nome": "Natal de Nosso Senhor Jesus Cristo",

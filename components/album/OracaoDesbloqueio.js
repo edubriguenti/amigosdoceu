@@ -18,7 +18,7 @@ export default function OracaoDesbloqueio({ oracao, onCompletar, rotuloConcluir 
 
   return (
     <div>
-      <blockquote className="font-serif italic text-[#2e241b] text-base md:text-lg leading-relaxed text-center px-2">
+      <blockquote className="whitespace-pre-line font-serif italic text-[#2e241b] text-base md:text-lg leading-relaxed text-center px-2">
         {oracao}
       </blockquote>
 

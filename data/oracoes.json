@@ -220,5 +220,63 @@
     "descricao": "Oração tradicional da Igreja pelas almas dos que partiram, rezada especialmente no Dia de Finados (2 de novembro).",
     "origem": "Tradição litúrgica da Igreja (Requiem aeternam)",
     "popularidade": 7
+  },
+  {
+    "id": 18,
+    "nome": "Angelus (O Anjo do Senhor)",
+    "slug": "angelus",
+    "categoria": "Orações Marianas",
+    "texto": "O anjo do Senhor anunciou a Maria.\nE ela concebeu do Espírito Santo.\n\nAve, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós pecadores, agora e na hora da nossa morte. Amém.\n\nEis aqui a serva do Senhor.\nFaça-se em mim segundo a vossa palavra.\n\nAve, Maria…\n\nE o Verbo se fez carne.\nE habitou entre nós.\n\nAve, Maria…\n\nRogai por nós, santa Mãe de Deus,\npara que sejamos dignos das promessas de Cristo.\n\nOremos: Infundi, Senhor, em nossas almas a vossa graça, para que nós, que conhecemos pela anunciação do Anjo a encarnação de Jesus Cristo, vosso Filho, cheguemos, por sua paixão e cruz, à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém.",
+    "tags": [
+      "angelus",
+      "anjo do senhor",
+      "maria",
+      "advento",
+      "natal",
+      "encarnação"
+    ],
+    "descricao": "Oração que recorda a Anunciação e a Encarnação, rezada tradicionalmente de manhã, ao meio-dia e à tarde.",
+    "origem": "Tradição da Igreja (Lucas 1,26-38 e João 1,14)",
+    "santoRelacionado": null,
+    "imagem": null,
+    "popularidade": 7
+  },
+  {
+    "id": 19,
+    "nome": "Regina Caeli (Rainha do Céu)",
+    "slug": "regina-caeli",
+    "categoria": "Orações Marianas",
+    "texto": "Rainha do céu, alegrai-vos, aleluia.\nPorque quem merecestes trazer em vosso seio, aleluia,\nressuscitou como disse, aleluia.\nRogai a Deus por nós, aleluia.\n\nExultai e alegrai-vos, ó Virgem Maria, aleluia,\nporque o Senhor ressuscitou verdadeiramente, aleluia.\n\nOremos: Ó Deus, que vos dignastes alegrar o mundo com a ressurreição do vosso Filho Jesus Cristo, Senhor nosso, concedei-nos que, por sua Mãe, a Virgem Maria, alcancemos as alegrias da vida eterna. Por Cristo, Senhor nosso. Amém.",
+    "tags": [
+      "regina caeli",
+      "rainha do céu",
+      "maria",
+      "tempo pascal",
+      "aleluia"
+    ],
+    "descricao": "Antífona mariana que, no Tempo Pascal, substitui o Angelus.",
+    "origem": "Antífona da tradição da Igreja para o Tempo Pascal",
+    "santoRelacionado": null,
+    "imagem": null,
+    "popularidade": 7
+  },
+  {
+    "id": 20,
+    "nome": "Oração diante do Crucifixo",
+    "slug": "oracao-diante-do-crucifixo",
+    "categoria": "Orações de Penitência",
+    "texto": "Eis-me aqui, ó bom e dulcíssimo Jesus! De joelhos me prostro em vossa presença e vos peço e suplico, com todo o fervor da minha alma, que vos digneis gravar no meu coração os mais vivos sentimentos de fé, esperança e caridade, verdadeiro arrependimento dos meus pecados e firme propósito de emenda, enquanto vou considerando, com vivo afeto e dor, as vossas cinco chagas, tendo diante dos olhos aquilo que o profeta Davi já vos fazia dizer, ó bom Jesus: “Traspassaram minhas mãos e meus pés, e contaram todos os meus ossos.” Amém.",
+    "tags": [
+      "crucifixo",
+      "quaresma",
+      "paixão",
+      "chagas",
+      "eis-me aqui"
+    ],
+    "descricao": "Oração tradicional de contemplação das chagas de Cristo, muito rezada na Quaresma.",
+    "origem": "Tradição da Igreja (cf. Salmo 22(21),17-18)",
+    "santoRelacionado": null,
+    "imagem": null,
+    "popularidade": 7
   }
 ]
