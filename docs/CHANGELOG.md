@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-23: a seção Rezar no mesmo tema do site
 
-- **PR:** a registrar após a abertura
+- **PR:** #115
 - **Problema:** Orações, Novenas e Rosário (listas, detalhes e o tracker) continuavam no tema claro antigo: blocos brancos e azuis dentro do site escuro. Além disso: a barra de categorias de `/oracoes` era fixa no topo e, no celular, ocupava boa parte da tela enquanto se rolava; a busca de orações não ignorava acentos ("coracao" não achava "coração") nem olhava o texto da oração; imagem do Wikimedia que falhava deixava texto alternativo solto ou um espaço vazio; salvar a intenção da novena abria um `alert()`.
 - **Solução:** toda a seção passa para o tema escuro (cartões, botões dourados, campos, player, "Favoritar"). Categorias viram chips com contagem em uma linha rolável (os mesmos de `/santos`), com `?categoria=` e, nas orações, `?q=` na URL. `lib/filtroOracoes.js` (lógica pura) busca sem acento em nome, descrição, texto e tags. Imagens passam por `ImagemSagrada`, com placeholder temático escuro. Avisos de "Intenção salva" e de erro ao copiar na própria página. No tracker da novena, marcar e expandir o dia têm alvo de 44px.
 - **Benefício:** o fluxo diário de oração (aba "Rezar") fica com a mesma cara do resto do site, legível à noite, e filtros e buscas podem ser compartilhados por link.
