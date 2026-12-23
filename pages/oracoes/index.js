@@ -1,27 +1,28 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Layout from '../../components/Layout';
 import SEO from '../../components/SEO';
 import OracaoCard from '../../components/OracaoCard';
+import CategoriasRapidas from '../../components/CategoriasRapidas';
+import { useGaleriaNaUrl } from '../../hooks/useGaleriaNaUrl';
+import { categoriasDe, filtrarPrecesPor } from '../../lib/filtroOracoes';
 import oracoes from '../../data/oracoes.json';
 
+const CATEGORIAS = categoriasDe(oracoes);
+
 export default function OracoesPage() {
-  const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
   const [busca, setBusca] = useState('');
-
-  // Obter categorias únicas
-  const categorias = ['Todas', ...new Set(oracoes.map(o => o.categoria))];
-
-  // Filtrar orações
-  const oracoesFiltradas = oracoes.filter(oracao => {
-    const matchCategoria = categoriaFiltro === 'Todas' || oracao.categoria === categoriaFiltro;
-    const matchBusca = busca === '' ||
-      oracao.nome.toLowerCase().includes(busca.toLowerCase()) ||
-      oracao.descricao?.toLowerCase().includes(busca.toLowerCase()) ||
-      oracao.tags?.some(tag => tag.toLowerCase().includes(busca.toLowerCase()));
-
-    return matchCategoria && matchBusca;
+  const { categoria, setCategoria } = useGaleriaNaUrl({
+    base: '/oracoes',
+    categorias: CATEGORIAS,
+    query: busca,
+    setQuery: setBusca
   });
+
+  const oracoesFiltradas = useMemo(
+    () => filtrarPrecesPor(oracoes, { consulta: busca, categoria }),
+    [busca, categoria]
+  );
 
   return (
     <Layout>
@@ -31,88 +32,48 @@ export default function OracoesPage() {
         url="https://amigosdoceu.vercel.app/oracoes"
         keywords="orações católicas, pai nosso, ave maria, terço, credo, oração, devocionário"
       />
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-accent-500 to-accent-700 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">
-              Orações Católicas
-            </h1>
-            <p className="text-xl text-accent-50 mb-8">
-              Encontre orações tradicionais e devocionais para fortalecer sua vida de oração
-            </p>
+      <header className="max-w-3xl mx-auto text-center pt-10 pb-6">
+        <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-100 mb-3">
+          Orações Católicas
+        </h1>
+        <p className="text-lg text-neutral-300 mb-6">
+          Encontre orações tradicionais e devocionais para fortalecer sua vida de oração
+        </p>
+        <input
+          type="search"
+          aria-label="Buscar orações"
+          placeholder="Buscar por nome, intenção ou trecho..."
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          className="w-full px-5 py-3 border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
+        />
+      </header>
 
-            {/* Barra de busca */}
-            <div className="max-w-2xl mx-auto">
-              <div className="relative">
-                <input
-                  type="text"
-                  aria-label="Buscar orações"
-                  placeholder="Buscar orações..."
-                  value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
-                  className="w-full px-6 py-4 pr-12 rounded-lg text-neutral-800 focus:outline-none focus:ring-2 focus:ring-accent-300"
-                />
-                <svg
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-neutral-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="mb-4">
+        <CategoriasRapidas
+          rotulo="Categorias de orações"
+          rotuloTodos="Todas"
+          categorias={CATEGORIAS}
+          ativa={categoria}
+          onSelecionar={setCategoria}
+          total={oracoes.length}
+        />
+      </div>
 
-      {/* Filtros de categoria */}
-      <section className="bg-white border-b border-neutral-200 py-6 sticky top-0 z-10">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-3">
-            {categorias.map(categoria => (
-              <button
-                key={categoria}
-                onClick={() => setCategoriaFiltro(categoria)}
-                className={`min-h-[44px] px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  categoriaFiltro === categoria
-                    ? 'bg-accent-600 text-white shadow-md'
-                    : 'bg-primary-100 text-neutral-700 hover:bg-primary-200'
-                }`}
-              >
-                {categoria}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contador de resultados */}
-      <section className="bg-primary-50 py-6">
-        <div className="container mx-auto px-4">
-          <p className="text-center text-neutral-600">
-            {oracoesFiltradas.length === oracoes.length
-              ? `${oracoes.length} ${oracoes.length === 1 ? 'oração disponível' : 'orações disponíveis'}`
-              : `${oracoesFiltradas.length} de ${oracoes.length} ${oracoesFiltradas.length === 1 ? 'oração encontrada' : 'orações encontradas'}`
-            }
-          </p>
-        </div>
-      </section>
+      <p className="text-sm text-neutral-400" role="status" aria-live="polite">
+        {oracoesFiltradas.length === oracoes.length
+          ? `${oracoes.length} orações disponíveis`
+          : `${oracoesFiltradas.length} de ${oracoes.length} orações`}
+      </p>
 
       {/* Grade de orações */}
-      <section className="py-12 bg-primary-50">
-        <div className="container mx-auto px-4">
+      <section className="py-6">
+        <div>
           {oracoesFiltradas.length === 0 ? (
             <div className="max-w-2xl mx-auto text-center py-16">
-              <div className="bg-white rounded-lg shadow-md p-8">
+              <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-8">
                 <svg
-                  className="w-20 h-20 mx-auto text-neutral-300 mb-4"
+                  className="w-20 h-20 mx-auto text-neutral-600 mb-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -124,18 +85,18 @@ export default function OracoesPage() {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                   />
                 </svg>
-                <h3 className="text-2xl font-serif font-bold text-neutral-800 mb-2">
+                <h3 className="text-2xl font-serif font-bold text-neutral-100 mb-2">
                   Nenhuma oração encontrada
                 </h3>
-                <p className="text-neutral-600 mb-4">
+                <p className="text-neutral-300 mb-4">
                   Não encontramos orações que correspondam à sua busca.
                 </p>
                 <button
                   onClick={() => {
                     setBusca('');
-                    setCategoriaFiltro('Todas');
+                    setCategoria(null);
                   }}
-                  className="bg-accent-600 text-white px-6 py-2 rounded-lg hover:bg-accent-700 transition-colors"
+                  className="min-h-[44px] px-6 rounded-full font-medium transition-colors bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                 >
                   Limpar filtros
                 </button>
@@ -152,25 +113,25 @@ export default function OracoesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-white py-16">
+      <section className="py-12 border-t border-cosmic-border">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-serif font-bold text-neutral-800 mb-4">
+            <h2 className="text-3xl font-serif font-bold text-neutral-100 mb-4">
               Explore Mais Recursos Devocionais
             </h2>
-            <p className="text-neutral-600 mb-8">
+            <p className="text-neutral-300 mb-8">
               Fortaleça sua vida de oração com novenas e com o seu caderno de intenções.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/novenas"
-                className="bg-accent-600 text-white px-8 py-3 rounded-lg hover:bg-accent-700 transition-colors font-medium"
+                className="px-8 py-3 rounded-full transition-colors font-medium bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
               >
                 Ver Novenas
               </Link>
               <Link
                 href="/intencoes"
-                className="bg-white text-accent-600 border-2 border-accent-500 px-8 py-3 rounded-lg hover:bg-accent-50 transition-colors font-medium"
+                className="px-8 py-3 rounded-full transition-colors font-medium border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10"
               >
                 Minhas Intenções
               </Link>

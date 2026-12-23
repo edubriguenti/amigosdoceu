@@ -68,17 +68,17 @@ export default function RosarioVirtual({ figurinhas = {} }) {
     const misterioDoDia = getMisterioDoDia();
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 py-12 -mx-4 md:-mx-6 px-4">
+      <div className="py-10">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-900 mb-4">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-100 mb-4">
               Rosário Virtual
             </h1>
-            <p className="text-lg text-neutral-700">
+            <p className="text-lg text-neutral-300">
               Reze o Santo Rosário com acompanhamento visual e espiritual
             </p>
           </motion.div>
@@ -95,27 +95,27 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => iniciarRosario(tipo)}
-                  className={`relative p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-left ${
-                    ehDoDia ? 'ring-4 ring-accent-500' : ''
+                  className={`relative p-6 rounded-2xl border bg-cosmic-surface hover:bg-cosmic-surface-2 transition-colors text-left ${
+                    ehDoDia ? 'border-cosmic-gold ring-2 ring-cosmic-gold' : 'border-cosmic-border'
                   }`}
-                  style={{ backgroundColor: dados.cor + '15', borderLeft: `6px solid ${dados.cor}` }}
+                  style={{ borderLeft: `6px solid ${dados.cor}` }}
                 >
                   {ehDoDia && (
-                    <span className="absolute top-4 right-4 bg-accent-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="absolute top-4 right-4 bg-cosmic-gold text-[#1b1406] text-xs font-bold px-3 py-1 rounded-full">
                       Hoje
                     </span>
                   )}
-                  <h3 className="text-2xl font-serif font-bold mb-2" style={{ color: dados.cor }}>
+                  <h3 className="text-2xl font-serif font-bold mb-2 pr-14 text-neutral-100">
                     {dados.nome}
                   </h3>
-                  <p className="text-sm text-neutral-600 mb-4">{dados.dia}</p>
+                  <p className="text-sm text-neutral-400 mb-4">{dados.dia}</p>
                   <ul className="space-y-1">
                     {dados.lista.slice(0, 2).map((mist, i) => (
-                      <li key={i} className="text-sm text-neutral-700">
+                      <li key={i} className="text-sm text-neutral-300">
                         {mist.numero}. {mist.titulo}
                       </li>
                     ))}
-                    <li className="text-sm text-neutral-500 italic">
+                    <li className="text-sm text-neutral-400 italic">
                       e mais {dados.lista.length - 2} mistérios...
                     </li>
                   </ul>
@@ -129,16 +129,16 @@ export default function RosarioVirtual({ figurinhas = {} }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="bg-white rounded-2xl shadow-lg p-8"
+            className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8"
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-serif font-bold text-neutral-900">
+              <h2 className="text-2xl font-serif font-bold text-neutral-100">
                 Suas Estatísticas
               </h2>
               {estatisticas.rosariosCompletos > 0 && (
                 <button
                   onClick={resetarEstatisticas}
-                  className="text-sm text-neutral-500 hover:text-red-600 transition-colors"
+                  className="min-h-11 px-2 text-sm text-neutral-400 hover:text-red-300 transition-colors"
                 >
                   Resetar
                 </button>
@@ -147,44 +147,44 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent-600 mb-1">
+                <div className="text-3xl font-bold text-cosmic-gold mb-1">
                   {estatisticas.rosariosCompletos}
                 </div>
-                <div className="text-sm text-neutral-600">Rosários Completos</div>
+                <div className="text-sm text-neutral-400">Rosários Completos</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent-600 mb-1">
+                <div className="text-3xl font-bold text-cosmic-gold mb-1">
                   {Math.floor(estatisticas.tempoTotal / 60)}
                 </div>
-                <div className="text-sm text-neutral-600">Minutos em Oração</div>
+                <div className="text-sm text-neutral-400">Minutos em Oração</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent-600 mb-1">
+                <div className="text-3xl font-bold text-cosmic-gold mb-1">
                   {estatisticas.porMisterio.gozosos + estatisticas.porMisterio.dolorosos +
                    estatisticas.porMisterio.gloriosos + estatisticas.porMisterio.luminosos}
                 </div>
-                <div className="text-sm text-neutral-600">Total de Mistérios</div>
+                <div className="text-sm text-neutral-400">Total de Mistérios</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent-600 mb-1">
+                <div className="text-3xl font-bold text-cosmic-gold mb-1">
                   {estatisticas.ultimoRosario
                     ? new Date(estatisticas.ultimoRosario).toLocaleDateString('pt-BR')
                     : '-'}
                 </div>
-                <div className="text-sm text-neutral-600">Último Rosário</div>
+                <div className="text-sm text-neutral-400">Último Rosário</div>
               </div>
             </div>
 
             {estatisticas.rosariosCompletos > 0 && (
-              <div className="mt-8 pt-6 border-t border-neutral-200">
-                <h3 className="text-sm font-semibold text-neutral-700 mb-4">Por tipo de mistério</h3>
+              <div className="mt-8 pt-6 border-t border-cosmic-border">
+                <h3 className="text-sm font-semibold text-neutral-200 mb-4">Por tipo de mistério</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {Object.entries(estatisticas.porMisterio).map(([tipo, count]) => (
                     <div key={tipo} className="text-center">
-                      <div className="text-2xl font-bold mb-1" style={{ color: rosarioData.misterios[tipo].cor }}>
+                      <div className="text-2xl font-bold mb-1 text-neutral-100 border-b-2 mx-auto w-10" style={{ borderColor: rosarioData.misterios[tipo].cor }}>
                         {count}
                       </div>
-                      <div className="text-xs text-neutral-600 capitalize">{tipo}</div>
+                      <div className="text-xs text-neutral-400 capitalize">{tipo}</div>
                     </div>
                   ))}
                 </div>
@@ -202,7 +202,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
   const estaCompleto = oracaoAtual?.tipo === 'completo';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 py-8 -mx-4 md:-mx-6 px-4">
+    <div className="py-6">
       {mostrarContemplativo && (
         <ModoContemplativo
           passos={passos}
@@ -220,24 +220,24 @@ export default function RosarioVirtual({ figurinhas = {} }) {
       )}
       <div className="max-w-6xl mx-auto">
         {/* Header com timer e progresso */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-2xl font-serif font-bold" style={{ color: misterioInfo.cor }}>
+              <h2 className="text-2xl font-serif font-bold text-neutral-100 border-l-4 pl-3" style={{ borderColor: misterioInfo.cor }}>
                 {misterioInfo.nome}
               </h2>
-              <p className="text-sm text-neutral-600">{misterioInfo.dia}</p>
+              <p className="text-sm text-neutral-400">{misterioInfo.dia}</p>
             </div>
             <div className="text-right">
-              <div className="text-3xl font-bold text-accent-600 mb-1">
+              <div className="text-3xl font-bold text-cosmic-gold mb-1">
                 {formatarTempo(tempoDecorrido)}
               </div>
-              <div className="text-sm text-neutral-600">Tempo de oração</div>
+              <div className="text-sm text-neutral-400">Tempo de oração</div>
             </div>
           </div>
 
           {/* Barra de progresso */}
-          <div className="relative h-3 bg-neutral-200 rounded-full overflow-hidden">
+          <div className="relative h-3 bg-white/10 rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${progresso}%` }}
@@ -246,7 +246,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
               style={{ backgroundColor: misterioInfo.cor }}
             />
           </div>
-          <div className="text-center text-sm text-neutral-600 mt-2">
+          <div className="text-center text-sm text-neutral-400 mt-2">
             {progresso}% completo
           </div>
         </div>
@@ -261,27 +261,27 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="bg-white rounded-2xl shadow-lg p-8 text-center"
+                  className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-8 text-center"
                 >
                   <div className="text-6xl mb-4">🙏</div>
-                  <h3 className="text-3xl font-serif font-bold text-accent-600 mb-4">
+                  <h3 className="text-3xl font-serif font-bold text-cosmic-gold mb-4">
                     Rosário Completo!
                   </h3>
-                  <p className="text-lg text-neutral-700 mb-2">
+                  <p className="text-lg text-neutral-200 mb-2">
                     Você completou os {misterioInfo.nome}
                   </p>
-                  <p className="text-neutral-600 mb-6">
+                  <p className="text-neutral-400 mb-6">
                     Tempo total: {formatarTempo(tempoDecorrido)}
                   </p>
                   {oracoesCarregadas && resumoOracoes.sequencia > 0 && (
-                    <p className="mb-2 text-neutral-700">
+                    <p className="mb-2 text-neutral-300">
                       🔥 {resumoOracoes.sequencia === 1
                         ? 'Oração de hoje registrada: 1 dia de sequência'
                         : `${resumoOracoes.sequencia} dias seguidos de oração`}
                     </p>
                   )}
                   {figurinhaConclusao && (
-                    <p role="status" className="mb-6 text-secondary-700 font-medium">
+                    <p role="status" className="mb-6 text-cosmic-gold font-medium">
                       {figurinhaNova ? '🃏 Nova figurinha no álbum: ' : '🃏 Figurinha deste mistério: '}
                       <Link href={figurinhaConclusao.href} className="underline">
                         {figurinhaConclusao.nome}
@@ -291,19 +291,19 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   <div className="flex flex-wrap gap-4 justify-center">
                     <button
                       onClick={completarRosario}
-                      className="px-8 py-3 bg-accent-600 text-white rounded-xl font-semibold hover:bg-accent-700 transition-colors"
+                      className="px-8 py-3 rounded-xl font-semibold transition-colors bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                     >
                       Finalizar
                     </button>
                     <Link
                       href="/minha-jornada"
-                      className="px-8 py-3 bg-neutral-200 text-neutral-700 rounded-xl font-semibold hover:bg-neutral-300 transition-colors"
+                      className="px-8 py-3 rounded-xl font-semibold transition-colors border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10"
                     >
                       Minha Jornada
                     </Link>
                     <button
                       onClick={cancelar}
-                      className="px-8 py-3 bg-neutral-200 text-neutral-700 rounded-xl font-semibold hover:bg-neutral-300 transition-colors"
+                      className="px-8 py-3 rounded-xl font-semibold transition-colors border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10"
                     >
                       Voltar ao Início
                     </button>
@@ -315,24 +315,24 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="bg-white rounded-2xl shadow-lg p-8"
+                  className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8"
                 >
                   <div className="text-center mb-6">
-                    <span className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
-                          style={{ backgroundColor: misterioInfo.cor + '20', color: misterioInfo.cor }}>
+                    <span className="inline-block px-4 py-2 rounded-full border text-sm font-semibold mb-4 text-neutral-100"
+                          style={{ backgroundColor: misterioInfo.cor + '33', borderColor: misterioInfo.cor }}>
                       {oracaoAtual.decada + 1}ª Década
                     </span>
                   </div>
-                  <h3 className="text-2xl font-serif font-bold text-neutral-900 mb-4 text-center">
+                  <h3 className="text-2xl font-serif font-bold text-neutral-100 mb-4 text-center">
                     {oracaoAtual.misterio.titulo}
                   </h3>
-                  <div className="bg-primary-50 rounded-xl p-6 mb-6">
-                    <p className="text-neutral-700 italic text-center">
+                  <div className="bg-white/5 rounded-xl p-6 mb-6">
+                    <p className="text-neutral-300 italic text-center">
                       {oracaoAtual.misterio.reflexao}
                     </p>
                   </div>
                   <div className="text-center">
-                    <span className="text-sm font-semibold text-accent-600">
+                    <span className="text-sm font-semibold text-cosmic-gold">
                       Fruto: {oracaoAtual.misterio.fruto}
                     </span>
                   </div>
@@ -343,35 +343,35 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="bg-white rounded-2xl shadow-lg p-8"
+                  className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-2xl font-serif font-bold text-neutral-900">
+                    <h3 className="text-2xl font-serif font-bold text-neutral-100">
                       {oracaoAtual.oracao.nome}
                     </h3>
                     {oracaoAtual.aveMaria && (
-                      <span className="text-lg font-semibold text-accent-600">
+                      <span className="text-lg font-semibold text-cosmic-gold">
                         {oracaoAtual.aveMaria}/10
                       </span>
                     )}
                   </div>
                   {oracaoAtual.intencao && (
-                    <div className="bg-accent-50 rounded-lg p-4 mb-6">
-                      <p className="text-sm font-semibold text-accent-700">
+                    <div className="bg-white/5 rounded-lg p-4 mb-6">
+                      <p className="text-sm font-semibold text-cosmic-blue-light">
                         Intenção: {oracaoAtual.intencao}
                       </p>
                     </div>
                   )}
-                  <p className="text-lg text-neutral-700 leading-relaxed">
+                  <p className="text-lg text-neutral-200 leading-relaxed">
                     {oracaoAtual.oracao.texto}
                   </p>
                   {oracaoAtual.conta && (
                     <div className="mt-6 flex items-center justify-center">
                       <div className={`w-4 h-4 rounded-full ${
                         oracaoAtual.conta === 'cruz' ? 'bg-secondary-500' :
-                        oracaoAtual.conta === 'grande' ? 'bg-accent-600' : 'bg-neutral-400'
+                        oracaoAtual.conta === 'grande' ? 'bg-cosmic-blue' : 'bg-neutral-400'
                       }`} />
-                      <span className="ml-2 text-sm text-neutral-600">
+                      <span className="ml-2 text-sm text-neutral-400">
                         {oracaoAtual.conta === 'cruz' ? 'Crucifixo' :
                          oracaoAtual.conta === 'grande' ? 'Conta grande' : 'Conta pequena'}
                       </span>
@@ -383,13 +383,13 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
             {/* Controles */}
             {!estaCompleto && (
-              <div className="bg-white rounded-2xl shadow-lg p-6 mt-6">
+              <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 mt-6">
                 <div className="flex items-center justify-center gap-4">
                   <button
                     onClick={voltar}
                     aria-label="Passo anterior"
                     disabled={passoAtual === 0}
-                    className="p-4 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="p-4 rounded-xl border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -399,7 +399,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   <button
                     onClick={pausado ? retomar : pausar}
                     aria-label={pausado ? 'Retomar' : 'Pausar'}
-                    className="p-4 rounded-xl bg-accent-600 hover:bg-accent-700 text-white transition-colors"
+                    className="p-4 rounded-xl bg-cosmic-gold text-[#1b1406] hover:bg-amber-300 transition-colors"
                   >
                     {pausado ? (
                       <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -415,7 +415,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   <button
                     onClick={avancar}
                     aria-label="Próximo passo"
-                    className="p-4 rounded-xl bg-accent-600 hover:bg-accent-700 text-white transition-colors"
+                    className="p-4 rounded-xl bg-cosmic-gold text-[#1b1406] hover:bg-amber-300 transition-colors"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -429,7 +429,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                         cancelar();
                       }
                     }}
-                    className="p-4 rounded-xl bg-red-100 hover:bg-red-200 text-red-600 transition-colors"
+                    className="p-4 rounded-xl border border-red-400/30 bg-red-400/10 hover:bg-red-400/20 text-red-300 transition-colors"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -440,7 +440,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   <button
                     type="button"
                     onClick={() => setContemplativo(true)}
-                    className="min-h-[44px] px-5 rounded-xl border-2 border-accent-600 text-accent-700 font-semibold hover:bg-accent-50 transition-colors"
+                    className="min-h-[44px] px-5 rounded-xl border-2 border-cosmic-gold text-cosmic-gold font-semibold hover:bg-cosmic-gold/10 transition-colors"
                   >
                     🕯️ Modo contemplativo (tela cheia)
                   </button>
@@ -451,8 +451,8 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
           {/* Sidebar com mistérios */}
           <div className="md:col-span-1">
-            <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-6">
-              <h3 className="text-lg font-serif font-bold text-neutral-900 mb-4">
+            <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:sticky md:top-20">
+              <h3 className="text-lg font-serif font-bold text-neutral-100 mb-4">
                 Mistérios
               </h3>
               <div className="space-y-3">
@@ -462,23 +462,21 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                     onClick={() => irParaDecada(index)}
                     className={`w-full text-left p-3 rounded-lg transition-all ${
                       decadaAtual === index
-                        ? 'ring-2 shadow-md'
-                        : 'hover:bg-neutral-50'
+                        ? 'border'
+                        : 'hover:bg-white/5'
                     }`}
+                    aria-current={decadaAtual === index ? 'step' : undefined}
                     style={decadaAtual === index ? {
-                      backgroundColor: misterioInfo.cor + '15',
-                      borderColor: misterioInfo.cor,
-                      ringColor: misterioInfo.cor
+                      backgroundColor: misterioInfo.cor + '33',
+                      borderColor: misterioInfo.cor
                     } : {}}
                   >
                     <div className="flex items-start gap-2">
-                      <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                        decadaAtual === index ? 'text-white' : 'text-white'
-                      }`}
-                      style={{ backgroundColor: misterioInfo.cor }}>
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold text-neutral-100"
+                      style={{ borderColor: misterioInfo.cor }}>
                         {mist.numero}
                       </span>
-                      <span className="text-sm text-neutral-700 leading-tight">
+                      <span className="text-sm text-neutral-200 leading-tight">
                         {mist.titulo}
                       </span>
                     </div>

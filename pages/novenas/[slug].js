@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import Layout from '../../components/Layout';
 import SEO from '../../components/SEO';
 import NovenaTracker from '../../components/NovenaTracker';
+import ImagemSagrada from '../../components/ImagemSagrada';
+import { iconeDaCategoria } from '../../lib/iconesCategoria';
 import useNovena from '../../hooks/useNovena';
 import novenas from '../../data/novenas.json';
 import santos from '../../data/santos.json';
@@ -55,6 +57,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   const [intencaoTexto, setIntencaoTexto] = useState('');
   const [concluidaAgora, setConcluidaAgora] = useState(false);
   const [figurinhaNova, setFigurinhaNova] = useState(false);
+  const [intencaoSalva, setIntencaoSalva] = useState(false);
 
   // Única fonte de estado: o mesmo hook alimenta a página e o tracker
   const novenaEmProgresso = isLoaded ? getNovenaEmProgresso(novena.slug) : null;
@@ -90,73 +93,74 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
 
   const handleSalvarIntencao = () => {
     atualizarIntencao(novena.slug, intencaoTexto.trim());
-    alert('Intenção atualizada com sucesso!');
+    setIntencaoSalva(true);
   };
 
   return (
     <Layout>
       <SEO {...seoNovena(novena)} />
       {/* Breadcrumb */}
-      <div className="bg-primary-50 py-1">
-        <div className="container mx-auto px-4">
+      <div className="py-1">
+        <div>
           <nav className="text-sm flex flex-wrap items-center">
-            <Link href="/" className="inline-flex items-center min-h-11 text-accent-600 hover:text-accent-700">
+            <Link href="/" className="inline-flex items-center min-h-11 text-cosmic-blue-light hover:text-cosmic-gold">
               Início
             </Link>
             <span className="mx-2 text-neutral-400">/</span>
-            <Link href="/novenas" className="inline-flex items-center min-h-11 text-accent-600 hover:text-accent-700">
+            <Link href="/novenas" className="inline-flex items-center min-h-11 text-cosmic-blue-light hover:text-cosmic-gold">
               Novenas
             </Link>
             <span className="mx-2 text-neutral-400">/</span>
-            <span className="text-neutral-600">{novena.nome}</span>
+            <span className="text-neutral-300">{novena.nome}</span>
           </nav>
         </div>
       </div>
 
       {/* Conteúdo principal */}
-      <div className="py-12 bg-primary-50">
-        <div className="container mx-auto px-4">
+      <div className="py-8">
+        <div>
           <div className="max-w-5xl mx-auto">
             {/* Cabeçalho */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-lg shadow-md p-8 mb-8"
+              className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8 mb-8"
             >
               {/* Imagem */}
               {novena.imagem && (
-                <div className="mb-6 rounded-lg overflow-hidden max-w-md mx-auto">
-                  <img
+                <div className="relative aspect-[4/3] mb-6 rounded-xl overflow-hidden bg-cosmic-surface-2 max-w-md mx-auto">
+                  <ImagemSagrada
                     src={novena.imagem}
+                    icone={iconeDaCategoria(novena.categoria)}
                     alt={novena.nome}
-                    className="w-full h-auto"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
+                    inteira
+                    priority
+                    sizes="(min-width: 768px) 448px, 100vw"
+                    className="object-contain"
                   />
                 </div>
               )}
 
               {/* Categoria */}
               <div className="text-center mb-4">
-                <span className="inline-block bg-accent-100 text-accent-700 text-sm font-semibold px-4 py-2 rounded-full">
+                <span className="inline-block bg-white/10 text-cosmic-gold text-sm font-semibold px-4 py-2 rounded-full">
                   {novena.categoria}
                 </span>
               </div>
 
               {/* Título */}
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-800 mb-4 text-center">
+              <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-100 mb-4 text-center">
                 {novena.nome}
               </h1>
 
               {/* Descrição */}
-              <p className="text-lg text-neutral-600 mb-6 text-center">
+              <p className="text-lg text-neutral-300 mb-6 text-center">
                 {novena.descricao}
               </p>
 
               {/* Informações */}
-              <div className="flex flex-wrap justify-center gap-6 mb-6 text-neutral-600">
+              <div className="flex flex-wrap justify-center gap-6 mb-6 text-neutral-400">
                 <div className="flex items-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -179,7 +183,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   {novena.tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="inline-block bg-primary-100 text-primary-700 text-sm px-3 py-1 rounded"
+                      className="inline-block bg-white/10 text-neutral-300 text-sm px-3 py-1 rounded"
                     >
                       {tag}
                     </span>
@@ -189,8 +193,8 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
 
               {/* Histórico de completadas */}
               {historico.length > 0 && (
-                <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
-                  <p className="text-center text-green-800">
+                <div className="mt-6 p-4 rounded-lg border border-emerald-400/30 bg-emerald-400/10">
+                  <p className="text-center text-emerald-200">
                     <strong>🎉 Você já completou esta novena {historico.length} {historico.length === 1 ? 'vez' : 'vezes'}!</strong>
                   </p>
                 </div>
@@ -203,27 +207,27 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="status"
-                className="bg-white rounded-lg shadow-md p-8 mb-8 text-center border border-secondary-300"
+                className="rounded-2xl border border-cosmic-gold/50 bg-cosmic-surface p-6 md:p-8 mb-8 text-center"
               >
                 <p className="text-4xl mb-2" aria-hidden="true">🙏</p>
-                <h2 className="text-2xl font-serif font-bold text-neutral-800 mb-2">
+                <h2 className="text-2xl font-serif font-bold text-neutral-100 mb-2">
                   Novena concluída
                 </h2>
-                <p className="text-neutral-600 mb-4">
+                <p className="text-neutral-300 mb-4">
                   Você rezou os {novena.duracao} dias. Que sua intenção seja ouvida.
                 </p>
                 {figurinhaNova && santoRelacionado && (
-                  <p className="mb-4 text-secondary-700 font-medium">
+                  <p className="mb-4 text-cosmic-gold font-medium">
                     🃏 Nova figurinha no álbum: {santoRelacionado.nome}
                   </p>
                 )}
                 <div className="flex flex-wrap justify-center gap-3">
                   {figurinhaSanto && (
-                    <Link href={figurinhaSanto.href} className="bg-accent-600 text-white px-5 py-2 rounded-lg hover:bg-accent-700 transition-colors font-medium">
+                    <Link href={figurinhaSanto.href} className="inline-flex items-center min-h-11 px-5 rounded-full transition-colors font-medium bg-cosmic-gold text-[#1b1406] hover:bg-amber-300">
                       Ver no Álbum
                     </Link>
                   )}
-                  <Link href="/minha-jornada" className="bg-neutral-200 text-neutral-700 px-5 py-2 rounded-lg hover:bg-neutral-300 transition-colors font-medium">
+                  <Link href="/minha-jornada" className="inline-flex items-center min-h-11 px-5 rounded-full transition-colors font-medium border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10">
                     Minha Jornada
                   </Link>
                 </div>
@@ -236,18 +240,18 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-white rounded-lg shadow-md p-8 mb-8"
+                className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8 mb-8"
               >
-                <h2 className="text-2xl font-serif font-bold text-neutral-800 mb-4 text-center">
+                <h2 className="text-2xl font-serif font-bold text-neutral-100 mb-4 text-center">
                   Iniciar Novena
                 </h2>
-                <p className="text-neutral-600 mb-6 text-center">
+                <p className="text-neutral-300 mb-6 text-center">
                   Inicie esta novena e acompanhe seu progresso ao longo dos {novena.duracao} dias.
                 </p>
 
                 {/* Formulário de intenção */}
                 <div className="max-w-2xl mx-auto mb-6">
-                  <label htmlFor="novena-intencao-inicio" className="block text-sm font-medium text-neutral-700 mb-2">
+                  <label htmlFor="novena-intencao-inicio" className="block text-sm font-medium text-neutral-200 mb-2">
                     Sua Intenção (opcional)
                   </label>
                   <textarea
@@ -256,14 +260,14 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                     onChange={(e) => setIntencaoTexto(e.target.value)}
                     placeholder="Escreva a intenção pela qual você está rezando esta novena..."
                     rows={3}
-                    className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 resize-none border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
                   />
                 </div>
 
                 <div className="text-center">
                   <button
                     onClick={handleIniciarNovena}
-                    className="bg-accent-600 text-white px-8 py-3 rounded-lg hover:bg-accent-700 transition-colors font-medium text-lg"
+                    className="min-h-11 px-8 py-3 rounded-full transition-colors font-medium text-lg bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                   >
                     Iniciar Novena
                   </button>
@@ -276,32 +280,38 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="bg-white rounded-lg shadow-md p-6 mb-8"
+                  className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 mb-8"
                 >
-                  <h3 className="text-xl font-serif font-bold text-neutral-800 mb-3">
+                  <h3 className="text-xl font-serif font-bold text-neutral-100 mb-3">
                     Sua Intenção
                   </h3>
                   <textarea
                     aria-label="Sua intenção de oração"
                     value={intencaoTexto}
-                    onChange={(e) => setIntencaoTexto(e.target.value)}
+                    onChange={(e) => {
+                      setIntencaoTexto(e.target.value);
+                      setIntencaoSalva(false);
+                    }}
                     placeholder="Escreva sua intenção de oração..."
                     rows={3}
-                    className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent resize-none mb-3"
+                    className="w-full px-4 py-2 resize-none mb-3 border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
                   />
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       onClick={handleSalvarIntencao}
-                      className="bg-accent-600 text-white px-4 py-2 rounded-lg hover:bg-accent-700 transition-colors font-medium text-sm"
+                      className="min-h-11 px-4 rounded-full transition-colors font-medium text-sm bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                     >
                       Salvar Intenção
                     </button>
                     <button
                       onClick={handleCancelarNovena}
-                      className="bg-neutral-200 text-neutral-700 px-4 py-2 rounded-lg hover:bg-neutral-300 transition-colors font-medium text-sm"
+                      className="min-h-11 px-4 rounded-full transition-colors font-medium text-sm border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10"
                     >
                       Cancelar Novena
                     </button>
+                    <span role="status" className="text-sm text-emerald-300">
+                      {intencaoSalva ? '✓ Intenção salva' : ''}
+                    </span>
                   </div>
                 </motion.div>
 
@@ -322,32 +332,28 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="bg-white rounded-lg shadow-md p-6"
+                className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6"
               >
-                <h3 className="text-xl font-serif font-bold text-neutral-800 mb-4">
+                <h3 className="text-xl font-serif font-bold text-neutral-100 mb-4">
                   Santo Relacionado
                 </h3>
                 <Link
                   href={`/santos/${santoRelacionado.slug}`}
-                  className="flex items-center gap-4 hover:bg-primary-50 p-4 rounded-lg transition-colors"
+                  className="flex items-center gap-4 hover:bg-white/5 p-4 rounded-lg transition-colors"
                 >
-                  {santoRelacionado.imagem && (
-                    <img
-                      src={santoRelacionado.imagem}
-                      alt={santoRelacionado.nome}
-                      className="w-20 h-20 rounded-full object-cover"
-                    />
-                  )}
+                  <div className="relative w-20 h-20 shrink-0 rounded-full overflow-hidden">
+                    <ImagemSagrada src={santoRelacionado.imagem} icone="✨" compacto alt="" sizes="80px" className="object-cover" />
+                  </div>
                   <div className="flex-1">
-                    <h4 className="font-semibold text-neutral-800 text-lg">
+                    <h4 className="font-semibold text-neutral-100 text-lg">
                       {santoRelacionado.nome}
                     </h4>
                     {santoRelacionado.descricao && (
-                      <p className="text-sm text-neutral-600 line-clamp-2 mt-1">
+                      <p className="text-sm text-neutral-300 line-clamp-2 mt-1">
                         {santoRelacionado.descricao}
                       </p>
                     )}
-                    <p className="text-sm text-accent-600 mt-2">
+                    <p className="text-sm text-cosmic-blue-light mt-2">
                       Ver santo →
                     </p>
                   </div>

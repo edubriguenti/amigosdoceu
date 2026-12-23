@@ -174,6 +174,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 **`lib/categoriasLugares.js`** - Pure quick categories for `/igrejas` (`CATEGORIAS_IGREJAS`) and `/aparicoes` (`CATEGORIAS_APARICOES`), plus `buscarAparicoes` and `hrefDaGaleria`; derived from existing fields (tipo, país, tags), so new items join automatically. `hooks/useGaleriaNaUrl.js` syncs `?q=`/`?categoria=`; chips are `components/CategoriasRapidas.js`. Tested in `tests/categoriasLugares.test.mjs`.
 
+**`lib/filtroOracoes.js`** - Pure filters for `/oracoes` and `/novenas`: `categoriasDe(itens)` (chips with counts; URL id = category without accents) and `filtrarPrecesPor(itens, { consulta, categoria })` (every term, accent-insensitive, in name, description, prayer text or tags). Category icons live in `lib/iconesCategoria.js`. Tested in `tests/filtroOracoes.test.mjs`.
+
 **`lib/busca.js`** - Global search (`/busca`), pure logic: `montarIndice({ santos, oracoes, novenas, aparicoes, igrejas, vidaCristo, conexoes, peregrinacoes, celebracoes, secoes })` builds the index in `getStaticProps`. `secoes` = `SECOES_BUSCA` (section pages such as `/rosario`, `/calendario`, `/album-sagrado`, with synonyms like "terço"; tie-break first); `celebracoes` = `celebracoesDoCalendario(calendario)` (fixed-date celebrations; the item has `diaMes` and no year, so always render its link with `hrefResultado(item, diaLocal())`, which points to the next occurrence via `proximaOcorrencia()` in `lib/calendarioLink.js`). `SUGESTOES_BUSCA` are the empty-state chips (a test fails if one returns nothing). Normalized title/text are computed in the browser, not shipped, to keep the page data under Next's 128 kB warning; `buscar(indice, consulta)` ranks it (title start > title > other fields); `buscarAproximado(indice, consulta)` is the typo-tolerant fallback (edit distance ≤ 1–2 per word), used by `/busca` only when the exact search returns nothing. Pilgrimage routes add three kinds of items: the route, each stage (by its towns) and each stop without its own page, the last two deep-linking to `?etapa=<n>`. `destaque` breaks ties (route first, stops last). Tested in `tests/busca.test.mjs`.
 
 **`lib/calendarUtils.js`** - Liturgical calendar utilities
@@ -235,6 +237,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 - Typography: Inter (sans), Playfair Display (serif)
 - Content paths: `pages/**/*.{js,jsx}` and `components/**/*.{js,jsx}`
 - Custom spacing values (18, 88, 100)
+
+**One theme for every page:** dark (`cosmic-bg` page, `cosmic-surface` + `border-cosmic-border` cards, neutral-100/300/400 text, `cosmic-gold` primary buttons with `#1b1406` text). Don't add `bg-white` / `bg-primary-50` sections to pages; parchment/paper styles belong only to the Álbum and the maps. Card images use `components/ImagemSagrada.js` (themed fallback), not raw `<img>`.
 
 **Global Styles (`styles/globals.css`):**
 - Custom CSS classes like `.img-hero` for detail page images

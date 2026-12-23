@@ -5,6 +5,8 @@ import Layout from '../../components/Layout';
 import SEO from '../../components/SEO';
 import FavoritoButton from '../../components/FavoritoButton';
 import YouTubePlayer from '../../components/YouTubePlayer';
+import ImagemSagrada from '../../components/ImagemSagrada';
+import { iconeDaCategoria } from '../../lib/iconesCategoria';
 import oracoes from '../../data/oracoes.json';
 import santos from '../../data/santos.json';
 import Link from 'next/link';
@@ -51,16 +53,17 @@ export async function getStaticProps({ params }) {
 export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionadas, relacionadas, figurinhaSanto }) {
   const router = useRouter();
   const [copiado, setCopiado] = useState(false);
-  const [compartilhandoVia, setCompartilhandoVia] = useState(null);
+  const [erroCopia, setErroCopia] = useState(false);
 
   const handleCopiar = async () => {
     try {
       await navigator.clipboard.writeText(oracao.texto);
+      setErroCopia(false);
       setCopiado(true);
       setTimeout(() => setCopiado(false), 3000);
     } catch (error) {
       console.error('Erro ao copiar:', error);
-      alert('Erro ao copiar a oração. Por favor, tente novamente.');
+      setErroCopia(true);
     }
   };
 
@@ -88,9 +91,6 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
         return;
     }
 
-    setCompartilhandoVia(via);
-    setTimeout(() => setCompartilhandoVia(null), 1000);
-
     window.open(shareUrl, '_blank', 'width=600,height=400');
   };
 
@@ -98,25 +98,25 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
     <Layout>
       <SEO {...seoOracao(oracao)} />
       {/* Breadcrumb */}
-      <div className="bg-primary-50 py-1">
-        <div className="container mx-auto px-4">
+      <div className="py-1">
+        <div>
           <nav className="text-sm flex flex-wrap items-center">
-            <Link href="/" className="inline-flex items-center min-h-11 text-accent-600 hover:text-accent-700">
+            <Link href="/" className="inline-flex items-center min-h-11 text-cosmic-blue-light hover:text-cosmic-gold">
               Início
             </Link>
             <span className="mx-2 text-neutral-400">/</span>
-            <Link href="/oracoes" className="inline-flex items-center min-h-11 text-accent-600 hover:text-accent-700">
+            <Link href="/oracoes" className="inline-flex items-center min-h-11 text-cosmic-blue-light hover:text-cosmic-gold">
               Orações
             </Link>
             <span className="mx-2 text-neutral-400">/</span>
-            <span className="text-neutral-600">{oracao.nome}</span>
+            <span className="text-neutral-300">{oracao.nome}</span>
           </nav>
         </div>
       </div>
 
       {/* Conteúdo principal */}
-      <article className="py-12 bg-white">
-        <div className="container mx-auto px-4">
+      <article className="py-8">
+        <div>
           <div className="max-w-4xl mx-auto">
             {/* Cabeçalho */}
             <motion.div
@@ -126,25 +126,25 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
               className="text-center mb-12"
             >
               {/* Categoria */}
-              <span className="inline-block bg-accent-100 text-accent-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+              <span className="inline-block bg-white/10 text-cosmic-gold text-sm font-semibold px-4 py-2 rounded-full mb-4">
                 {oracao.categoria}
               </span>
 
               {/* Título */}
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-800 mb-4">
+              <h1 className="text-4xl md:text-5xl font-serif font-bold text-neutral-100 mb-4">
                 {oracao.nome}
               </h1>
 
               {/* Descrição */}
               {oracao.descricao && (
-                <p className="text-lg text-neutral-600 mb-6">
+                <p className="text-lg text-neutral-300 mb-6">
                   {oracao.descricao}
                 </p>
               )}
 
               {/* Origem */}
               {oracao.origem && (
-                <p className="text-sm text-neutral-500 italic">
+                <p className="text-sm text-neutral-400 italic">
                   {oracao.origem}
                 </p>
               )}
@@ -156,15 +156,16 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="mb-12 rounded-lg overflow-hidden shadow-lg max-w-2xl mx-auto"
+                className="relative aspect-[4/3] mb-10 rounded-2xl overflow-hidden bg-cosmic-surface max-w-2xl mx-auto"
               >
-                <img
+                <ImagemSagrada
                   src={oracao.imagem}
+                  icone={iconeDaCategoria(oracao.categoria)}
                   alt={oracao.nome}
-                  className="w-full h-auto"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
+                  inteira
+                  priority
+                  sizes="(min-width: 768px) 672px, 100vw"
+                  className="object-contain"
                 />
               </motion.div>
             )}
@@ -174,12 +175,12 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-gradient-to-br from-accent-50 to-primary-50 rounded-lg p-8 md:p-12 mb-8 border border-accent-200"
+              className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-12 mb-8"
             >
-              <p className="text-lg md:text-xl text-neutral-800 leading-relaxed whitespace-pre-line font-serif text-center">
+              <p className="text-lg md:text-xl text-neutral-100 leading-relaxed whitespace-pre-line font-serif text-center">
                 {oracao.texto}
               </p>
-              <BotaoRezei oracaoRef={`oracao:${oracao.slug}`} tema="claro" className="mt-8" />
+              <BotaoRezei oracaoRef={`oracao:${oracao.slug}`} className="mt-8" />
             </motion.div>
 
             {/* Player de Vídeo da Oração */}
@@ -224,7 +225,7 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
                 className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${
                   copiado
                     ? 'bg-green-700 text-white'
-                    : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                    : 'border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10'
                 }`}
               >
                 {copiado ? (
@@ -259,33 +260,35 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
               </div>
             </motion.div>
 
+            {erroCopia && (
+              <p role="alert" className="-mt-8 mb-12 text-center text-sm text-red-300">
+                Não foi possível copiar. Selecione o texto da oração e copie manualmente.
+              </p>
+            )}
+
             {/* Santo relacionado */}
             {santoRelacionado && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="bg-primary-50 rounded-lg p-6 mb-12"
+                className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 mb-12"
               >
-                <h3 className="text-xl font-serif font-bold text-neutral-800 mb-4">
+                <h3 className="text-xl font-serif font-bold text-neutral-100 mb-4">
                   Santo Relacionado
                 </h3>
                 <Link
                   href={`/santos/${santoRelacionado.slug}`}
-                  className="flex items-center gap-4 hover:bg-white p-4 rounded-lg transition-colors"
+                  className="flex items-center gap-4 hover:bg-white/5 p-4 rounded-lg transition-colors"
                 >
-                  {santoRelacionado.imagem && (
-                    <img
-                      src={santoRelacionado.imagem}
-                      alt={santoRelacionado.nome}
-                      className="w-16 h-16 rounded-full object-cover"
-                    />
-                  )}
+                  <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden">
+                    <ImagemSagrada src={santoRelacionado.imagem} icone="✨" compacto alt="" sizes="64px" className="object-cover" />
+                  </div>
                   <div>
-                    <h4 className="font-semibold text-neutral-800">
+                    <h4 className="font-semibold text-neutral-100">
                       {santoRelacionado.nome}
                     </h4>
-                    <p className="text-sm text-neutral-600">
+                    <p className="text-sm text-cosmic-blue-light">
                       Ver santo →
                     </p>
                   </div>
@@ -300,7 +303,7 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
               >
-                <h3 className="text-2xl font-serif font-bold text-neutral-800 mb-6">
+                <h3 className="text-2xl font-serif font-bold text-neutral-100 mb-6">
                   Orações Relacionadas
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -308,12 +311,12 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
                     <Link
                       key={oracaoRel.id}
                       href={`/oracoes/${oracaoRel.slug}`}
-                      className="bg-white border border-neutral-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                      className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-4 hover:border-cosmic-gold/50 transition-colors"
                     >
-                      <h4 className="font-semibold text-neutral-800 mb-2">
+                      <h4 className="font-semibold text-neutral-100 mb-2">
                         {oracaoRel.nome}
                       </h4>
-                      <p className="text-sm text-neutral-600 line-clamp-2">
+                      <p className="text-sm text-neutral-300 line-clamp-2">
                         {oracaoRel.descricao}
                       </p>
                     </Link>

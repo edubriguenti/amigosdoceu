@@ -2,7 +2,7 @@
 // Botões com aria-pressed, alvo de 44px, rolagem horizontal no celular.
 import { useEffect, useRef } from 'react'
 
-export default function CategoriasRapidas({ categorias, ativa, onSelecionar, total, rotulo = 'Categorias' }) {
+export default function CategoriasRapidas({ categorias, ativa, onSelecionar, total, rotulo = 'Categorias', rotuloTodos = 'Todos' }) {
   const lista = useRef(null)
 
   // Com a categoria vinda da URL, mostra o chip ativo mesmo fora da área visível.
@@ -29,7 +29,7 @@ export default function CategoriasRapidas({ categorias, ativa, onSelecionar, tot
             onClick={() => onSelecionar(null)}
             className={`${base} ${!ativa ? selecionada : inativa}`}
           >
-            Todos <span className="opacity-70">{total}</span>
+            {rotuloTodos} <span className="opacity-70">{total}</span>
           </button>
         </li>
         {categorias.map(c => (
