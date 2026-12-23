@@ -2,6 +2,15 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-23: a seção Rezar no mesmo tema do site
+
+- **PR:** #115
+- **Problema:** Orações, Novenas e Rosário (listas, detalhes e o tracker) continuavam no tema claro antigo: blocos brancos e azuis dentro do site escuro. Além disso: a barra de categorias de `/oracoes` era fixa no topo e, no celular, ocupava boa parte da tela enquanto se rolava; a busca de orações não ignorava acentos ("coracao" não achava "coração") nem olhava o texto da oração; imagem do Wikimedia que falhava deixava texto alternativo solto ou um espaço vazio; salvar a intenção da novena abria um `alert()`.
+- **Solução:** toda a seção passa para o tema escuro (cartões, botões dourados, campos, player, "Favoritar"). Categorias viram chips com contagem em uma linha rolável (os mesmos de `/santos`), com `?categoria=` e, nas orações, `?q=` na URL. `lib/filtroOracoes.js` (lógica pura) busca sem acento em nome, descrição, texto e tags. Imagens passam por `ImagemSagrada`, com placeholder temático escuro. Avisos de "Intenção salva" e de erro ao copiar na própria página. No tracker da novena, marcar e expandir o dia têm alvo de 44px.
+- **Benefício:** o fluxo diário de oração (aba "Rezar") fica com a mesma cara do resto do site, legível à noite, e filtros e buscas podem ser compartilhados por link.
+- **Testes:** `npm test` 99/99 (4 novos); `npm run lint` 0 erros (12 avisos preexistentes, eram 18); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px): busca, categorias, deep-link, recarga, estado vazio, novena (iniciar, salvar intenção, marcar dia, expandir), rosário (iniciar, avançar, modo contemplativo) e "Rezei", sem rolagem horizontal, sem `alert` e sem erros de página. Varredura de contraste antes e depois nas páginas da seção.
+- **Limitações:** imagens externas ficaram bloqueadas no ambiente de teste, então só o placeholder foi visto, não as fotos; a tela de rosário concluído não foi percorrida; sem leitor de tela. As imagens de orações e novenas (PR #113) não têm `imagemCredito`: falta conferir a licença de cada uma no Wikimedia. O calendário, `/favoritos` e a Vida de Cristo não entraram nesta rodada.
+
 ## 2026-12-22: o tempo litúrgico nos dias sem santo e correção de datas do calendário
 
 - **PR:** #114

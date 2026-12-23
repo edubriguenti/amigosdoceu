@@ -46,7 +46,7 @@ export default function FavoritoButton({ tipo, item, variant = 'icon', size = 'm
           transition-all duration-300
           ${isFav
             ? 'bg-accent-600 text-white hover:bg-accent-700'
-            : 'bg-white border border-neutral-300 text-neutral-700 hover:border-accent-500 hover:text-accent-500'
+            : 'border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10'
           }
           ${isAnimating ? 'scale-95' : 'scale-100'}
           focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2
