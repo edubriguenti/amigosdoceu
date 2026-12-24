@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-24: calendário no tema do site e páginas que sobrevivem à virada do ano
 
-- **PR:** #NUM
+- **PR:** #116
 - **Problema:** (1) o rodapé calculava o ano durante a renderização: com o relógio em 02/01/2027, as 21 rotas testadas davam erro de hidratação e eram refeitas por inteiro no navegador. (2) O Rosário fazia o mesmo com o dia da semana, e `/calendario` com o dia de hoje: em qualquer dia depois do build, o HTML trazia o mês ou o "hoje" antigo. (3) O calendário seguia no tema claro antigo, com blocos brancos, verdes e azuis. (4) Na lista do mês, só o primeiro santo tinha link: Natal, Imaculada, Guadalupe e Santos Inocentes não levavam a lugar nenhum.
 - **Solução:** ano, dia da semana e "hoje" entram depois do mount. `/calendario` recebe `hojeServidor` e é regenerado de hora em hora (ISR). Calendário no tema escuro, com a cor de cada tipo de celebração, "hoje" em dourado e a faixa do tempo litúrgico com branco de verdade. `linksDaCelebracao()` (`lib/calendarioLink.js`, pura) gera todos os links de uma celebração, com o nome da página de destino. A lista ganhou "Ver o dia"; as setas do teclado andam pela grade; no celular, os botões de mês viram setas de 44px.
 - **Benefício:** nenhuma página pisca nem é refeita na virada do ano; o calendário abre no mês certo e leva a todo o conteúdo ligado a cada celebração.
