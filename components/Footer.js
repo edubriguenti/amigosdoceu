@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 /**
@@ -6,7 +7,10 @@ import Link from 'next/link';
  * e descoberta de conteúdo a partir de qualquer página.
  */
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // O ano entra depois do mount: calculado no render, ele diverge do HTML gerado no build
+  // assim que o ano vira, e o React descarta e refaz a página inteira.
+  const [ano, setAno] = useState(null);
+  useEffect(() => setAno(new Date().getFullYear()), []);
 
   const linkClass =
     'inline-flex items-center min-h-11 hover:text-white transition-colors focus:outline-none focus:underline';
@@ -67,7 +71,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-cosmic-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-neutral-400">
-            <p>&copy; {currentYear} Amigos do Céu. Todos os direitos reservados.</p>
+            <p>&copy; {ano && `${ano} `}Amigos do Céu. Todos os direitos reservados.</p>
             <p className="italic text-center">"Que os santos intercedam por nós."</p>
           </div>
         </div>
