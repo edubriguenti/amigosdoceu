@@ -109,7 +109,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - `/aparicoes` - Marian apparitions gallery
 - `/aparicoes/[slug]` - Individual apparition detail page
 - `/santos-do-dia` - Saints celebrated today (ISR, server-rendered via `lib/hoje.js`)
-- `/calendario` - Full liturgical calendar view (each day has a season colour bar; the day panel shows the season/week via `SeloTempo`). Deep-link a day via `?dia=YYYY-MM-DD` (always build it with `hrefDiaCalendario()` from `lib/calendarioLink.js`); selecting a day keeps the URL in sync.
+- `/calendario` - Full liturgical calendar view (each day has a season colour bar; the day panel shows the season/week via `SeloTempo`). Deep-link a day via `?dia=YYYY-MM-DD` (always build it with `hrefDiaCalendario()` from `lib/calendarioLink.js`); selecting a day keeps the URL in sync. ISR; `CalendarioMensal` renders `hojeServidor` first and the user's date after mount.
 - `/mapa` - Map of sacred places in the antique-pilgrim-map style: churches, apparitions and the real pilgrimage tracks (each route also has a scallop-shell seal that opens its popup)
 - `/peregrinacoes`, `/peregrinacoes/[slug]` - **Peregrinações**: stage-by-stage itineraries for people who will actually walk (sticky map + scrolling stages). Deep-link a stage via `?etapa=<n>`. See "Peregrinações" below.
 - `/vida-de-cristo` - Visual timeline of Christ's life
@@ -180,7 +180,7 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 **`lib/calendarUtils.js`** - Liturgical calendar utilities
 
-**`lib/calendarioLink.js`** - Pure, client-safe deep link to a calendar day: `hrefDiaCalendario(iso)` and `lerDiaDaQuery(valor)` (returns `null` for anything that is not a real `YYYY-MM-DD` date). Tested in `tests/calendarioLink.test.mjs`.
+**`lib/calendarioLink.js`** - Pure, client-safe deep link to a calendar day: `hrefDiaCalendario(iso)` and `lerDiaDaQuery(valor)` (returns `null` for anything that is not a real `YYYY-MM-DD` date). Also `somarMeses()` and `linksDaCelebracao(celebracao, nomes)`: every page linked to a celebration, as `[{ href, rotulo }]`. Tested in `tests/calendarioLink.test.mjs`.
 
 **`lib/seoOracoes.js`** - Pure builders of `<SEO>` props for `/oracoes/[slug]`, `/novenas/[slug]` and `/rosario`: `seoOracao(oracao)`, `seoNovena(novena)`, `SEO_ROSARIO` (title, description ≤ 160 chars, canonical, keywords, `Article` + `BreadcrumbList` JSON-LD). Use as `<SEO {...seoOracao(oracao)} />`. Tested in `tests/seoOracoes.test.mjs`.
 
@@ -218,6 +218,7 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 - `usePeregrinacoes.js` — Pilgrimage progress (`amigos-do-ceu:peregrinacoes`, `{ [rotaSlug]: { feitas: { [numero]: 'YYYY-MM-DD' } } }`). `alternarEtapa(slug, numero)` toggles a stage; same sync-localStorage pattern as `useAlbum`. Marking a stage only records progress — no sticker, not a prayed prayer.
 - `useAlbum.js` — Álbum Sagrado progress. Storage key `amigos-do-ceu:album` (`coletadas`, `novas`, `figurinhaDoDiaResgatada`). Mutations (`coletar`, `marcarVista`, `resgatarFigurinhaDoDia`) read/write localStorage **synchronously** so they are idempotent under React Strict Mode and across pages/tabs. Migrates the old `album-sagrado-desbloqueios` once (old keys are kept).
 - All localStorage hooks wait for `loaded` to avoid SSR/hydration mismatches.
+- **Never read the clock during render** (`new Date()`, `diaLocal()`): pages are static, so the HTML carries the build's date and hydration fails on any other day. Set it in a `useEffect`, or pass the server date as a prop (`hooks/useDiaAtual.js`).
 
 ### Contexts (`contexts/`)
 
