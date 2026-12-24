@@ -2,6 +2,15 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-24: calendário no tema do site e páginas que sobrevivem à virada do ano
+
+- **PR:** #116
+- **Problema:** (1) o rodapé calculava o ano durante a renderização: com o relógio em 02/01/2027, as 21 rotas testadas davam erro de hidratação e eram refeitas por inteiro no navegador. (2) O Rosário fazia o mesmo com o dia da semana, e `/calendario` com o dia de hoje: em qualquer dia depois do build, o HTML trazia o mês ou o "hoje" antigo. (3) O calendário seguia no tema claro antigo, com blocos brancos, verdes e azuis. (4) Na lista do mês, só o primeiro santo tinha link: Natal, Imaculada, Guadalupe e Santos Inocentes não levavam a lugar nenhum.
+- **Solução:** ano, dia da semana e "hoje" entram depois do mount. `/calendario` recebe `hojeServidor` e é regenerado de hora em hora (ISR). Calendário no tema escuro, com a cor de cada tipo de celebração, "hoje" em dourado e a faixa do tempo litúrgico com branco de verdade. `linksDaCelebracao()` (`lib/calendarioLink.js`, pura) gera todos os links de uma celebração, com o nome da página de destino. A lista ganhou "Ver o dia"; as setas do teclado andam pela grade; no celular, os botões de mês viram setas de 44px.
+- **Benefício:** nenhuma página pisca nem é refeita na virada do ano; o calendário abre no mês certo e leva a todo o conteúdo ligado a cada celebração.
+- **Testes:** `npm test` 102/102 (3 novos, um deles sobre os dados reais); `npm run lint` 0 erros (12 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção): 21 rotas com o relógio em 02/01/2027, de 21 com erro para 0; calendário em 390px e 1280px (seleção, teclado, recarga, troca de mês, lista → dia, transferências, celebração que cede lugar, antífona do Ó), sem rolagem horizontal, sem alvo menor que 44px na página e sem erros.
+- **Limitações:** as setas do teclado não passam de um mês para o outro; sem leitor de tela. O ano do rodapé aparece só com JavaScript. A seleção de mistério do Rosário foi aberta e conferida, mas o terço não foi rezado até o fim nesta rodada.
+
 ## 2026-12-23: a seção Rezar no mesmo tema do site
 
 - **PR:** #115

@@ -35,6 +35,9 @@ export default function RosarioVirtual({ figurinhas = {} }) {
   const [mostrarEstatisticas, setMostrarEstatisticas] = useState(false);
   const [figurinhaNova, setFigurinhaNova] = useState(false);
   const [contemplativo, setContemplativo] = useState(false);
+  // Só depois do mount: o dia da semana do build (HTML estático) não é o do usuário.
+  const [misterioDoDia, setMisterioDoDia] = useState(null);
+  useEffect(() => setMisterioDoDia(getMisterioDoDia()), [getMisterioDoDia]);
   const { loaded: oracoesCarregadas, resumo: resumoOracoes } = useOracoes();
 
   // Passo atual; além do último passo, o rosário está completo
@@ -65,8 +68,6 @@ export default function RosarioVirtual({ figurinhas = {} }) {
 
   // Tela de seleção de mistério
   if (!emProgresso) {
-    const misterioDoDia = getMisterioDoDia();
-
     return (
       <div className="py-10">
         <div className="max-w-4xl mx-auto">

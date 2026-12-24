@@ -6,7 +6,11 @@ import CalendarioMensal from '../components/CalendarioMensal'
 import santos from '../data/santos.json'
 import oracoes from '../data/oracoes.json'
 import novenas from '../data/novenas.json'
+import igrejas from '../data/igrejas.json'
+import aparicoes from '../data/aparicoes.json'
+import vidaCristo from '../data/vida-cristo.json'
 import { resumoFigurinha } from '../lib/albumData'
+import { dataBrasil } from '../lib/datas'
 
 // Link direto para a figurinha de cada santo (o catálogo fica no servidor, fora do bundle).
 export async function getStaticProps() {
@@ -25,10 +29,18 @@ export async function getStaticProps() {
       }
     }
   })
-  return { props: { albumHrefs, rezarHrefs } }
+  // Nome de cada entidade com página, para os links das celebrações dizerem aonde levam.
+  const nomes = {}
+  const nomear = (tipo, lista) => lista.forEach((e) => { nomes[`${tipo}:${e.slug}`] = e.nome || e.title })
+  nomear('santo', santos)
+  nomear('igreja', igrejas)
+  nomear('aparicao', aparicoes)
+  nomear('cristo', vidaCristo)
+  // O HTML traz o "hoje" do Brasil e é regenerado de hora em hora (o cliente ajusta ao fuso do usuário).
+  return { props: { hojeServidor: dataBrasil(), nomes, albumHrefs, rezarHrefs }, revalidate: 3600 }
 }
 
-export default function Calendario({ albumHrefs, rezarHrefs }) {
+export default function Calendario({ hojeServidor, nomes, albumHrefs, rezarHrefs }) {
   return (
     <Layout>
       <SEO
@@ -73,7 +85,7 @@ export default function Calendario({ albumHrefs, rezarHrefs }) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <CalendarioMensal albumHrefs={albumHrefs} rezarHrefs={rezarHrefs} />
+          <CalendarioMensal hojeServidor={hojeServidor} nomes={nomes} albumHrefs={albumHrefs} rezarHrefs={rezarHrefs} />
         </motion.div>
 
         {/* Informações adicionais */}

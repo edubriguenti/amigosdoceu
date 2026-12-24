@@ -191,7 +191,8 @@ Branch sugerida: `improve/navegacao-mobile`
 3. [ ] Extrair componentes comuns: `SacredCard`, `EntityHero`, `PrayerBlock`,
    `ProgressBar` (hoje duplicada em Minha Jornada e na Vida de Cristo), `SectionLabel`.
 3b. [x] Página 404 em português com atalhos para as seções (`pages/404.js`); antes era o 404 padrão do Next, em inglês e sem navegação.
-3c. [x] 23/12/2026: Orações, Novenas e Rosário no tema escuro; categorias em chips com URL e busca sem acento (`lib/filtroOracoes.js`). Falta: calendário (grade clara), crédito das imagens de orações/novenas e o link "Créditos de Imagens" do rodapé, que aponta para uma âncora inexistente.
+3c. [x] 23/12/2026: Orações, Novenas e Rosário no tema escuro; categorias em chips com URL e busca sem acento (`lib/filtroOracoes.js`). Falta: crédito das imagens de orações/novenas e o link "Créditos de Imagens" do rodapé, que aponta para uma âncora inexistente.
+3d. [x] 24/12/2026: calendário no tema escuro, com links para tudo o que cada celebração tem no site; ano do rodapé, mistério do dia e "hoje" do calendário sem erro de hidratação. Próximo: página de créditos das imagens do Wikimedia (o link do rodapé não leva a lugar nenhum) e `/favoritos` no tema escuro.
 4. [ ] Unificar os tokens de cor: o tema escuro `cosmic` já virou o padrão do site todo,
    então documentar isso e remover os restos do tema claro antigo.
 
