@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 
 /**
- * Overlay acessível para os modais do álbum: Esc fecha, foco inicial no diálogo,
+ * Overlay acessível para modais (álbum, Vida de Cristo): Esc fecha, foco inicial no diálogo, Tab preso nele,
  * foco devolvido ao elemento anterior e rolagem da página travada.
  */
 export default function ModalBase({ onClose, label, children, className = '' }) {
@@ -17,6 +17,18 @@ export default function ModalBase({ onClose, label, children, className = '' }) 
     document.body.style.overflow = 'hidden'
     const onKey = (e) => {
       if (e.key === 'Escape') onCloseRef.current()
+      if (e.key !== 'Tab' || !ref.current) return
+      // Tab circula dentro do diálogo, sem passar para a página atrás dele.
+      const focaveis = [...ref.current.querySelectorAll('a[href], button:not([disabled]), input, textarea, select')]
+        .filter((el) => el.getClientRects().length)
+      if (!focaveis.length) return
+      const [primeiro, ultimo] = [focaveis[0], focaveis[focaveis.length - 1]]
+      const foco = document.activeElement
+      const fora = !ref.current.contains(foco)
+      if (e.shiftKey ? fora || foco === primeiro || foco === ref.current : fora || foco === ultimo) {
+        e.preventDefault()
+        ;(e.shiftKey ? ultimo : primeiro).focus()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
