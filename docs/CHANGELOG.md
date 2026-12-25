@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-25: Vida de Cristo refeita, com progresso de verdade e links que funcionam
 
-- **PR:** #PRNUM
+- **PR:** #117
 - **Problema:** (1) quatro cenas usavam a pintura de outra: o Nascimento de Jesus mostrava "A Fuga para o Egito", o Retorno do Egito a Apresentação no Templo, a Tentação a Agonia no Horto e a Ascensão a Transfiguração. (2) O link compartilhado (`#slug`) não abria evento nenhum. (3) "Progresso da Jornada" marcava só a posição do último evento aberto. (4) O botão de parar a apresentação ficava atrás do modal. (5) Modal mais alto que a tela, sem rolagem: em 1280×900 o topo saía da tela. (6) Página no tema claro antigo, com 24.865px de altura no celular e navegação rápida só no desktop e com o mouse. (7) Imagem que falhava deixava um vazio, e a imagem de compartilhamento apontava para um arquivo inexistente.
 - **Solução:** eventos em quatro fases (as mesmas do Álbum), com atalhos fixos e contagem por fase; cartões compactos no celular. O progresso conta os eventos contemplados, igual à Minha Jornada, e o botão principal continua do próximo. A URL guarda o evento aberto e a apresentação: dá para compartilhar, recarregar e fechar com o "voltar". Modal no tema escuro, que cabe na tela, com foco preso, pausa da apresentação e aviso de figurinha e de link copiado dentro dele. Os links antigos com `#` são convertidos. Obras novas: Honthorst (Nascimento), La Tour (Nazaré), Immenraet (Tentação) e Garofalo (Ascensão).
 - **Benefício:** no Natal, quem toca em "Conhecer" na home chega à cena do Nascimento com a pintura do Nascimento e segue dali.
