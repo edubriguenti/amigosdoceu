@@ -33,11 +33,11 @@
     "id": 4,
     "slug": "nascimento",
     "title": "Nascimento de Jesus",
-    "obra": "A Fuga para o Egito",
+    "obra": "Adoração do Menino",
     "description": "Jesus nasce em Belém, em uma humilde manjedoura. O Verbo se fez carne e habitou entre nós.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Jacob_Jordaens_the_elder_-_Flight_of_the_Holy_Family_into_Egypt_-_Walters_372368.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gherardo_delle_Notti_o_Gheritt_van_Hontorst_-_Adorazione_del_Bambino_-_Google_Art_Project.jpg/960px-Gherardo_delle_Notti_o_Gheritt_van_Hontorst_-_Adorazione_del_Bambino_-_Google_Art_Project.jpg",
     "scripture": "Lucas 2:1-7",
-    "artist": "Jacob Jordaens"
+    "artist": "Gerrit van Honthorst"
   },
   {
     "id": 5,
@@ -83,11 +83,11 @@
     "id": 9,
     "slug": "retorno-egito",
     "title": "Retorno do Egito e Vida em Nazaré",
-    "obra": "Apresentação no Templo",
+    "obra": "São José Carpinteiro",
     "description": "Após a morte de Herodes, a Sagrada Família retorna e se estabelece em Nazaré, onde Jesus cresce em sabedoria e graça.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Simon_Vouet_-_Presentation_in_the_Temple_-_WGA25366.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Georges_de_La_Tour._St._Joseph%2C_the_Carpenter.JPG",
     "scripture": "Mateus 2:19-23",
-    "artist": "Simon Vouet"
+    "artist": "Georges de La Tour"
   },
   {
     "id": 10,
@@ -113,11 +113,11 @@
     "id": 12,
     "slug": "tentacao-deserto",
     "title": "Tentação no Deserto",
-    "obra": "A Agonia no Jardim",
+    "obra": "Tentação de Cristo",
     "description": "Jesus jejua 40 dias no deserto e resiste às três tentações do diabo, mostrando total obediência ao Pai.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/El_Greco_-_The_Agony_in_the_Garden_-_WGA10558.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Immenraet_Temptation_of_Christ.JPG",
     "scripture": "Mateus 4:1-11",
-    "artist": "El Greco"
+    "artist": "Philips Augustijn Immenraet"
   },
   {
     "id": 13,
@@ -363,11 +363,11 @@
     "id": 37,
     "slug": "ascensao",
     "title": "Ascensão",
-    "obra": "Transfiguração",
+    "obra": "Ascensão de Cristo",
     "description": "Quarenta dias após a Ressurreição, Jesus sobe aos céus diante dos apóstolos, prometendo enviar o Espírito Santo.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Transfiguration-Rubens.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Benvenuto_Tisi_da_Garofalo_-_Ascension_of_Christ_-_WGA08474.jpg",
     "scripture": "Atos 1:6-11",
-    "artist": "Peter Paul Rubens"
+    "artist": "Garofalo (Benvenuto Tisi)"
   },
   {
     "id": 38,

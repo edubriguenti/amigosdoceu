@@ -112,7 +112,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - `/calendario` - Full liturgical calendar view (each day has a season colour bar; the day panel shows the season/week via `SeloTempo`). Deep-link a day via `?dia=YYYY-MM-DD` (always build it with `hrefDiaCalendario()` from `lib/calendarioLink.js`); selecting a day keeps the URL in sync. ISR; `CalendarioMensal` renders `hojeServidor` first and the user's date after mount.
 - `/mapa` - Map of sacred places in the antique-pilgrim-map style: churches, apparitions and the real pilgrimage tracks (each route also has a scallop-shell seal that opens its popup)
 - `/peregrinacoes`, `/peregrinacoes/[slug]` - **Peregrinações**: stage-by-stage itineraries for people who will actually walk (sticky map + scrolling stages). Deep-link a stage via `?etapa=<n>`. See "Peregrinações" below.
-- `/vida-de-cristo` - Visual timeline of Christ's life
+- `/vida-de-cristo` - Christ's life in 38 events grouped by phase (`agruparPorFase()` in `lib/vidaCristo.js`: phases = the Álbum pages that list `cristo:` refs). **The URL is the source of truth**: `?evento=<slug>` opens the event (always build it with `hrefEvento()`), `&apresentacao=1` runs the slideshow; browser back closes it; old `#<slug>` links are converted. Progress = `cristo` stickers collected, same as Minha Jornada. Components in `components/vida-cristo/`. Each event needs its own image (tested in `tests/vidaCristo.test.mjs`).
 - `/oracoes`, `/oracoes/[slug]` - Prayers
 - `/novenas`, `/novenas/[slug]` - Novenas
 - `/rosario` - Rosary (mysteries, meditations)
