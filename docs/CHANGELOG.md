@@ -2,6 +2,15 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-26: favoritos que não se perdem, e /favoritos refeita
+
+- **PR:** #PRNUM
+- **Problema:** (1) perda de dados: cada botão de coração guardava a própria cópia dos favoritos, então favoritar três santos seguidos na galeria deixava salvo só o último. (2) Orações favoritas nunca ficavam salvas: o botão não passava o tipo, e o item sumia na página seguinte. (3) Conexões favoritas eram guardadas, mas não apareciam em `/favoritos` nem na contagem da Minha Jornada. (4) `/favoritos` com itens ainda usava o tema claro antigo (título escuro sobre fundo escuro, modais brancos sem foco preso nem Esc), com o botão de lista em cima do coração. (5) Exportava JSON, mas não havia como trazê-lo de volta. (6) Na página de igreja, "Importância" era texto branco sobre branco, e em imagens claras o botão "Favoritar" sumia.
+- **Solução:** `lib/favoritosRegras.js` (lógica pura) e um estado único em `hooks/useFavoritos.js`, que relê e grava o localStorage na hora, também entre abas. Guarda só a identidade do item; nome, imagem e detalhe vêm do catálogo atual. As chaves são as mesmas: favoritos antigos continuam, e orações que ainda estavam na chave errada são recuperadas. Página refeita no tema do site: cinco tipos e listas como chips, com `?ver=` na URL; "Listas" em cada item, criando lista ali mesmo; "Desfazer" no lugar de `confirm()`; baixar e restaurar cópia (a restauração soma, não substitui). Nas galerias do desktop, o coração de um item favoritado fica sempre visível.
+- **Benefício:** o que a pessoa favorita fica guardado, e pode ser levado a outro aparelho.
+- **Testes:** `npm test` 114/114 (7 novos, um exige tipo válido em todo `<FavoritoButton>`); `npm run lint` 0 erros (10 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px): três favoritos seguidos (antes salvava 1, agora 3), os cinco tipos, duas abas, contagem na Minha Jornada, remover e desfazer, listas, Esc e foco, recarga, cópia baixada e restaurada, arquivo inválido e dados antigos ou corrompidos, sem erros de página, sem rolagem horizontal e sem alvo menor que 44px na aba "Todos".
+- **Limitações:** o que já foi perdido pelo erro antigo não volta. Imagens do Wikimedia bloqueadas no ambiente de teste, então só os placeholders foram vistos; sem leitor de tela. Com o localStorage cheio ou bloqueado, `/favoritos` avisa nas remoções, mas o coração das galerias não.
+
 ## 2026-12-25: Vida de Cristo refeita, com progresso de verdade e links que funcionam
 
 - **PR:** #117

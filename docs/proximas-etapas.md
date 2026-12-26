@@ -193,6 +193,7 @@ Branch sugerida: `improve/navegacao-mobile`
 3b. [x] Página 404 em português com atalhos para as seções (`pages/404.js`); antes era o 404 padrão do Next, em inglês e sem navegação.
 3c. [x] 23/12/2026: Orações, Novenas e Rosário no tema escuro; categorias em chips com URL e busca sem acento (`lib/filtroOracoes.js`). Falta: crédito das imagens de orações/novenas e o link "Créditos de Imagens" do rodapé, que aponta para uma âncora inexistente.
 3d. [x] 24/12/2026: calendário no tema escuro, com links para tudo o que cada celebração tem no site; ano do rodapé, mistério do dia e "hoje" do calendário sem erro de hidratação. Próximo: página de créditos das imagens do Wikimedia (o link do rodapé não leva a lugar nenhum) e `/favoritos` no tema escuro.
+3e. [x] 26/12/2026: favoritos sem perda de dados, `/favoritos` no tema escuro com listas, orações, conexões e cópia de segurança. Próximo: página de créditos das imagens do Wikimedia; painel de filtros e barra de resultados de `/santos` e `/igrejas` (`FilterPanel`, `SearchResults`, `SearchBar`) no tema escuro; `/santos` com 35 mil px de altura no celular; `/busca` com 138 kB de dados (limite do Next: 128 kB).
 4. [ ] Unificar os tokens de cor: o tema escuro `cosmic` já virou o padrão do site todo,
    então documentar isso e remover os restos do tema claro antigo.
 

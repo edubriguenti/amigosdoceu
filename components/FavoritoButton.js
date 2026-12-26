@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 /**
  * Botão de favorito com animação
- * @param {string} tipo - Tipo do item: 'santos', 'igrejas', 'aparicoes'
+ * @param {string} tipo - Tipo do item: id de TIPOS_FAVORITOS (lib/favoritosRegras.js): 'santos', 'igrejas', 'aparicoes', 'oracoes', 'conexoes'
  * @param {object} item - Objeto com dados do item (deve ter slug, nome, imagem, etc)
  * @param {string} variant - Variante visual: 'icon' (apenas ícone) ou 'button' (botão com texto)
  * @param {string} size - Tamanho: 'sm', 'md', 'lg'
@@ -42,16 +42,17 @@ export default function FavoritoButton({ tipo, item, variant = 'icon', size = 'm
       <button
         onClick={handleClick}
         className={`
-          flex items-center gap-2 px-4 py-2 rounded-lg
+          flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg
           transition-all duration-300
           ${isFav
             ? 'bg-accent-600 text-white hover:bg-accent-700'
-            : 'border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10'
+            : 'border border-white/20 bg-cosmic-bg/80 text-neutral-100 hover:bg-cosmic-surface-2'
           }
           ${isAnimating ? 'scale-95' : 'scale-100'}
           focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2
         `}
         aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+        aria-pressed={isFav}
         title={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
       >
         <span

@@ -287,7 +287,7 @@ export default function MinhaJornada({ paginas, eventos, totalTrilhas, rotas, di
   const dia = useDiaAtual(dias, hojeServidor)
   const { novenas, isLoaded: novenasLoaded } = useNovena()
   const progresso = useProgresso()
-  const { favoritos, loaded: favoritosLoaded } = useFavoritos()
+  const { getTotalCount, loaded: favoritosLoaded } = useFavoritos()
   const peregrinacoes = usePeregrinacoes()
 
   const [rosario, setRosario] = useState(ROSARIO_PADRAO)
@@ -304,7 +304,7 @@ export default function MinhaJornada({ paginas, eventos, totalTrilhas, rotas, di
 
   const cristo = useMemo(() => getProgressoCristo(album.estado.coletadas, eventos), [album.estado.coletadas, eventos])
   const resumosPeregrinacoes = useMemo(() => getPeregrinacoesResumo(rotas, peregrinacoes.estado), [rotas, peregrinacoes.estado])
-  const totalFavoritos = (favoritos?.santos?.length || 0) + (favoritos?.igrejas?.length || 0) + (favoritos?.aparicoes?.length || 0)
+  const totalFavoritos = getTotalCount()
   const pronto = lido && album.loaded && oracoes.loaded && novenasLoaded && progresso.loaded && favoritosLoaded && peregrinacoes.loaded
 
   return (
