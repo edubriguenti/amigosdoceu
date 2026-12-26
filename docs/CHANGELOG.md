@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-26: favoritos que não se perdem, e /favoritos refeita
 
-- **PR:** #PRNUM
+- **PR:** #118
 - **Problema:** (1) perda de dados: cada botão de coração guardava a própria cópia dos favoritos, então favoritar três santos seguidos na galeria deixava salvo só o último. (2) Orações favoritas nunca ficavam salvas: o botão não passava o tipo, e o item sumia na página seguinte. (3) Conexões favoritas eram guardadas, mas não apareciam em `/favoritos` nem na contagem da Minha Jornada. (4) `/favoritos` com itens ainda usava o tema claro antigo (título escuro sobre fundo escuro, modais brancos sem foco preso nem Esc), com o botão de lista em cima do coração. (5) Exportava JSON, mas não havia como trazê-lo de volta. (6) Na página de igreja, "Importância" era texto branco sobre branco, e em imagens claras o botão "Favoritar" sumia.
 - **Solução:** `lib/favoritosRegras.js` (lógica pura) e um estado único em `hooks/useFavoritos.js`, que relê e grava o localStorage na hora, também entre abas. Guarda só a identidade do item; nome, imagem e detalhe vêm do catálogo atual. As chaves são as mesmas: favoritos antigos continuam, e orações que ainda estavam na chave errada são recuperadas. Página refeita no tema do site: cinco tipos e listas como chips, com `?ver=` na URL; "Listas" em cada item, criando lista ali mesmo; "Desfazer" no lugar de `confirm()`; baixar e restaurar cópia (a restauração soma, não substitui). Nas galerias do desktop, o coração de um item favoritado fica sempre visível.
 - **Benefício:** o que a pessoa favorita fica guardado, e pode ser levado a outro aparelho.
