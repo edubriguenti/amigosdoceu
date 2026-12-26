@@ -124,28 +124,28 @@ export default function ChurchPage({ church, figurinha, relacionadas }) {
               </div>
             </div>
             <h1 className="text-3xl font-serif mb-2">{church.nome}</h1>
-            <p className="text-lg text-gray-600 mb-6">{church.local}</p>
+            <p className="text-lg text-neutral-300 mb-6">{church.local}</p>
 
             <div className="prose max-w-none">
               <p className="text-lg mb-4">{church.descricao}</p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 p-4 bg-parchment/30 rounded-lg">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 p-4 border border-cosmic-border bg-cosmic-surface rounded-lg">
                 {church.ano && (
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-700">Ano de Construção</h3>
-                    <p className="text-gray-900">{church.ano}</p>
+                    <h3 className="text-sm font-semibold text-neutral-400">Ano de Construção</h3>
+                    <p className="text-neutral-100">{church.ano}</p>
                   </div>
                 )}
                 {church.arquiteto && (
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-700">Arquiteto</h3>
-                    <p className="text-gray-900">{church.arquiteto}</p>
+                    <h3 className="text-sm font-semibold text-neutral-400">Arquiteto</h3>
+                    <p className="text-neutral-100">{church.arquiteto}</p>
                   </div>
                 )}
               </div>
 
               {church.importancia && (
-                <blockquote className="italic mt-4 p-4 border-l-4 border-gray-300 bg-gray-50">
+                <blockquote className="italic mt-4 p-4 border-l-4 border-cosmic-gold bg-cosmic-surface text-neutral-200">
                   <strong>Importância:</strong> {church.importancia}
                 </blockquote>
               )}

@@ -1,666 +1,385 @@
-import { useState } from 'react';
-import Layout from '../../components/Layout';
-import SEO from '../../components/SEO';
-import { useFavoritos } from '../../hooks/useFavoritos';
-import SaintCard from '../../components/SaintCard';
-import ChurchCard from '../../components/ChurchCard';
-import AparicaoCard from '../../components/AparicaoCard';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import Layout from '../../components/Layout'
+import SEO from '../../components/SEO'
+import CategoriasRapidas from '../../components/CategoriasRapidas'
+import FavoritoCartao from '../../components/FavoritoCartao'
+import ModalBase from '../../components/album/ModalBase'
+import { useFavoritos } from '../../hooks/useFavoritos'
+import { comoTexto, contarFavoritos, lerCopia, TIPOS_FAVORITOS } from '../../lib/favoritosRegras'
+import { diaLocal } from '../../lib/datas'
+import { getAllConexoes } from '../../lib/conexoesData'
+import santos from '../../data/santos.json'
+import igrejas from '../../data/igrejas.json'
+import aparicoes from '../../data/aparicoes.json'
+import oracoes from '../../data/oracoes.json'
 
-export default function FavoritosPage() {
-  const {
-    favoritos,
-    listas,
-    loaded,
-    createLista,
-    updateLista,
-    deleteLista,
-    addToLista,
-    removeFromLista,
-    exportAsText,
-    exportAsJSON,
-    clearAllFavoritos
-  } = useFavoritos();
-
-  const [activeTab, setActiveTab] = useState('todos');
-  const [showCreateListModal, setShowCreateListModal] = useState(false);
-  const [showAddToListModal, setShowAddToListModal] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null);
-  const [editingLista, setEditingLista] = useState(null);
-  const [newListName, setNewListName] = useState('');
-  const [newListDesc, setNewListDesc] = useState('');
-
-  const getTotalFavorites = () => {
-    return (favoritos.santos?.length || 0) +
-      (favoritos.igrejas?.length || 0) +
-      (favoritos.aparicoes?.length || 0);
-  };
-
-  const handleExportText = () => {
-    const text = exportAsText();
-    const blob = new Blob([text], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `favoritos-amigos-do-ceu-${new Date().toISOString().split('T')[0]}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleExportJSON = () => {
-    const json = exportAsJSON();
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `favoritos-amigos-do-ceu-${new Date().toISOString().split('T')[0]}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleCreateList = () => {
-    if (newListName.trim()) {
-      createLista(newListName.trim(), newListDesc.trim());
-      setNewListName('');
-      setNewListDesc('');
-      setShowCreateListModal(false);
-    }
-  };
-
-  const handleUpdateList = () => {
-    if (editingLista && newListName.trim()) {
-      updateLista(editingLista.id, {
-        nome: newListName.trim(),
-        descricao: newListDesc.trim()
-      });
-      setEditingLista(null);
-      setNewListName('');
-      setNewListDesc('');
-    }
-  };
-
-  const handleDeleteList = (listaId) => {
-    if (confirm('Tem certeza que deseja excluir esta lista?')) {
-      deleteLista(listaId);
-    }
-  };
-
-  const handleAddToList = (listaId) => {
-    if (selectedItem) {
-      addToLista(listaId, selectedItem.tipo, selectedItem.item);
-      setShowAddToListModal(false);
-      setSelectedItem(null);
-    }
-  };
-
-  const openAddToListModal = (tipo, item) => {
-    setSelectedItem({ tipo, item });
-    setShowAddToListModal(true);
-  };
-
-  const startEditList = (lista) => {
-    setEditingLista(lista);
-    setNewListName(lista.nome);
-    setNewListDesc(lista.descricao);
-  };
-
-  const seoBlock = (
-    <SEO
-      title="Meus Favoritos"
-      description="Sua coleção pessoal de santos, igrejas e aparições. Organize em listas personalizadas seu caminho devocional."
-      url="https://amigosdoceu.vercel.app/favoritos"
-      keywords="favoritos, lista pessoal, devoção católica, coleção"
-      noindex={true}
-    />
-  );
-
-  // Antes de ler o localStorage: cabeçalho real + esqueleto (nada de "Carregando…").
-  if (!loaded) {
-    return (
-      <Layout>
-        {seoBlock}
-        <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <FavoritosHeader />
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" aria-hidden="true">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="aspect-[4/5] rounded-lg bg-cosmic-surface animate-pulse" />
-            ))}
-          </div>
-        </div>
-      </Layout>
-    );
+// Os favoritos guardam só a identidade do item; nome, imagem e detalhe vêm daqui, sempre atuais.
+export async function getStaticProps() {
+  const indexar = (itens, fn) => Object.fromEntries(itens.map((i) => [i.slug, fn(i)]))
+  const comum = (i, detalhe) => ({ nome: i.nome, imagem: i.imagem || null, detalhe: detalhe || null })
+  return {
+    props: {
+      catalogo: {
+        santos: indexar(santos, (s) => comum(s, (s.tags || []).slice(0, 2).join(', '))),
+        igrejas: indexar(igrejas, (i) => comum(i, i.local)),
+        aparicoes: indexar(aparicoes, (a) => comum(a, a.local)),
+        oracoes: indexar(oracoes, (o) => comum(o, o.categoria)),
+        conexoes: indexar(getAllConexoes(), (c) => ({
+          nome: c.tema,
+          imagem: null,
+          detalhe: `${c.antigoTestamento.referencia} e ${c.novoTestamento.referencia}`,
+        })),
+      },
+    },
   }
+}
 
-  const totalFavorites = getTotalFavorites();
+const FOCO = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-gold'
+const PRIMARIO = `inline-flex min-h-11 items-center justify-center rounded-full bg-cosmic-gold px-5 text-sm font-semibold text-[#1b1406] transition-opacity hover:opacity-90 disabled:opacity-40 ${FOCO}`
+const SECUNDARIO = `inline-flex min-h-11 items-center justify-center rounded-full border border-cosmic-border bg-cosmic-surface-2 px-4 text-sm font-medium text-neutral-100 transition-colors hover:border-cosmic-gold/60 ${FOCO}`
+const CAMPO = 'w-full rounded-lg border border-cosmic-border bg-cosmic-bg px-4 py-3 text-base text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-cosmic-gold'
+const GRADE = 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5'
+
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`
+
+function baixar(conteudo, tipo, extensao) {
+  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `favoritos-amigos-do-ceu-${diaLocal()}.${extensao}`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+export default function FavoritosPage({ catalogo }) {
+  const {
+    estado, favoritos, listas, loaded, toggleFavorito, limparFavoritos,
+    createLista, updateLista, deleteLista, toggleNaLista, desfazer, restaurarCopia,
+  } = useFavoritos()
+  const router = useRouter()
+  const [aviso, setAviso] = useState(null) // { texto, anterior? }
+  const [editando, setEditando] = useState(null) // {} = lista nova, ou a lista
+  const [escolhendo, setEscolhendo] = useState(null) // item cujas listas estão abertas
+  const arquivo = useRef(null)
+
+  const total = contarFavoritos(favoritos)
+  const chips = [
+    ...TIPOS_FAVORITOS.map((t) => ({ id: t.id, rotulo: t.rotulo, icone: t.icone, total: favoritos[t.id].length })).filter((t) => t.total),
+    { id: 'listas', rotulo: 'Minhas listas', icone: '📋', total: listas.length },
+  ]
+  // A URL guarda a aba: recarregar e voltar de um santo devolvem ao mesmo lugar.
+  const ver = chips.some((c) => c.id === router.query.ver) ? router.query.ver : null
+  const irPara = (id) => router.replace(id ? `/favoritos?ver=${id}` : '/favoritos', undefined, { shallow: true, scroll: false })
+
+  const completar = (tipo, item) => ({ slug: item.slug, nome: item.nome, ...catalogo[tipo]?.[item.slug], tipo })
+
+  const comDesfazer = (texto, ok) =>
+    setAviso(ok ? { texto, anterior: estado } : { texto: 'O navegador não deixou salvar. A mudança vale só até você sair desta página.' })
+
+  const restaurar = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    const copia = lerCopia(await file.text().catch(() => ''))
+    if (!copia) {
+      setAviso({ texto: 'Este arquivo não é uma cópia dos favoritos. Escolha o arquivo .json baixado em "Baixar cópia".' })
+      return
+    }
+    const ok = restaurarCopia(copia)
+    setAviso({
+      texto: ok
+        ? `Cópia restaurada: ${plural(contarFavoritos(copia.favoritos), 'favorito', 'favoritos')} e ${plural(copia.listas.length, 'lista', 'listas')}. O que já estava aqui foi mantido.`
+        : 'O navegador não deixou salvar a cópia.',
+    })
+  }
 
   return (
     <Layout>
-      {seoBlock}
-      <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <FavoritosHeader
-          contagem={totalFavorites > 0 ? `Você tem ${totalFavorites} ${totalFavorites === 1 ? 'favorito salvo' : 'favoritos salvos'}.` : null}
-        />
+      <SEO
+        title="Meus Favoritos"
+        description="Sua coleção pessoal de santos, igrejas, aparições, orações e conexões bíblicas, organizada em listas."
+        url="https://amigosdoceu.vercel.app/favoritos"
+        keywords="favoritos, lista pessoal, devoção católica, coleção"
+        noindex={true}
+      />
+      <div className="mx-auto max-w-6xl py-8">
+        <header className="mb-6">
+          <h1 className="mb-2 font-serif text-3xl text-neutral-100 md:text-4xl">❤️ Meus Favoritos</h1>
+          <p className="text-neutral-300">O que você guardou para reencontrar e rezar.</p>
+        </header>
 
-        {/* Actions */}
-        {totalFavorites > 0 && (
-          <div className="mb-6 flex flex-wrap gap-3">
-            <button
-              onClick={handleExportText}
-              className="px-4 py-2 bg-white border border-neutral-300 text-neutral-700 rounded-lg hover:bg-neutral-50 transition-colors text-sm font-medium"
-            >
-              📄 Exportar como Texto
-            </button>
-            <button
-              onClick={handleExportJSON}
-              className="px-4 py-2 bg-white border border-neutral-300 text-neutral-700 rounded-lg hover:bg-neutral-50 transition-colors text-sm font-medium"
-            >
-              💾 Exportar como JSON
-            </button>
-            <button
-              onClick={() => setShowCreateListModal(true)}
-              className="px-4 py-2 bg-accent-600 text-white rounded-lg hover:bg-accent-700 transition-colors text-sm font-medium"
-            >
-              ➕ Criar Lista
-            </button>
-            <button
-              onClick={() => {
-                if (confirm('Tem certeza que deseja limpar todos os favoritos?')) {
-                  clearAllFavoritos();
-                }
-              }}
-              className="px-4 py-2 bg-white border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors text-sm font-medium ml-auto"
-            >
-              🗑️ Limpar Tudo
-            </button>
+        {!loaded ? (
+          <div className={GRADE} aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-cosmic-surface" />
+            ))}
           </div>
-        )}
-
-        {/* Tabs */}
-        <div className="border-b border-neutral-200 mb-6">
-          <nav className="flex gap-6 overflow-x-auto">
-            <button
-              onClick={() => setActiveTab('todos')}
-              className={`py-3 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors ${
-                activeTab === 'todos'
-                  ? 'border-cosmic-blue-light text-cosmic-blue-light'
-                  : 'border-transparent text-neutral-300 hover:text-white hover:border-neutral-500'
-              }`}
-            >
-              Todos ({totalFavorites})
-            </button>
-            <button
-              onClick={() => setActiveTab('santos')}
-              className={`py-3 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors ${
-                activeTab === 'santos'
-                  ? 'border-cosmic-blue-light text-cosmic-blue-light'
-                  : 'border-transparent text-neutral-300 hover:text-white hover:border-neutral-500'
-              }`}
-            >
-              📿 Santos ({favoritos.santos?.length || 0})
-            </button>
-            <button
-              onClick={() => setActiveTab('igrejas')}
-              className={`py-3 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors ${
-                activeTab === 'igrejas'
-                  ? 'border-cosmic-blue-light text-cosmic-blue-light'
-                  : 'border-transparent text-neutral-300 hover:text-white hover:border-neutral-500'
-              }`}
-            >
-              ⛪ Igrejas ({favoritos.igrejas?.length || 0})
-            </button>
-            <button
-              onClick={() => setActiveTab('aparicoes')}
-              className={`py-3 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors ${
-                activeTab === 'aparicoes'
-                  ? 'border-cosmic-blue-light text-cosmic-blue-light'
-                  : 'border-transparent text-neutral-300 hover:text-white hover:border-neutral-500'
-              }`}
-            >
-              ✨ Aparições ({favoritos.aparicoes?.length || 0})
-            </button>
-            <button
-              onClick={() => setActiveTab('listas')}
-              className={`py-3 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors ${
-                activeTab === 'listas'
-                  ? 'border-cosmic-blue-light text-cosmic-blue-light'
-                  : 'border-transparent text-neutral-300 hover:text-white hover:border-neutral-500'
-              }`}
-            >
-              📋 Minhas Listas ({listas?.length || 0})
-            </button>
-          </nav>
-        </div>
-
-        {/* Content */}
-        <AnimatePresence mode="wait">
-          {activeTab === 'todos' && (
-            <motion.div
-              key="todos"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              {totalFavorites === 0 ? (
-                <EmptyState />
-              ) : (
-                <>
-                  {favoritos.santos?.length > 0 && (
-                    <Section title="Santos" icon="📿">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                        {favoritos.santos.map(santo => (
-                          <div key={santo.slug} className="relative">
-                            <SaintCard saint={santo} />
-                            <button
-                              onClick={() => openAddToListModal('santos', santo)}
-                              className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                              title="Adicionar a uma lista"
-                            >
-                              ➕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </Section>
-                  )}
-
-                  {favoritos.igrejas?.length > 0 && (
-                    <Section title="Igrejas" icon="⛪">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                        {favoritos.igrejas.map(igreja => (
-                          <div key={igreja.slug} className="relative">
-                            <ChurchCard church={igreja} />
-                            <button
-                              onClick={() => openAddToListModal('igrejas', igreja)}
-                              className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                              title="Adicionar a uma lista"
-                            >
-                              ➕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </Section>
-                  )}
-
-                  {favoritos.aparicoes?.length > 0 && (
-                    <Section title="Aparições Marianas" icon="✨">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                        {favoritos.aparicoes.map(aparicao => (
-                          <div key={aparicao.slug} className="relative">
-                            <AparicaoCard aparicao={aparicao} />
-                            <button
-                              onClick={() => openAddToListModal('aparicoes', aparicao)}
-                              className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                              title="Adicionar a uma lista"
-                            >
-                              ➕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </Section>
-                  )}
-                </>
-              )}
-            </motion.div>
-          )}
-
-          {activeTab === 'santos' && (
-            <motion.div
-              key="santos"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              {favoritos.santos?.length === 0 ? (
-                <EmptyState message="Você ainda não favoritou nenhum santo." />
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {favoritos.santos.map(santo => (
-                    <div key={santo.slug} className="relative">
-                      <SaintCard saint={santo} />
-                      <button
-                        onClick={() => openAddToListModal('santos', santo)}
-                        className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                        title="Adicionar a uma lista"
-                      >
-                        ➕
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-
-          {activeTab === 'igrejas' && (
-            <motion.div
-              key="igrejas"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              {favoritos.igrejas?.length === 0 ? (
-                <EmptyState message="Você ainda não favoritou nenhuma igreja." />
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  {favoritos.igrejas.map(igreja => (
-                    <div key={igreja.slug} className="relative">
-                      <ChurchCard church={igreja} />
-                      <button
-                        onClick={() => openAddToListModal('igrejas', igreja)}
-                        className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                        title="Adicionar a uma lista"
-                      >
-                        ➕
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-
-          {activeTab === 'aparicoes' && (
-            <motion.div
-              key="aparicoes"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              {favoritos.aparicoes?.length === 0 ? (
-                <EmptyState message="Você ainda não favoritou nenhuma aparição mariana." />
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {favoritos.aparicoes.map(aparicao => (
-                    <div key={aparicao.slug} className="relative">
-                      <AparicaoCard aparicao={aparicao} />
-                      <button
-                        onClick={() => openAddToListModal('aparicoes', aparicao)}
-                        className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors flex items-center justify-center text-sm"
-                        title="Adicionar a uma lista"
-                      >
-                        ➕
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-
-          {activeTab === 'listas' && (
-            <motion.div
-              key="listas"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              {listas.length === 0 ? (
-                <div className="text-center py-12">
-                  <p className="text-neutral-600 mb-4">Você ainda não criou nenhuma lista personalizada.</p>
-                  <button
-                    onClick={() => setShowCreateListModal(true)}
-                    className="px-6 py-3 bg-accent-600 text-white rounded-lg hover:bg-accent-700 transition-colors font-medium"
-                  >
-                    ➕ Criar Minha Primeira Lista
-                  </button>
-                </div>
-              ) : (
-                <div className="grid gap-6">
-                  {listas.map(lista => (
-                    <div key={lista.id} className="bg-white rounded-lg border border-neutral-200 p-6">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex-1">
-                          <h3 className="text-xl font-serif text-neutral-900 mb-1">
-                            📋 {lista.nome}
-                          </h3>
-                          {lista.descricao && (
-                            <p className="text-sm text-neutral-600">{lista.descricao}</p>
-                          )}
-                          <p className="text-xs text-neutral-500 mt-2">
-                            {lista.items.length} {lista.items.length === 1 ? 'item' : 'itens'}
-                          </p>
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => startEditList(lista)}
-                            className="px-3 py-1 text-sm text-neutral-600 hover:text-accent-600 transition-colors"
-                            title="Editar lista"
-                          >
-                            ✏️
-                          </button>
-                          <button
-                            onClick={() => handleDeleteList(lista.id)}
-                            className="px-3 py-1 text-sm text-neutral-600 hover:text-red-600 transition-colors"
-                            title="Excluir lista"
-                          >
-                            🗑️
-                          </button>
-                        </div>
-                      </div>
-
-                      {lista.items.length === 0 ? (
-                        <p className="text-sm text-neutral-500 italic">Lista vazia. Adicione itens dos seus favoritos.</p>
-                      ) : (
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                          {lista.items.map((item, idx) => (
-                            <div key={`${item.tipo}-${item.slug}-${idx}`} className="relative">
-                              {item.tipo === 'santos' && <SaintCard saint={item} />}
-                              {item.tipo === 'igrejas' && <ChurchCard church={item} />}
-                              {item.tipo === 'aparicoes' && <AparicaoCard aparicao={item} />}
-                              <button
-                                onClick={() => removeFromLista(lista.id, item.tipo, item.slug)}
-                                className="absolute top-2 right-2 w-8 h-8 bg-red-500 text-white rounded-full shadow-sm hover:bg-red-600 transition-colors flex items-center justify-center text-sm"
-                                title="Remover da lista"
-                              >
-                                ✕
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Modal: Criar/Editar Lista */}
-        {(showCreateListModal || editingLista) && (
-          <Modal
-            onClose={() => {
-              setShowCreateListModal(false);
-              setEditingLista(null);
-              setNewListName('');
-              setNewListDesc('');
-            }}
-          >
-            <h2 className="text-2xl font-serif mb-4">
-              {editingLista ? 'Editar Lista' : 'Criar Nova Lista'}
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <label htmlFor="lista-nome" className="block text-sm font-medium text-neutral-700 mb-1">
-                  Nome da Lista *
-                </label>
-                <input
-                  id="lista-nome"
-                  type="text"
-                  value={newListName}
-                  onChange={(e) => setNewListName(e.target.value)}
-                  placeholder="Ex: Santos Padroeiros, Igrejas para Visitar"
-                  className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500"
-                  maxLength={50}
-                />
-              </div>
-              <div>
-                <label htmlFor="lista-descricao" className="block text-sm font-medium text-neutral-700 mb-1">
-                  Descrição (opcional)
-                </label>
-                <textarea
-                  id="lista-descricao"
-                  value={newListDesc}
-                  onChange={(e) => setNewListDesc(e.target.value)}
-                  placeholder="Uma breve descrição da sua lista..."
-                  className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500"
-                  rows={3}
-                  maxLength={200}
-                />
-              </div>
-              <div className="flex justify-end gap-3 pt-4">
-                <button
-                  onClick={() => {
-                    setShowCreateListModal(false);
-                    setEditingLista(null);
-                    setNewListName('');
-                    setNewListDesc('');
-                  }}
-                  className="px-4 py-2 text-neutral-600 hover:text-neutral-800 transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button
-                  onClick={editingLista ? handleUpdateList : handleCreateList}
-                  disabled={!newListName.trim()}
-                  className="px-6 py-2 bg-accent-600 text-white rounded-lg hover:bg-accent-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {editingLista ? 'Salvar Alterações' : 'Criar Lista'}
-                </button>
-              </div>
-            </div>
-          </Modal>
-        )}
-
-        {/* Modal: Adicionar a Lista */}
-        {showAddToListModal && selectedItem && (
-          <Modal onClose={() => {
-            setShowAddToListModal(false);
-            setSelectedItem(null);
-          }}>
-            <h2 className="text-2xl font-serif mb-2">Adicionar a uma Lista</h2>
-            <p className="text-sm text-neutral-600 mb-6">
-              Adicionar <strong>{selectedItem.item.nome}</strong> a:
-            </p>
-
-            {listas.length === 0 ? (
-              <div className="text-center py-8">
-                <p className="text-neutral-600 mb-4">Você ainda não tem listas.</p>
-                <button
-                  onClick={() => {
-                    setShowAddToListModal(false);
-                    setShowCreateListModal(true);
-                  }}
-                  className="px-6 py-2 bg-accent-600 text-white rounded-lg hover:bg-accent-700 transition-colors"
-                >
-                  Criar Lista
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-2 max-h-96 overflow-y-auto">
-                {listas.map(lista => {
-                  const alreadyInList = lista.items.some(
-                    item => item.tipo === selectedItem.tipo && item.slug === selectedItem.item.slug
-                  );
-                  return (
-                    <button
-                      key={lista.id}
-                      onClick={() => handleAddToList(lista.id)}
-                      disabled={alreadyInList}
-                      className={`w-full text-left px-4 py-3 rounded-lg border transition-colors ${
-                        alreadyInList
-                          ? 'border-neutral-200 bg-neutral-50 text-neutral-400 cursor-not-allowed'
-                          : 'border-neutral-300 hover:border-accent-500 hover:bg-accent-50'
-                      }`}
-                    >
-                      <div className="font-medium">{lista.nome}</div>
-                      {lista.descricao && (
-                        <div className="text-sm text-neutral-600">{lista.descricao}</div>
-                      )}
-                      {alreadyInList && (
-                        <div className="text-xs text-neutral-500 mt-1">✓ Já está nesta lista</div>
-                      )}
-                    </button>
-                  );
-                })}
+        ) : (
+          <>
+            {(total > 0 || listas.length > 0) && (
+              <div className="mb-8">
+                <CategoriasRapidas categorias={chips} ativa={ver} onSelecionar={irPara} total={total} rotulo="Tipos de favorito" />
               </div>
             )}
-          </Modal>
+
+            {ver === 'listas' ? (
+              <Listas
+                listas={listas}
+                completar={completar}
+                onNova={() => setEditando({})}
+                onEditar={setEditando}
+                onExcluir={(l) => comDesfazer(`Lista "${l.nome}" excluída.`, deleteLista(l.id))}
+                onTirar={(l, item) => comDesfazer(`${item.nome} saiu da lista "${l.nome}".`, toggleNaLista(l.id, item.tipo, item))}
+              />
+            ) : total === 0 ? (
+              <Vazio />
+            ) : (
+              TIPOS_FAVORITOS.filter((t) => favoritos[t.id].length && (!ver || ver === t.id)).map((t) => (
+                <section key={t.id} className="mb-10">
+                  <h2 className="mb-4 font-serif text-2xl text-neutral-100">{t.rotulo}</h2>
+                  <ul className={GRADE}>
+                    {favoritos[t.id].map((f) => {
+                      const item = completar(t.id, f)
+                      return (
+                        <FavoritoCartao
+                          key={f.slug}
+                          item={item}
+                          onListas={() => setEscolhendo(item)}
+                          rotuloRemover="Remover"
+                          onRemover={() => comDesfazer(`${item.nome} saiu dos favoritos.`, toggleFavorito(t.id, item))}
+                        />
+                      )
+                    })}
+                  </ul>
+                </section>
+              ))
+            )}
+
+            <section aria-labelledby="copia" className="mt-12 rounded-2xl border border-cosmic-border bg-cosmic-surface/40 p-5">
+              <h2 id="copia" className="font-serif text-xl text-neutral-100">Cópia de segurança</h2>
+              <p className="mb-4 mt-1 text-sm text-neutral-300">
+                Seus favoritos ficam só neste navegador. Baixe uma cópia para levar a outro aparelho ou não perder nada.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {(total > 0 || listas.length > 0) && (
+                  <>
+                    <button type="button" className={SECUNDARIO} onClick={() => baixar(JSON.stringify({ favoritos, listas }, null, 2), 'application/json', 'json')}>
+                      Baixar cópia
+                    </button>
+                    <button type="button" className={SECUNDARIO} onClick={() => baixar(comoTexto(estado, (tipo, slug) => catalogo[tipo]?.[slug]?.detalhe), 'text/plain', 'txt')}>
+                      Baixar como texto
+                    </button>
+                  </>
+                )}
+                <button type="button" className={SECUNDARIO} onClick={() => arquivo.current?.click()}>Restaurar cópia</button>
+                <input ref={arquivo} type="file" accept=".json,application/json" onChange={restaurar} className="hidden" aria-label="Arquivo da cópia" />
+                {total > 0 && (
+                  <button
+                    type="button"
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-red-300 hover:text-red-200 sm:ml-auto ${FOCO}`}
+                    onClick={() => comDesfazer('Todos os favoritos foram removidos. Suas listas continuam aqui.', limparFavoritos())}
+                  >
+                    Remover todos
+                  </button>
+                )}
+              </div>
+            </section>
+          </>
         )}
       </div>
+
+      <Aviso
+        aviso={aviso}
+        onFechar={useCallback(() => setAviso(null), [])}
+        onDesfazer={() => {
+          desfazer(aviso.anterior)
+          setAviso(null)
+        }}
+      />
+
+      {editando && (
+        <FormularioLista
+          lista={editando}
+          onFechar={() => setEditando(null)}
+          onSalvar={(dados) => {
+            if (editando.id) updateLista(editando.id, dados)
+            else createLista(dados.nome, dados.descricao)
+            setEditando(null)
+          }}
+        />
+      )}
+
+      {escolhendo && (
+        <EscolherListas
+          item={escolhendo}
+          listas={listas}
+          onAlternar={(id) => toggleNaLista(id, escolhendo.tipo, escolhendo)}
+          onCriar={(nome) => toggleNaLista(createLista(nome), escolhendo.tipo, escolhendo)}
+          onFechar={() => setEscolhendo(null)}
+        />
+      )}
     </Layout>
-  );
+  )
 }
 
-// Componente auxiliar: Section
-function Section({ title, icon, children }) {
+function Listas({ listas, completar, onNova, onEditar, onExcluir, onTirar }) {
+  if (!listas.length) {
+    return (
+      <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface/40 px-4 py-12 text-center">
+        <p className="mb-2 font-serif text-xl text-neutral-100">Você ainda não tem listas.</p>
+        <p className="mx-auto mb-6 max-w-md text-neutral-300">Junte favoritos por tema, como &ldquo;Padroeiros da família&rdquo; ou &ldquo;Igrejas para visitar&rdquo;.</p>
+        <button type="button" onClick={onNova} className={PRIMARIO}>Criar lista</button>
+      </div>
+    )
+  }
   return (
-    <div className="mb-10">
-      <h2 className="text-2xl font-serif text-neutral-900 mb-4 flex items-center gap-2">
-        <span>{icon}</span>
-        <span>{title}</span>
-      </h2>
-      {children}
+    <div className="space-y-6">
+      <button type="button" onClick={onNova} className={PRIMARIO}>Criar lista</button>
+      {listas.map((lista) => (
+        <section key={lista.id} aria-label={lista.nome} className="rounded-2xl border border-cosmic-border bg-cosmic-surface/40 p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="break-words font-serif text-xl text-neutral-100">{lista.nome}</h2>
+              {lista.descricao && <p className="break-words text-sm text-neutral-300">{lista.descricao}</p>}
+              <p className="mt-1 text-xs text-neutral-400">{plural(lista.items.length, 'item', 'itens')}</p>
+            </div>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => onEditar(lista)} className={SECUNDARIO} aria-label={`Editar a lista ${lista.nome}`}>Editar</button>
+              <button type="button" onClick={() => onExcluir(lista)} className={SECUNDARIO} aria-label={`Excluir a lista ${lista.nome}`}>Excluir</button>
+            </div>
+          </div>
+          {lista.items.length ? (
+            <ul className={GRADE}>
+              {lista.items.map((i) => {
+                const item = completar(i.tipo, i)
+                return <FavoritoCartao key={`${i.tipo}:${i.slug}`} item={item} rotuloRemover="Tirar da lista" onRemover={() => onTirar(lista, item)} />
+              })}
+            </ul>
+          ) : (
+            <p className="text-sm text-neutral-300">Lista vazia. Em qualquer favorito, toque em &ldquo;Listas&rdquo; para colocá-lo aqui.</p>
+          )}
+        </section>
+      ))}
     </div>
-  );
+  )
 }
 
-// Componente auxiliar: Empty State
-function FavoritosHeader({ contagem }) {
+function Vazio() {
   return (
-    <div className="mb-8">
-      <h1 className="text-3xl md:text-4xl font-serif text-neutral-100 mb-2">❤️ Meus Favoritos</h1>
-      <p className="text-neutral-300">Seus santos, igrejas e aparições favoritos em um só lugar.</p>
-      {contagem && <p className="text-sm text-neutral-400 mt-1">{contagem}</p>}
-    </div>
-  );
-}
-
-const EXPLORAR = [
-  { href: '/santos', label: 'Explorar Santos' },
-  { href: '/igrejas', label: 'Explorar Igrejas' },
-  { href: '/aparicoes', label: 'Explorar Aparições' },
-];
-
-function EmptyState({ message }) {
-  return (
-    <div className="text-center py-16 px-4 rounded-2xl border border-cosmic-border bg-cosmic-surface/40">
-      <div className="text-5xl mb-4" aria-hidden="true">🤍</div>
-      <p className="font-serif text-xl text-neutral-100 mb-2">Ainda não há favoritos.</p>
-      <p className="text-neutral-400 mb-6 max-w-md mx-auto">
-        {message || 'Toque no coração em um santo, igreja ou aparição para guardá-lo aqui.'}
-      </p>
+    <div className="rounded-2xl border border-cosmic-border bg-cosmic-surface/40 px-4 py-14 text-center">
+      <div className="mb-4 text-5xl" aria-hidden="true">🤍</div>
+      <p className="mb-2 font-serif text-xl text-neutral-100">Ainda não há favoritos.</p>
+      <p className="mx-auto mb-6 max-w-md text-neutral-300">Toque no coração de um santo, igreja, aparição ou oração para guardá-lo aqui.</p>
       <div className="flex flex-wrap justify-center gap-3">
-        {EXPLORAR.map((e) => (
-          <Link
-            key={e.href}
-            href={e.href}
-            className="inline-block px-5 py-2.5 rounded-full border border-cosmic-border bg-cosmic-surface-2 text-neutral-100 hover:border-cosmic-gold/60 transition-colors font-medium"
-          >
-            {e.label}
-          </Link>
-        ))}
+        <Link href="/santos" className={PRIMARIO}>Ver santos</Link>
+        <Link href="/oracoes" className={SECUNDARIO}>Ver orações</Link>
+        <Link href="/igrejas" className={SECUNDARIO}>Ver igrejas</Link>
+        <Link href="/aparicoes" className={SECUNDARIO}>Ver aparições</Link>
       </div>
     </div>
-  );
+  )
 }
 
-// Componente auxiliar: Modal
-function Modal({ children, onClose }) {
+/** Resultado da última ação, com "Desfazer" quando algo foi removido. Fica acima da barra inferior. */
+function Aviso({ aviso, onFechar, onDesfazer }) {
+  useEffect(() => {
+    if (!aviso) return
+    const t = setTimeout(onFechar, 10000)
+    return () => clearTimeout(t)
+  }, [aviso, onFechar])
+
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.95 }}
-        onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-lg shadow-xl max-w-md w-full p-6"
-      >
-        {children}
-      </motion.div>
+    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-24 z-40 flex justify-center md:bottom-6">
+      {aviso && (
+        <div className="pointer-events-auto flex max-w-lg items-center gap-2 rounded-xl border border-cosmic-gold/50 bg-cosmic-surface-2 py-1 pl-4 pr-1 text-sm text-neutral-100 shadow-2xl">
+          <span className="min-w-0 py-2">{aviso.texto}</span>
+          {aviso.anterior && (
+            <button type="button" onClick={onDesfazer} className={`min-h-11 shrink-0 rounded-lg px-3 font-semibold text-cosmic-gold hover:underline ${FOCO}`}>
+              Desfazer
+            </button>
+          )}
+          <button type="button" onClick={onFechar} aria-label="Fechar aviso" className={`h-11 w-11 shrink-0 rounded-lg text-xl text-neutral-300 hover:text-white ${FOCO}`}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      )}
     </div>
-  );
+  )
+}
+
+const CAIXA = 'rounded-2xl border border-cosmic-border bg-cosmic-surface p-5 shadow-2xl sm:p-6'
+
+function FormularioLista({ lista, onFechar, onSalvar }) {
+  const [nome, setNome] = useState(lista.nome || '')
+  const [descricao, setDescricao] = useState(lista.descricao || '')
+  const titulo = lista.id ? 'Editar lista' : 'Criar lista'
+  return (
+    <ModalBase onClose={onFechar} label={titulo} className="w-full max-w-md">
+      <form
+        className={CAIXA}
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (nome.trim()) onSalvar({ nome, descricao })
+        }}
+      >
+        <h2 className="mb-4 font-serif text-2xl text-neutral-100">{titulo}</h2>
+        <label htmlFor="lista-nome" className="mb-1 block text-sm font-medium text-neutral-300">Nome</label>
+        <input id="lista-nome" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={50} required placeholder="Ex.: Padroeiros da família" className={CAMPO} />
+        <label htmlFor="lista-descricao" className="mb-1 mt-4 block text-sm font-medium text-neutral-300">Descrição (opcional)</label>
+        <textarea id="lista-descricao" value={descricao} onChange={(e) => setDescricao(e.target.value)} maxLength={200} rows={3} className={CAMPO} />
+        <div className="mt-5 flex justify-end gap-3">
+          <button type="button" onClick={onFechar} className={SECUNDARIO}>Cancelar</button>
+          <button type="submit" disabled={!nome.trim()} className={PRIMARIO}>{lista.id ? 'Salvar' : 'Criar lista'}</button>
+        </div>
+      </form>
+    </ModalBase>
+  )
+}
+
+function EscolherListas({ item, listas, onAlternar, onCriar, onFechar }) {
+  const [nome, setNome] = useState('')
+  return (
+    <ModalBase onClose={onFechar} label={`Listas de ${item.nome}`} className="w-full max-w-md">
+      <div className={CAIXA}>
+        <h2 className="mb-4 font-serif text-2xl text-neutral-100">{item.nome}</h2>
+        {listas.length > 0 && (
+          <fieldset className="mb-5">
+            <legend className="mb-2 text-sm text-neutral-300">Guardar em</legend>
+            <div className="max-h-[40dvh] overflow-y-auto">
+              {listas.map((l) => (
+                <label key={l.id} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-neutral-100 hover:bg-cosmic-surface-2">
+                  <input
+                    type="checkbox"
+                    checked={l.items.some((i) => i.tipo === item.tipo && i.slug === item.slug)}
+                    onChange={() => onAlternar(l.id)}
+                    className="h-5 w-5 shrink-0 accent-cosmic-gold"
+                  />
+                  <span className="min-w-0 break-words">{l.nome}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!nome.trim()) return
+            onCriar(nome)
+            setNome('')
+          }}
+        >
+          <label htmlFor="nova-lista" className="mb-1 block text-sm font-medium text-neutral-300">Nova lista</label>
+          <div className="flex gap-2">
+            <input id="nova-lista" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={50} placeholder="Nome da lista" className={`${CAMPO} min-w-0`} />
+            <button type="submit" disabled={!nome.trim()} className={SECUNDARIO}>Criar</button>
+          </div>
+        </form>
+        <div className="mt-5 flex justify-end">
+          <button type="button" onClick={onFechar} className={PRIMARIO}>Pronto</button>
+        </div>
+      </div>
+    </ModalBase>
+  )
 }

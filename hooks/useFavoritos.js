@@ -1,277 +1,126 @@
-import { useState, useEffect, useCallback } from 'react';
-
-const STORAGE_KEY = 'amigosdoceu_favoritos';
-const LISTS_KEY = 'amigosdoceu_listas';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import {
+  alternarFavorito,
+  alternarNaLista,
+  contarFavoritos,
+  criarLista,
+  editarLista,
+  ESTADO_VAZIO,
+  mesclar,
+  normalizarEstado,
+  temFavorito,
+} from '../lib/favoritosRegras'
 
 /**
- * Hook para gerenciar favoritos e listas personalizadas
- * Suporta: santos, igrejas, aparições
+ * Favoritos (santos, igrejas, aparições, orações, conexões) e listas pessoais.
+ *
+ * O estado é UM só para a página inteira: uma galeria tem dezenas de botões de favoritar, e
+ * se cada um guardasse a própria cópia, o segundo clique apagaria o primeiro. Toda mutação
+ * relê o localStorage, decide e grava de forma síncrona (também vale entre abas).
  */
+
+const FAVORITOS_KEY = 'amigosdoceu_favoritos'
+const LISTAS_KEY = 'amigosdoceu_listas'
+
+let cache = ESTADO_VAZIO
+let lido = null // textos do localStorage que deram origem ao cache
+const listeners = new Set()
+
+function lerJson(bruto) {
+  try {
+    return bruto ? JSON.parse(bruto) : null
+  } catch {
+    return null
+  }
+}
+
+function getEstado() {
+  if (typeof window === 'undefined') return ESTADO_VAZIO
+  try {
+    const f = localStorage.getItem(FAVORITOS_KEY)
+    const l = localStorage.getItem(LISTAS_KEY)
+    if (!lido || lido.f !== f || lido.l !== l) {
+      lido = { f, l }
+      cache = normalizarEstado({ favoritos: lerJson(f), listas: lerJson(l) })
+    }
+  } catch {
+    // localStorage bloqueado: vale o que está em memória.
+  }
+  return cache
+}
+
+/** Devolve false quando o navegador recusou a gravação (a mudança vale só até sair da página). */
+function mutar(fn) {
+  const atual = getEstado()
+  const novo = fn(atual)
+  if (novo === atual) return true
+  cache = novo
+  let ok = true
+  try {
+    localStorage.setItem(FAVORITOS_KEY, JSON.stringify(novo.favoritos))
+    localStorage.setItem(LISTAS_KEY, JSON.stringify(novo.listas))
+  } catch (e) {
+    ok = false
+    console.error('Favoritos: erro ao salvar:', e)
+  }
+  try {
+    lido = { f: localStorage.getItem(FAVORITOS_KEY), l: localStorage.getItem(LISTAS_KEY) }
+  } catch {
+    // idem getEstado
+  }
+  listeners.forEach((l) => l())
+  return ok
+}
+
+function subscribe(listener) {
+  listeners.add(listener)
+  window.addEventListener('storage', listener)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', listener)
+  }
+}
+
+const getServerSnapshot = () => ESTADO_VAZIO
+const agora = () => new Date().toISOString()
+
+const toggleFavorito = (tipo, item) => mutar((e) => alternarFavorito(e, tipo, item, agora()))
+const limparFavoritos = () => mutar((e) => ({ ...e, favoritos: ESTADO_VAZIO.favoritos }))
+const createLista = (nome, descricao) => {
+  const id = Date.now().toString()
+  mutar((e) => criarLista(e, { id, nome, descricao }, agora()))
+  return id
+}
+const updateLista = (id, dados) => mutar((e) => editarLista(e, id, dados))
+const deleteLista = (id) => mutar((e) => ({ ...e, listas: e.listas.filter((l) => l.id !== id) }))
+const toggleNaLista = (id, tipo, item) => mutar((e) => alternarNaLista(e, id, tipo, item, agora()))
+/** Traz de volta o que `anterior` tinha e já não existe, sem perder o que mudou depois. */
+const desfazer = (anterior) => mutar((e) => mesclar(anterior, e))
+const restaurarCopia = (copia) => mutar((e) => mesclar(e, copia))
+
 export function useFavoritos() {
-  const [favoritos, setFavoritos] = useState({ santos: [], igrejas: [], aparicoes: [], conexoes: [] });
-  const [listas, setListas] = useState([]);
-  const [loaded, setLoaded] = useState(false);
+  const estado = useSyncExternalStore(subscribe, getEstado, getServerSnapshot)
+  // `loaded` só vira true após a hidratação: use para evitar mismatch SSR/cliente.
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => setLoaded(true), [])
 
-  // Carregar dados do localStorage ao montar
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const savedFavoritos = localStorage.getItem(STORAGE_KEY);
-        const savedListas = localStorage.getItem(LISTS_KEY);
-
-        if (savedFavoritos) {
-          // Tolera formato antigo/corrompido: cada tipo precisa ser uma lista
-          const data = JSON.parse(savedFavoritos) || {};
-          const lista = (v) => (Array.isArray(v) ? v : []);
-          setFavoritos({
-            santos: lista(data.santos),
-            igrejas: lista(data.igrejas),
-            aparicoes: lista(data.aparicoes),
-            conexoes: lista(data.conexoes)
-          });
-        }
-
-        if (savedListas) {
-          const data = JSON.parse(savedListas);
-          if (Array.isArray(data)) setListas(data);
-        }
-      } catch (error) {
-        console.error('Erro ao carregar favoritos:', error);
-      }
-      setLoaded(true);
-    }
-  }, []);
-
-  // Salvar favoritos no localStorage quando mudarem
-  useEffect(() => {
-    if (loaded && typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(favoritos));
-      } catch (error) {
-        console.error('Erro ao salvar favoritos:', error);
-      }
-    }
-  }, [favoritos, loaded]);
-
-  // Salvar listas no localStorage quando mudarem
-  useEffect(() => {
-    if (loaded && typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(LISTS_KEY, JSON.stringify(listas));
-      } catch (error) {
-        console.error('Erro ao salvar listas:', error);
-      }
-    }
-  }, [listas, loaded]);
-
-  // Adicionar item aos favoritos
-  const addFavorito = useCallback((tipo, item) => {
-    setFavoritos(prev => {
-      const tipoFavoritos = prev[tipo] || [];
-
-      // Verificar se já existe
-      if (tipoFavoritos.some(fav => fav.slug === item.slug)) {
-        return prev;
-      }
-
-      return {
-        ...prev,
-        [tipo]: [...tipoFavoritos, { ...item, addedAt: new Date().toISOString() }]
-      };
-    });
-  }, []);
-
-  // Remover item dos favoritos
-  const removeFavorito = useCallback((tipo, slug) => {
-    setFavoritos(prev => {
-      const tipoFavoritos = prev[tipo] || [];
-      return {
-        ...prev,
-        [tipo]: tipoFavoritos.filter(fav => fav.slug !== slug)
-      };
-    });
-  }, []);
-
-  // Alternar favorito (adicionar se não existe, remover se existe)
-  const toggleFavorito = useCallback((tipo, item) => {
-    setFavoritos(prev => {
-      const tipoFavoritos = prev[tipo] || [];
-      const exists = tipoFavoritos.some(fav => fav.slug === item.slug);
-
-      if (exists) {
-        return {
-          ...prev,
-          [tipo]: tipoFavoritos.filter(fav => fav.slug !== item.slug)
-        };
-      } else {
-        return {
-          ...prev,
-          [tipo]: [...tipoFavoritos, { ...item, addedAt: new Date().toISOString() }]
-        };
-      }
-    });
-  }, []);
-
-  // Verificar se item está nos favoritos
-  const isFavorito = useCallback((tipo, slug) => {
-    const tipoFavoritos = favoritos[tipo] || [];
-    return tipoFavoritos.some(fav => fav.slug === slug);
-  }, [favoritos]);
-
-  // Obter todos os favoritos de um tipo
-  const getFavoritos = useCallback((tipo) => {
-    return favoritos[tipo] || [];
-  }, [favoritos]);
-
-  // Obter contagem total de favoritos
-  const getTotalCount = useCallback(() => {
-    return Object.values(favoritos).reduce((sum, arr) => sum + arr.length, 0);
-  }, [favoritos]);
-
-  // Criar nova lista
-  const createLista = useCallback((nome, descricao = '') => {
-    const novaLista = {
-      id: Date.now().toString(),
-      nome,
-      descricao,
-      items: [],
-      createdAt: new Date().toISOString()
-    };
-
-    setListas(prev => [...prev, novaLista]);
-    return novaLista;
-  }, []);
-
-  // Atualizar lista
-  const updateLista = useCallback((listaId, updates) => {
-    setListas(prev => prev.map(lista =>
-      lista.id === listaId ? { ...lista, ...updates } : lista
-    ));
-  }, []);
-
-  // Deletar lista
-  const deleteLista = useCallback((listaId) => {
-    setListas(prev => prev.filter(lista => lista.id !== listaId));
-  }, []);
-
-  // Adicionar item a uma lista
-  const addToLista = useCallback((listaId, tipo, item) => {
-    setListas(prev => prev.map(lista => {
-      if (lista.id === listaId) {
-        // Verificar se já existe
-        const exists = lista.items.some(i => i.tipo === tipo && i.slug === item.slug);
-        if (exists) return lista;
-
-        return {
-          ...lista,
-          items: [...lista.items, { tipo, ...item, addedAt: new Date().toISOString() }]
-        };
-      }
-      return lista;
-    }));
-  }, []);
-
-  // Remover item de uma lista
-  const removeFromLista = useCallback((listaId, tipo, slug) => {
-    setListas(prev => prev.map(lista => {
-      if (lista.id === listaId) {
-        return {
-          ...lista,
-          items: lista.items.filter(item => !(item.tipo === tipo && item.slug === slug))
-        };
-      }
-      return lista;
-    }));
-  }, []);
-
-  // Obter lista por ID
-  const getLista = useCallback((listaId) => {
-    return listas.find(lista => lista.id === listaId);
-  }, [listas]);
-
-  // Limpar todos os favoritos
-  const clearAllFavoritos = useCallback(() => {
-    setFavoritos({ santos: [], igrejas: [], aparicoes: [], conexoes: [] });
-  }, []);
-
-  // Exportar favoritos como JSON
-  const exportAsJSON = useCallback(() => {
-    return JSON.stringify({ favoritos, listas }, null, 2);
-  }, [favoritos, listas]);
-
-  // Exportar favoritos como texto
-  const exportAsText = useCallback(() => {
-    let text = '=== MEUS FAVORITOS - AMIGOS DO CÉU ===\n\n';
-
-    // Favoritos
-    if (favoritos.santos?.length > 0) {
-      text += '📿 SANTOS:\n';
-      favoritos.santos.forEach(santo => {
-        text += `- ${santo.nome}\n`;
-      });
-      text += '\n';
-    }
-
-    if (favoritos.igrejas?.length > 0) {
-      text += '⛪ IGREJAS:\n';
-      favoritos.igrejas.forEach(igreja => {
-        text += `- ${igreja.nome} (${igreja.local})\n`;
-      });
-      text += '\n';
-    }
-
-    if (favoritos.aparicoes?.length > 0) {
-      text += '✨ APARIÇÕES MARIANAS:\n';
-      favoritos.aparicoes.forEach(aparicao => {
-        text += `- ${aparicao.nome} - ${aparicao.local}\n`;
-      });
-      text += '\n';
-    }
-
-    // Listas personalizadas
-    if (listas.length > 0) {
-      text += '\n=== MINHAS LISTAS PERSONALIZADAS ===\n\n';
-      listas.forEach(lista => {
-        text += `📋 ${lista.nome.toUpperCase()}\n`;
-        if (lista.descricao) {
-          text += `   ${lista.descricao}\n`;
-        }
-        lista.items.forEach(item => {
-          const emoji = item.tipo === 'santos' ? '📿' : item.tipo === 'igrejas' ? '⛪' : '✨';
-          text += `   ${emoji} ${item.nome}\n`;
-        });
-        text += '\n';
-      });
-    }
-
-    return text;
-  }, [favoritos, listas]);
+  const isFavorito = useCallback((tipo, slug) => temFavorito(estado, tipo, slug), [estado])
+  const getTotalCount = useCallback(() => contarFavoritos(estado.favoritos), [estado])
 
   return {
-    // Estado
-    favoritos,
-    listas,
+    estado,
+    favoritos: estado.favoritos,
+    listas: estado.listas,
     loaded,
-
-    // Operações de favoritos
-    addFavorito,
-    removeFavorito,
-    toggleFavorito,
     isFavorito,
-    getFavoritos,
     getTotalCount,
-    clearAllFavoritos,
-
-    // Operações de listas
+    toggleFavorito,
+    limparFavoritos,
     createLista,
     updateLista,
     deleteLista,
-    addToLista,
-    removeFromLista,
-    getLista,
-
-    // Exportar
-    exportAsJSON,
-    exportAsText
-  };
+    toggleNaLista,
+    desfazer,
+    restaurarCopia,
+  }
 }

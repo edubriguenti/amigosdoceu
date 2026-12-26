@@ -215,7 +215,7 @@ export default function OracaoPage({ oracao, santoRelacionado, oracoesRelacionad
                   imagem: oracao.imagem,
                   categoria: oracao.categoria
                 }}
-                type="oracao"
+                tipo="oracoes"
                 variant="button"
               />
 

@@ -118,7 +118,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 - `/rosario` - Rosary (mysteries, meditations)
 - `/album-sagrado`, `/album-sagrado/[pagina]` - **Álbum Sagrado**: digital sticker album (cover + daily sticker + table of contents; one physical-looking page per theme). Deep-link a sticker via `?figurinha=<id>` (always build it with `hrefFigurinha()`). See "Álbum Sagrado" section below.
 - `/conexoes` - **Bible Connections** (immersive dark theme, Phase 1): hero, interactive timeline, AT↔NT featured pair, daily quiz, XP/level/streak progress, themed trails. Deep-link via `?ref=<conexao-slug>`. See "Conexões da Bíblia" section below.
-- `/intencoes` ("Minhas Intenções", private/local), `/favoritos` - Personal areas (`noindex`, not in the sitemap)
+- `/intencoes` ("Minhas Intenções", private/local), `/favoritos` (tab in the URL: `?ver=<tipo>` or `?ver=listas`) - Personal areas (`noindex`, not in the sitemap)
 - `/minha-jornada` - **Minha Jornada**: aggregates the user's local progress (Álbum, Vida de Cristo, Rosário, Novenas, Conexões, Favoritos, Intenções); every card leads to the next action. `noindex`.
 
 All detail pages use Next.js dynamic routes with the `[slug]` pattern.
@@ -211,7 +211,7 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 ### Hooks (`hooks/`)
 
-- `useFavoritos.js` — localStorage CRUD for favorites and lists (santos/igrejas/aparições). Exposes `loaded` to gate hydration.
+- `useFavoritos.js` — Favorites (`santos`, `igrejas`, `aparicoes`, `oracoes`, `conexoes`; ids in `TIPOS_FAVORITOS`) and personal lists; keys `amigosdoceu_favoritos` / `amigosdoceu_listas`. **One shared store** (same sync-localStorage pattern as `useAlbum`): never keep a per-component copy, a gallery mounts dozens of buttons. Rules are pure in `lib/favoritosRegras.js` (normalize, toggle, lists, `mesclar` for undo/restore, `lerCopia`), tested in `tests/favoritosRegras.test.mjs`. Only `{ slug, nome, addedAt }` is stored; `/favoritos` resolves name/image from the current data. `<FavoritoButton>` needs a valid `tipo` (tested).
 - `useProgresso.js` — Conexões progress (XP, level, title-by-tier, daily streak, discovered connections, completed trails, daily challenges). Storage key: `amigos-do-ceu:progresso-conexoes`. XP rules: +10 first-view, +25 correct quiz, +50 trail completion. Streak increments only when previous activity was yesterday.
 - `useTTS.js` — Web Speech API wrapper: `{ isSupported, isSpeaking, speak(text), stop() }`. Cancels previous utterance and on unmount. UI must hide controls when `!isSupported`.
 - `useOracoes.js` — Prayed prayers (`amigos-do-ceu:oracoes`, `{ dias: { 'YYYY-MM-DD': [ref] } }`, refs `oracao:<slug>` / `santo:<slug>`). `registrarOracaoHoje(ref)` always uses `diaLocal()` (no retroactive dates); `oracaoRegistradaHoje(ref)` is a sync getter. Same sync-localStorage pattern as `useAlbum`. `components/BotaoRezei.js` ("🙏 Rezei") only records progress — it never gives stickers.

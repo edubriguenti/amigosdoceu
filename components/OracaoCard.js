@@ -50,7 +50,7 @@ export default function OracaoCard({ oracao, index = 0 }) {
               imagem: oracao.imagem,
               categoria: oracao.categoria
             }}
-            type="oracao"
+            tipo="oracoes"
             variant="icon"
           />
         </div>

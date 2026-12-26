@@ -261,6 +261,7 @@ h1, h2, h3 {
     transition: opacity 150ms;
   }
   .group:hover .favorito-sobreposto,
+  .favorito-sobreposto:has([aria-pressed='true']),
   .favorito-sobreposto:focus-within {
     opacity: 1;
   }
