@@ -5,18 +5,18 @@ import FavoritoButton from './FavoritoButton'
 export default function AparicaoCard({ aparicao }) {
   return (
     <div className="relative group">
-      <Link href={`/aparicoes/${aparicao.slug}`} className="block overflow-hidden rounded-lg">
-        <div className="relative aspect-[4/5] bg-cosmic-surface overflow-hidden">
+      <Link href={`/aparicoes/${aparicao.slug}`} className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-gold">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-cosmic-surface">
           <ImagemSagrada
               src={aparicao.imagem}
               icone="🌹"
               alt={`Aparição mariana em ${aparicao.local}${aparicao.data ? ' — ' + aparicao.data : ''}`}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 1024px) 50vw, 33vw"
               className="object-cover transform group-hover:scale-105 transition"
             />
         </div>
-        <div className="mt-3">
-          <h3 className="font-serif text-lg">{aparicao.nome}</h3>
+        <div className="mt-2 sm:mt-3">
+          <h3 className="font-serif text-base leading-snug sm:text-lg">{aparicao.nome}</h3>
           <p className="text-sm text-neutral-400 mt-1">{aparicao.local}</p>
           <p className="text-xs text-neutral-400 mt-1">{aparicao.data}</p>
         </div>

@@ -7,10 +7,8 @@ import {
   lerCategoriaDaQuery,
   categoriasDoSanto,
   filtrarPorCategoria,
-  contarPorCategoria,
-  opcoesDeTags
+  contarPorCategoria
 } from '../lib/santosCategorias.js'
-import { filterSaints } from '../lib/searchUtils.js'
 
 const santos = JSON.parse(readFileSync(new URL('../data/santos.json', import.meta.url), 'utf8'))
 
@@ -59,20 +57,4 @@ test('dados reais: toda categoria tem ao menos um santo e a contagem confere', (
     filtrarPorCategoria(santos, 'doutores').length,
     santos.filter(s => s.doutorIgreja).length
   )
-})
-
-test('opcoesDeTags junta grafias sem acento e mantém a acentuada', () => {
-  const o = opcoesDeTags([{ tags: ['Mistica'] }, { tags: ['Mística'] }, { tags: ['Papa'] }])
-  assert.deepEqual(o, ['Mística', 'Papa'])
-})
-
-test('dados reais: nenhuma tag duplicada por acento nas opções', () => {
-  const o = opcoesDeTags(santos)
-  const chaves = o.map(t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())
-  assert.equal(new Set(chaves).size, chaves.length)
-})
-
-test('filterSaints por tag ignora acento', () => {
-  const lista = [{ nome: 'a', tags: ['Mistica'] }, { nome: 'b', tags: ['Mística'] }, { nome: 'c', tags: ['Papa'] }]
-  assert.equal(filterSaints(lista, { tags: ['Mística'] }).length, 2)
 })

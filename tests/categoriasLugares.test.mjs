@@ -7,9 +7,9 @@ import {
   lerCategoriaDaQuery,
   filtrarPorCategoria,
   contarPorCategoria,
-  buscarAparicoes,
-  hrefDaGaleria
+  buscarAparicoes
 } from '../lib/categoriasLugares.js'
+import { hrefDaGaleria } from '../lib/filtrosGaleria.js'
 
 const ler = f => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'))
 const igrejas = ler('igrejas.json')

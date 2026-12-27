@@ -24,7 +24,7 @@ Cada agente deve respeitar estritamente o ownership e as zonas proibidas definid
 - `npm run build` - Build for production
 - `npm start` - Start production server
 - `npm run lint` - ESLint (`eslint.config.mjs`, `next/core-web-vitals`). Must pass with **0 errors** before a PR.
-- `npm test` - Unit tests for pure logic in `lib/` (Node's built-in runner, `tests/*.test.mjs`, no extra dependency). Currently covers `lib/busca.js` (including a check of the real data: every empty-search suggestion has results), `lib/calendarioLink.js`, `lib/tempoLiturgico.js` (Easter computus, seasons and week numbers 2000–2060, moveable feasts), `lib/seoOracoes.js` and `lib/oracoesRezadas.js` (streak rules, idempotent registration, corrupt-data normalization) (plus a guard that every file in `pages/` uses `<SEO>`).
+- `npm test` - Unit tests for pure logic in `lib/` (Node's built-in runner, `tests/*.test.mjs`, no extra dependency). Currently covers `lib/busca.js` (including a check of the real data: every empty-search suggestion has results), `lib/calendarioLink.js`, `lib/tempoLiturgico.js` (Easter computus, seasons and week numbers 2000–2060, moveable feasts), `lib/seoOracoes.js` and `lib/filtrosGaleria.js`, `lib/searchUtils.js`, `lib/oracoesRezadas.js` (streak rules, idempotent registration, corrupt-data normalization) (plus a guard that every file in `pages/` uses `<SEO>`).
 - `npm run validate:album` - Validate the Álbum Sagrado catalog (coverage, duplicates, rarities, images). Run after changing `data/album/album.json` or adding content.
 - `npm run validate:relacoes` - Validate the relations graph (`data/relacoes.json` + `santoRelacionado` + `santos.relacionamentos`): refs exist, no self-loops, no duplicates in either direction, no duplicating santo↔santo or derived relations; for `santos.relacionamentos`: known `tipo`, each pair on one saint only, `contemporaneo` only with overlapping lifespans. Run after changing any of those.
 - `npm run validate:peregrinacoes` - Validate the pilgrimage routes (`data/peregrinacoes/` + `public/rotas/`): contiguous numbered stages, refs exist, every stage has a prayer or meditation, generated track/GPX files present and in sync. Run after editing a route.
@@ -101,7 +101,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 
 ### Routing Structure
 - `/` - Modernized home: search field (`BuscaHome`, GET form to `/busca?q=` — the home has no header, so this is its only way into the global search) + "Hoje" block (`HojeNoCeu`: celebration, prayer of the day prayed in place via `OracaoDoDiaModal`, daily sticker unlocked by that prayer, "Continuar minha jornada →") + 4 large hero buttons + "Explore também" grid. ISR (`revalidate: 3600`). **Renders without the global header** (`<Layout hideHeader fullBleed>`).
-- `/santos` - Saints gallery with category chips (`lib/santosCategorias.js`), search and filters; state lives in the URL (`?q=`, `?categoria=<id>`)
+- `/santos` - Saints gallery with category chips (`lib/santosCategorias.js`), search and filters; state lives in the URL (`?q=`, `?categoria=<id>`, `?pais=`, `?periodo=`, `?ordem=`, `?tema=`, `?ordenar=`)
 - `/santos/[slug]` - Individual saint detail page
 - `/padroeiros` - Patronage index ("qual santo protege quem?"): topics derived from `santos.padroeiro[]` by `lib/padroeiros.js` (pure; `montarPadroados`, `filtrarPadroados`), search + `?q=` in the URL. Tested in `tests/padroeiros.test.mjs`.
 - `/igrejas` - Churches gallery with search/filter
@@ -134,11 +134,11 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 - `HomeHeroButton.js`, `HomeSecondaryCard.js` - Building blocks of the modernized home.
 
 **Content Display:**
-- `Gallery.js` / `SaintCard.js` - Saints grid and cards
-- `ChurchGallery.js` / `ChurchCard.js` - Churches grid and cards
+- `GaleriaFiltrada.js` - The gallery itself (chips, search, filters, sorting, result count, grid, empty state), shared by `/santos`, `/igrejas` and `/aparicoes`; pages only pass data and config, always as **module constants**
+- `SaintCard.js` / `ChurchCard.js` - Cards (two per row on mobile)
 - `AparicaoCard.js` - Apparition cards
-- `SearchBar.js` / `SearchResults.js` - Search functionality
-- `FilterPanel.js` - Advanced filtering UI
+- `SearchBar.js` - Debounced search field
+- `FilterPanel.js` - Filter button, sort select, active-filter chips and the panel (options show live counts; those that would give 0 are disabled)
 
 **Interactive Features:**
 - `MapaInterativo.js` - General map of sacred places (built on `components/mapa/MapaBase.js`)
@@ -163,16 +163,13 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 ### Utility Functions (`lib/`)
 
-**`lib/searchUtils.js`** - Core search and filtering logic:
-- `normalizeText()` - Removes accents and normalizes text for fuzzy search
-- `searchSaints()` / `searchChurches()` - Accent-insensitive search across multiple fields
-- `filterSaints()` / `filterChurches()` - Multi-criteria filtering (countries, tags, periods, orders, architectural styles)
-- `sortSaints()` / `sortChurches()` - Sorting by name, date, popularity, capacity
-- `getUniqueValues()` - Extracts unique filter options from data
+**`lib/searchUtils.js`** - Pure search and sorting for the galleries: `searchSaints()` / `searchChurches()` (every word must match, any order, any field, accent-insensitive) and `ordenar(itens, ordem)` (names sort without the honorific, "São Bento" under B; items missing the value go last in both directions).
 
-**`lib/santosCategorias.js`** - Pure quick categories for `/santos` (`CATEGORIAS`, `filtrarPorCategoria`, `contarPorCategoria`, `lerCategoriaDaQuery`, `opcoesDeTags`). Derived from existing saint fields (tags compared without accents), so new saints join automatically. Tested in `tests/santosCategorias.test.mjs` (a test fails if a category has no saint).
+**`lib/filtrosGaleria.js`** - Pure filters and URL of the galleries: `FILTROS_SANTOS` / `FILTROS_IGREJAS` (group definitions; `apelidos` merges spellings such as Mártir/Mártires), `ORDENS_*`, `montarGrupos`, `aplicarFiltros`, `contarOpcoes`, `hrefDaGaleria`, `lerFiltrosDaQuery`. Filters are stored by id (accent-free value), which is also what goes in the URL: `/santos?pais=italia&periodo=idade+media&ordenar=popularidade`. New values in the data show up as options automatically. Tested in `tests/filtrosGaleria.test.mjs`.
 
-**`lib/categoriasLugares.js`** - Pure quick categories for `/igrejas` (`CATEGORIAS_IGREJAS`) and `/aparicoes` (`CATEGORIAS_APARICOES`), plus `buscarAparicoes` and `hrefDaGaleria`; derived from existing fields (tipo, país, tags), so new items join automatically. `hooks/useGaleriaNaUrl.js` syncs `?q=`/`?categoria=`; chips are `components/CategoriasRapidas.js`. Tested in `tests/categoriasLugares.test.mjs`.
+**`lib/santosCategorias.js`** - Pure quick categories for `/santos` (`CATEGORIAS`, `filtrarPorCategoria`, `contarPorCategoria`, `lerCategoriaDaQuery`). Derived from existing saint fields (tags compared without accents), so new saints join automatically. Tested in `tests/santosCategorias.test.mjs` (a test fails if a category has no saint).
+
+**`lib/categoriasLugares.js`** - Pure quick categories for `/igrejas` (`CATEGORIAS_IGREJAS`) and `/aparicoes` (`CATEGORIAS_APARICOES`), plus `buscarAparicoes`; derived from existing fields (tipo, país, tags), so new items join automatically. `hooks/useGaleriaNaUrl.js` owns the state of the three galleries (query, category, filters, order) and keeps it in the URL, so it survives back, reload and sharing; chips are `components/CategoriasRapidas.js`. Tested in `tests/categoriasLugares.test.mjs`.
 
 **`lib/filtroOracoes.js`** - Pure filters for `/oracoes` and `/novenas`: `categoriasDe(itens)` (chips with counts; URL id = category without accents) and `filtrarPrecesPor(itens, { consulta, categoria })` (every term, accent-insensitive, in name, description, prayer text or tags). Category icons live in `lib/iconesCategoria.js`. Tested in `tests/filtroOracoes.test.mjs`.
 

@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-27: galerias que guardam os filtros e cabem no celular
+
+- **PR:** #119
+- **Problema:** (1) filtrar `/santos` ou `/igrejas`, abrir um item e voltar perdia os filtros e a ordem; recarregar também. (2) Tocar em "Santos" no menu com uma categoria ligada limpava a URL, mas a lista continuava filtrada. (3) "francisco assis" dava 0 resultados: a busca exigia as palavras coladas. (4) No celular, `/santos` tinha 35 mil px de altura, um santo por linha. (5) Busca, filtros e barra de resultados ainda eram blocos brancos do tema antigo, com até 70 caixas de seleção empilhadas e opções que não levavam a nada. (6) "Canonização mais antiga" começava por quem não tem data. (7) "Mártir"/"Mártires" e "Idade Média"/"Medieval" eram opções separadas.
+- **Solução:** `components/GaleriaFiltrada.js`, uma galeria só para santos, igrejas e aparições. Busca, categoria, filtros e ordem moram na URL (`hooks/useGaleriaNaUrl.js`), que também é relida quando muda por fora. Painel no tema do site, com a contagem de cada opção já considerando os outros filtros; o que daria zero fica desabilitado; filtros ligados viram chips removíveis. Dois cartões por linha no celular e quatro santos por linha no desktop. Regras puras em `lib/filtrosGaleria.js` e `lib/searchUtils.js`.
+- **Benefício:** dá para explorar os santos abrindo um por um sem refazer a busca, e mandar uma lista filtrada por link.
+- **Mudanças de comportamento:** a ordem por nome ignora o tratamento ("São Bento" fica em B). A caixa "Apenas Doutores da Igreja" saiu: a categoria "Doutores da Igreja" e o tema "Doutor da Igreja" fazem o mesmo.
+- **Testes:** `npm test` 122/122 (11 novos, 3 removidos com as funções antigas); `npm run lint` 0 erros (10 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px): 62 checagens, entre elas voltar, recarregar, menu, cliques rápidos nos filtros, URL inválida, estado vazio, Esc e foco, alvos de 44px em `/santos`, sem rolagem horizontal e sem erros de página. Altura de `/santos` no celular: de 35.241 para 10.256px; no desktop, de 13.227 para 8.284px.
+- **Limitações:** imagens do Wikimedia bloqueadas no ambiente de teste, então os cartões foram vistos só com o placeholder. Sem leitor de tela. No celular, a descrição não aparece mais no cartão.
+
 ## 2026-12-26: favoritos que não se perdem, e /favoritos refeita
 
 - **PR:** #118
