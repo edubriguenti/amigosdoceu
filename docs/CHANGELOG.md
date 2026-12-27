@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-27: galerias que guardam os filtros e cabem no celular
 
-- **PR:** #NUM
+- **PR:** #119
 - **Problema:** (1) filtrar `/santos` ou `/igrejas`, abrir um item e voltar perdia os filtros e a ordem; recarregar também. (2) Tocar em "Santos" no menu com uma categoria ligada limpava a URL, mas a lista continuava filtrada. (3) "francisco assis" dava 0 resultados: a busca exigia as palavras coladas. (4) No celular, `/santos` tinha 35 mil px de altura, um santo por linha. (5) Busca, filtros e barra de resultados ainda eram blocos brancos do tema antigo, com até 70 caixas de seleção empilhadas e opções que não levavam a nada. (6) "Canonização mais antiga" começava por quem não tem data. (7) "Mártir"/"Mártires" e "Idade Média"/"Medieval" eram opções separadas.
 - **Solução:** `components/GaleriaFiltrada.js`, uma galeria só para santos, igrejas e aparições. Busca, categoria, filtros e ordem moram na URL (`hooks/useGaleriaNaUrl.js`), que também é relida quando muda por fora. Painel no tema do site, com a contagem de cada opção já considerando os outros filtros; o que daria zero fica desabilitado; filtros ligados viram chips removíveis. Dois cartões por linha no celular e quatro santos por linha no desktop. Regras puras em `lib/filtrosGaleria.js` e `lib/searchUtils.js`.
 - **Benefício:** dá para explorar os santos abrindo um por um sem refazer a busca, e mandar uma lista filtrada por link.
