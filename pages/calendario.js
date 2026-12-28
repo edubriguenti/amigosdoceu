@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Layout from '../components/Layout'
 import SEO from '../components/SEO'
 import CalendarioMensal from '../components/CalendarioMensal'
+import LembretesCalendario from '../components/LembretesCalendario'
 import santos from '../data/santos.json'
 import oracoes from '../data/oracoes.json'
 import novenas from '../data/novenas.json'
@@ -70,13 +71,16 @@ export default function Calendario({ hojeServidor, nomes, albumHrefs, rezarHrefs
         </div>
 
         {/* Link para Santos do Dia */}
-        <div className="text-center mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8">
           <Link
             href="/santos-do-dia"
             className="inline-block px-6 py-3 bg-cosmic-gold text-[#1b1406] rounded-lg hover:bg-amber-300 transition font-semibold"
           >
             Ver Santos do Dia de Hoje →
           </Link>
+          <a href="#lembretes" className="inline-flex items-center min-h-11 text-cosmic-gold hover:underline">
+            Pôr na minha agenda ↓
+          </a>
         </div>
 
         {/* Calendário Mensal */}
@@ -87,6 +91,8 @@ export default function Calendario({ hojeServidor, nomes, albumHrefs, rezarHrefs
         >
           <CalendarioMensal hojeServidor={hojeServidor} nomes={nomes} albumHrefs={albumHrefs} rezarHrefs={rezarHrefs} />
         </motion.div>
+
+        <LembretesCalendario />
 
         {/* Informações adicionais */}
         <motion.div
