@@ -71,7 +71,7 @@ test('todas as orações e novenas cadastradas geram metadados válidos e único
 // Rede de segurança: páginas de oração e novena ficaram sem <title> porque passavam
 // `title` ao Layout, que ignora a prop. Toda página precisa do componente <SEO>.
 test('toda página em pages/ usa o componente <SEO>', () => {
-  const semSeo = ['_app.js', '_document.js', 'sitemap.xml.js']
+  const semSeo = ['_app.js', '_document.js', 'sitemap.xml.js', 'calendario.ics.js']
   const listar = (dir) => readdirSync(join(raiz, dir), { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? listar(join(dir, e.name)) : e.name.endsWith('.js') ? [join(dir, e.name)] : [])
   const faltando = listar('pages')

@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-28: lembretes que não derrubam o site e calendário para assinar
+
+- **PR:** #PRNUM
+- **Problema:** (1) no Chrome para Android, `new Notification()` lança erro. Quem tinha ativado os lembretes no celular via "Application error" no lugar de qualquer página em todo dia de festa ou solenidade (reproduzido em quatro rotas). (2) Os lembretes só funcionavam com o site aberto, o que o convite não dizia, e não havia como desativá-los. (3) Por causa deles, todas as páginas baixavam o calendário e os dados de todos os santos. (4) O convite ainda era o cartão branco do tema antigo.
+- **Solução:** `/calendario.ics` (`lib/ics.js`), um calendário para assinar com solenidades, festas e começo das novenas, ou também as memórias; cobre o ano atual e o próximo. Nova seção "Lembretes na sua agenda" em `/calendario` (`components/LembretesCalendario.js`), com Google Agenda, iPhone/iPad/Mac, copiar endereço e o botão que liga e desliga os avisos do navegador. `lib/notificacoes.js` nunca lança erro, desativa os avisos onde o aparelho não permite e só baixa o calendário para quem os ativou. Convite no tema do site.
+- **Benefício:** o site volta a abrir para quem ativou lembretes no Android; as festas aparecem na agenda sem precisar abrir o site; cada página baixa cerca de 35 kB a menos (JS compartilhado de 173 para 139 kB).
+- **Mudanças de comportamento:** o convite não pede mais a permissão do navegador: leva à seção de lembretes.
+- **Testes:** `npm test` 130/130 (8 novos); `npm run lint` 0 erros (9 avisos preexistentes, eram 10); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Os dois arquivos `.ics` lidos pela biblioteca Python `icalendar` (117 e 259 eventos, sem erros, identificadores únicos). Playwright (build de produção, 390px e 1280px): Android simulado em quatro rotas, sem suporte a notificações, ligar, recarregar, avisar uma vez por dia, desligar, copiar endereço, teclado, convite, alvos de 44px e sem rolagem horizontal.
+- **Limitações:** o Android foi simulado (construtor que lança erro), não testado em aparelho. A assinatura não foi feita numa conta real do Google ou da Apple. O horário do lembrete depende da agenda de cada pessoa. O primeiro `npm run build` do dia falhou em `next/font` (Google Fonts) e o seguinte passou sem mudança no código.
+
 ## 2026-12-27: galerias que guardam os filtros e cabem no celular
 
 - **PR:** #119
