@@ -149,6 +149,7 @@ desses dados.
    sozinhas no álbum.
 
 ### 2.3 Relações
+0. [x] 29/12/2026: `/santos/[slug]` com ficha, relações nos dois sentidos e "Conheça também" (sugestões pelos dados; antes, 35 de 59 santos não levavam a nenhum outro). Falta: ficha equivalente em igrejas e aparições, e relações editoriais para os santos que ainda não têm.
 1. [ ] Para cada santo novo, cadastrar em `data/relacoes.json` só relações **diretas e
    verificáveis**: santuário, basílica, evento de Cristo, aparição.
 2. [ ] Santo↔santo vai em `santos.json` (`relacionamentos`), **em um santo só**.
