@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-29: página do santo com ficha, relações legíveis e caminho para outros santos
+
+- **PR:** #121
+- **Problema:** (1) "Santos Relacionados" era um bloco branco do tema antigo, com o filtro em texto quase branco sobre branco. (2) A visão "Agrupado" ignorava as relações cadastradas no outro santo: a de Frei Galvão dizia não haver nenhuma, embora existam duas. (3) 35 dos 59 santos não levavam a nenhum outro. (4) Nascimento, morte, canonização, país, ordem e padroados estavam nos dados, mas não na página; os temas não eram links. (5) Cada página de santo baixava os dados de todos os santos. (6) No topo de `/conexoes`, no celular, as legendas do pergaminho e da Bíblia ficavam em cima do título.
+- **Solução:** `lib/fichaSanto.js` (lógica pura, no `getStaticProps`) monta a ficha, os temas, as relações nos dois sentidos e as sugestões. `components/FichaSanto.js` leva a `/santos` já filtrada e a `/padroeiros`; um valor que só aquele santo tem fica sem link. "Santos relacionados" foi refeita no tema do site, com a explicação inteira. "Conheça também" sugere até três santos e diz o que há em comum; característica rara pesa mais. No topo de `/conexoes`, o parallax anulava a centralização das imagens; agora fica num elemento interno.
+- **Benefício:** quem abre um santo vê quem ele foi e tem para onde seguir. JavaScript da página: de 173 para 147 kB.
+- **Mudanças de comportamento:** saíram o filtro por tipo e a troca Lista/Agrupado (nenhum santo tem mais de quatro relações). No JSON-LD, datas aproximadas ("~256") deixam de ser enviadas como data.
+- **Testes:** `npm test` 136/136 (6 novos); `npm run lint` 0 erros (9 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção): as 59 páginas de santo em 390px e 1280px, sem erros de página, sem rolagem horizontal, alvos de 44px na ficha e nos cartões e todas com caminho para outro santo; links de ordem, padroado e sugestão clicados; topo de `/conexoes` em 320, 390, 768 e 1280px, parado e rolando.
+- **Limitações:** imagens do Wikimedia bloqueadas no ambiente de teste, então parte dos cartões foi vista só com o placeholder. Sem leitor de tela. As sugestões vêm dos dados cadastrados, sem curadoria; Santo Antônio não tem nenhuma além das suas relações.
+
 ## 2026-12-28: lembretes que não derrubam o site e calendário para assinar
 
 - **PR:** #120

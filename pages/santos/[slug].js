@@ -4,6 +4,7 @@ import Layout from '../../components/Layout'
 import SEO from '../../components/SEO'
 import FavoritoButton from '../../components/FavoritoButton'
 import RelacionamentosSanto from '../../components/RelacionamentosSanto'
+import FichaSanto from '../../components/FichaSanto'
 import saints from '../../data/santos.json'
 import { motion } from 'framer-motion'
 import FigurinhaNoSite from '../../components/album/FigurinhaNoSite'
@@ -12,6 +13,7 @@ import BotaoRezei from '../../components/BotaoRezei'
 import CreditoImagem from '../../components/CreditoImagem'
 import { resumoFigurinha } from '../../lib/albumData'
 import { getRelacionadas, getFestaDoSanto } from '../../lib/relacoes'
+import { anoIso, montarFicha, relacoesDoSanto, santosParecidos, temasDoSanto } from '../../lib/fichaSanto'
 
 const SITE_URL = 'https://amigosdoceu.vercel.app'
 
@@ -27,6 +29,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   const saint = saints.find((s) => s.slug === params.slug) || null
   if (!saint) return { notFound: true }
+  const relacoes = relacoesDoSanto(saint.slug, saints)
   return {
     props: {
       saint,
@@ -34,6 +37,10 @@ export async function getStaticProps({ params }) {
       festa: getFestaDoSanto(saint.slug),
       // santo↔santo já aparece em RelacionamentosSanto
       relacionadas: getRelacionadas('santo', saint.slug, { excluirTipos: ['santo'] }),
+      ficha: montarFicha(saint, saints),
+      temas: temasDoSanto(saint, saints),
+      relacoes,
+      parecidos: santosParecidos(saint.slug, saints, { excluir: relacoes.map((r) => r.slug) }),
     },
   }
 }
@@ -51,8 +58,8 @@ function buildSchema(saint) {
     description: saint.descricao,
     url,
     image: imageUrl || undefined,
-    birthDate: saint.dataNascimento || undefined,
-    deathDate: saint.dataFalecimento || undefined,
+    birthDate: anoIso(saint.dataNascimento),
+    deathDate: anoIso(saint.dataFalecimento),
     nationality: saint.pais || undefined,
     additionalType: 'https://schema.org/Saint',
     sameAs: undefined,
@@ -91,7 +98,7 @@ function buildSchema(saint) {
   return [person, breadcrumb]
 }
 
-export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
+export default function SaintPage({ saint, figurinha, festa, relacionadas, ficha, temas, relacoes, parecidos }) {
   const oracaoCompleta = relacionadas.find((g) => g.tipo === 'oracao')?.itens[0]
   const url = `${SITE_URL}/santos/${saint.slug}`
   const description = (saint.descricao || `Vida e devoção de ${saint.nome}.`).slice(0, 160)
@@ -146,6 +153,7 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
             <div className="prose max-w-none">
               <p>{saint.descricao}</p>
             </div>
+            <FichaSanto linhas={ficha} temas={temas} />
             {saint.oracao && (
               <section id="oracao" aria-labelledby="oracao-titulo" className="mt-6 rounded-2xl border border-cosmic-border bg-cosmic-surface/50 p-5 scroll-mt-20">
                 <h2 id="oracao-titulo" className="text-xs font-semibold uppercase tracking-widest text-cosmic-gold mb-2">🙏 Oração</h2>
@@ -158,20 +166,12 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas }) {
                 )}
               </section>
             )}
-
-            {saint.tags && (
-              <div className="mt-6">
-                {saint.tags.map((t) => (
-                  <span key={t} className="inline-block mr-2 px-3 py-1 text-sm border rounded">{t}</span>
-                ))}
-              </div>
-            )}
           </div>
         </motion.div>
 
         <FigurinhaNoSite figurinha={figurinha} />
         <EntidadesRelacionadas grupos={relacionadas} />
-        <RelacionamentosSanto santoSlug={saint.slug} santosData={saints} />
+        <RelacionamentosSanto relacoes={relacoes} parecidos={parecidos} />
       </article>
     </Layout>
   )

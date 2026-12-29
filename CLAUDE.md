@@ -102,7 +102,7 @@ The application is driven by multiple JSON data sources in the `data/` directory
 ### Routing Structure
 - `/` - Modernized home: search field (`BuscaHome`, GET form to `/busca?q=` — the home has no header, so this is its only way into the global search) + "Hoje" block (`HojeNoCeu`: celebration, prayer of the day prayed in place via `OracaoDoDiaModal`, daily sticker unlocked by that prayer, "Continuar minha jornada →") + 4 large hero buttons + "Explore também" grid. ISR (`revalidate: 3600`). **Renders without the global header** (`<Layout hideHeader fullBleed>`).
 - `/santos` - Saints gallery with category chips (`lib/santosCategorias.js`), search and filters; state lives in the URL (`?q=`, `?categoria=<id>`, `?pais=`, `?periodo=`, `?ordem=`, `?tema=`, `?ordenar=`)
-- `/santos/[slug]` - Individual saint detail page
+- `/santos/[slug]` - Individual saint detail page: record sheet (`components/FichaSanto.js`), registered relations and "Conheça também" (`components/RelacionamentosSanto.js`). Everything is computed in `getStaticProps` by `lib/fichaSanto.js`; never pass all saints to the client here.
 - `/padroeiros` - Patronage index ("qual santo protege quem?"): topics derived from `santos.padroeiro[]` by `lib/padroeiros.js` (pure; `montarPadroados`, `filtrarPadroados`), search + `?q=` in the URL. Tested in `tests/padroeiros.test.mjs`.
 - `/igrejas` - Churches gallery with search/filter
 - `/igrejas/[slug]` - Individual church detail page
@@ -168,6 +168,8 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 **`lib/searchUtils.js`** - Pure search and sorting for the galleries: `searchSaints()` / `searchChurches()` (every word must match, any order, any field, accent-insensitive) and `ordenar(itens, ordem)` (names sort without the honorific, "São Bento" under B; items missing the value go last in both directions).
 
 **`lib/filtrosGaleria.js`** - Pure filters and URL of the galleries: `FILTROS_SANTOS` / `FILTROS_IGREJAS` (group definitions; `apelidos` merges spellings such as Mártir/Mártires), `ORDENS_*`, `montarGrupos`, `aplicarFiltros`, `contarOpcoes`, `hrefDaGaleria`, `lerFiltrosDaQuery`. Filters are stored by id (accent-free value), which is also what goes in the URL: `/santos?pais=italia&periodo=idade+media&ordenar=popularidade`. New values in the data show up as options automatically. Tested in `tests/filtrosGaleria.test.mjs`.
+
+**`lib/fichaSanto.js`** - Pure data for `/santos/[slug]`: `montarFicha`, `temasDoSanto` (links only when another saint shares the value), `relacoesDoSanto` (both directions), `santosParecidos` (suggestions with their reasons; rarer shared traits weigh more), `anoIso` (JSON-LD dates, only exact years). Tested in `tests/fichaSanto.test.mjs`.
 
 **`lib/santosCategorias.js`** - Pure quick categories for `/santos` (`CATEGORIAS`, `filtrarPorCategoria`, `contarPorCategoria`, `lerCategoriaDaQuery`). Derived from existing saint fields (tags compared without accents), so new saints join automatically. Tested in `tests/santosCategorias.test.mjs` (a test fails if a category has no saint).
 
