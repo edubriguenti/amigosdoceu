@@ -11,8 +11,8 @@ import ParticulasHero from './ParticulasHero'
 export default function HeroConexoes({ onExplorar }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const yScroll = useTransform(scrollYProgress, [0, 1], [0, 60])
-  const yBible = useTransform(scrollYProgress, [0, 1], [0, 90])
+  const yScroll = useTransform(scrollYProgress, [0, 1], [0, 25])
+  const yBible = useTransform(scrollYProgress, [0, 1], [0, 40])
   const opacityFade = useTransform(scrollYProgress, [0, 0.7], [1, 0.4])
 
   return (
@@ -80,12 +80,10 @@ export default function HeroConexoes({ onExplorar }) {
             aria-hidden="true"
           />
 
-          {/* Pergaminho (AT) */}
-          <motion.div
-            style={{ y: yScroll }}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-[45%] aspect-[3/4]"
-          >
-            <div className="relative w-full h-full">
+          {/* Pergaminho (AT). O parallax fica num elemento interno: o `y` do Framer Motion
+              substitui o transform do Tailwind e anularia o -translate-y-1/2. */}
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[45%] aspect-[3/4]">
+            <motion.div style={{ y: yScroll }} className="relative w-full h-full">
               <Image
                 src="/images/conexoes/hero-scroll.jpg"
                 alt="Pergaminho do Antigo Testamento"
@@ -94,9 +92,9 @@ export default function HeroConexoes({ onExplorar }) {
                 className="object-contain drop-shadow-[0_0_30px_rgba(251,191,36,0.4)]"
                 priority
               />
-            </div>
-            <p className="absolute -bottom-6 left-0 right-0 text-center text-cosmic-gold text-xs tracking-widest font-semibold">ANTIGO<br/>TESTAMENTO</p>
-          </motion.div>
+              <p className="absolute -bottom-9 left-0 right-0 text-center text-cosmic-gold text-xs tracking-widest font-semibold">ANTIGO<br/>TESTAMENTO</p>
+            </motion.div>
+          </div>
 
           {/* Símbolo central de conexão */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
@@ -108,11 +106,8 @@ export default function HeroConexoes({ onExplorar }) {
           </div>
 
           {/* Bíblia (NT) */}
-          <motion.div
-            style={{ y: yBible }}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] aspect-[3/4]"
-          >
-            <div className="relative w-full h-full">
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] aspect-[3/4]">
+            <motion.div style={{ y: yBible }} className="relative w-full h-full">
               <Image
                 src="/images/conexoes/hero-bible.jpg"
                 alt="Bíblia aberta no Novo Testamento"
@@ -121,9 +116,9 @@ export default function HeroConexoes({ onExplorar }) {
                 className="object-contain drop-shadow-[0_0_30px_rgba(59,130,246,0.4)]"
                 priority
               />
-            </div>
-            <p className="absolute -bottom-6 left-0 right-0 text-center text-cosmic-blue-light text-xs tracking-widest font-semibold">NOVO<br/>TESTAMENTO</p>
-          </motion.div>
+              <p className="absolute -bottom-9 left-0 right-0 text-center text-cosmic-blue-light text-xs tracking-widest font-semibold">NOVO<br/>TESTAMENTO</p>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
