@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-29: página do santo com ficha, relações legíveis e caminho para outros santos
 
-- **PR:** #PRNUM
+- **PR:** #121
 - **Problema:** (1) "Santos Relacionados" era um bloco branco do tema antigo, com o filtro em texto quase branco sobre branco. (2) A visão "Agrupado" ignorava as relações cadastradas no outro santo: a de Frei Galvão dizia não haver nenhuma, embora existam duas. (3) 35 dos 59 santos não levavam a nenhum outro. (4) Nascimento, morte, canonização, país, ordem e padroados estavam nos dados, mas não na página; os temas não eram links. (5) Cada página de santo baixava os dados de todos os santos. (6) No topo de `/conexoes`, no celular, as legendas do pergaminho e da Bíblia ficavam em cima do título.
 - **Solução:** `lib/fichaSanto.js` (lógica pura, no `getStaticProps`) monta a ficha, os temas, as relações nos dois sentidos e as sugestões. `components/FichaSanto.js` leva a `/santos` já filtrada e a `/padroeiros`; um valor que só aquele santo tem fica sem link. "Santos relacionados" foi refeita no tema do site, com a explicação inteira. "Conheça também" sugere até três santos e diz o que há em comum; característica rara pesa mais. No topo de `/conexoes`, o parallax anulava a centralização das imagens; agora fica num elemento interno.
 - **Benefício:** quem abre um santo vê quem ele foi e tem para onde seguir. JavaScript da página: de 173 para 147 kB.
