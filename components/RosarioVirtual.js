@@ -24,8 +24,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
     avancar,
     voltar,
     irParaDecada,
-    completarRosario,
-    cancelar,
+    encerrar,
     resetarEstatisticas,
     getMisterioDoDia,
     formatarTempo,
@@ -138,7 +137,9 @@ export default function RosarioVirtual({ figurinhas = {} }) {
               </h2>
               {estatisticas.rosariosCompletos > 0 && (
                 <button
-                  onClick={resetarEstatisticas}
+                  onClick={() => {
+                    if (confirm('Apagar as estatísticas do rosário? Não dá para desfazer.')) resetarEstatisticas();
+                  }}
                   className="min-h-11 px-2 text-sm text-neutral-400 hover:text-red-300 transition-colors"
                 >
                   Resetar
@@ -291,10 +292,10 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   )}
                   <div className="flex flex-wrap gap-4 justify-center">
                     <button
-                      onClick={completarRosario}
+                      onClick={encerrar}
                       className="px-8 py-3 rounded-xl font-semibold transition-colors bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                     >
-                      Finalizar
+                      Concluir
                     </button>
                     <Link
                       href="/minha-jornada"
@@ -302,12 +303,6 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                     >
                       Minha Jornada
                     </Link>
-                    <button
-                      onClick={cancelar}
-                      className="px-8 py-3 rounded-xl font-semibold transition-colors border border-white/20 bg-white/5 text-neutral-100 hover:bg-white/10"
-                    >
-                      Voltar ao Início
-                    </button>
                   </div>
                 </motion.div>
               ) : oracaoAtual?.tipo === 'misterio' ? (
@@ -427,7 +422,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                     aria-label="Cancelar rosário"
                     onClick={() => {
                       if (confirm('Deseja realmente cancelar este rosário?')) {
-                        cancelar();
+                        encerrar();
                       }
                     }}
                     className="p-4 rounded-xl border border-red-400/30 bg-red-400/10 hover:bg-red-400/20 text-red-300 transition-colors"
@@ -461,6 +456,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   <button
                     key={index}
                     onClick={() => irParaDecada(index)}
+                    disabled={estaCompleto}
                     className={`w-full text-left p-3 rounded-lg transition-all ${
                       decadaAtual === index
                         ? 'border'

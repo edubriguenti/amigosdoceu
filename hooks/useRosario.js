@@ -1,25 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import rosarioData from '../data/rosario.json';
 import { montarPassos, passoInicialDaDecada, decadaDoPasso, progressoPercentual } from '../lib/rosarioPassos';
+import { ESTATISTICAS_INICIAIS, contarRosario, lerEmAndamento, normalizarEstatisticas } from '../lib/rosarioConclusao';
 
 const STORAGE_KEY = 'rosario-data';
-
-const ESTATISTICAS_INICIAIS = {
-  rosariosCompletos: 0,
-  tempoTotal: 0, // em segundos
-  ultimoRosario: null,
-  porMisterio: { gozosos: 0, dolorosos: 0, gloriosos: 0, luminosos: 0 }
-};
-
-/** Completa estatísticas salvas parciais/corrompidas com os valores padrão. */
-function normalizarEstatisticas(bruto) {
-  if (!bruto || typeof bruto !== 'object') return ESTATISTICAS_INICIAIS;
-  return {
-    ...ESTATISTICAS_INICIAIS,
-    ...bruto,
-    porMisterio: { ...ESTATISTICAS_INICIAIS.porMisterio, ...(bruto.porMisterio || {}) }
-  };
-}
 
 export default function useRosario() {
   // Estado principal
@@ -34,6 +18,9 @@ export default function useRosario() {
     [misterioAtual]
   );
   const decadaAtual = decadaDoPasso(passos, passoAtual);
+  const chegouAoFim = emProgresso && passos.length > 0 && passoAtual >= passos.length;
+  // O terço que acabou já entrou nas estatísticas? (conta uma vez só, ao chegar ao fim)
+  const [contabilizado, setContabilizado] = useState(false);
 
   // Timer
   const [tempoInicio, setTempoInicio] = useState(null);
@@ -52,17 +39,14 @@ export default function useRosario() {
     if (dados) {
       try {
         const parsed = JSON.parse(dados);
-        if (parsed.estatisticas) {
-          setEstatisticas(normalizarEstatisticas(parsed.estatisticas));
-        }
-        if (parsed.emProgresso) {
-          setEmProgresso(parsed.emProgresso);
-          setMisterioAtual(parsed.misterioAtual);
-          setPassoAtual(parsed.passoAtual || 0);
+        setEstatisticas(normalizarEstatisticas(parsed?.estatisticas));
+        const andamento = lerEmAndamento(parsed);
+        if (andamento) {
+          setEmProgresso(true);
+          setMisterioAtual(andamento.misterio);
+          setPassoAtual(andamento.passo);
           setPausado(true); // Sempre retomar como pausado
-          if (parsed.tempoDecorrido) {
-            setTempoDecorrido(parsed.tempoDecorrido);
-          }
+          setTempoDecorrido(andamento.tempo);
         }
       } catch (e) {
         console.error('Erro ao carregar dados do rosário:', e);
@@ -71,12 +55,20 @@ export default function useRosario() {
     setCarregado(true);
   }, []);
 
+  // Chegar ao fim já conta o terço, seja qual for o botão ou link usado para sair da tela.
+  useEffect(() => {
+    if (!chegouAoFim || contabilizado) return;
+    setContabilizado(true);
+    const agora = new Date().toISOString();
+    setEstatisticas(prev => contarRosario(prev, misterioAtual, tempoDecorrido, agora));
+  }, [chegouAoFim, contabilizado, misterioAtual, tempoDecorrido]);
+
   // Salvar progresso no localStorage
   useEffect(() => {
     if (!carregado) return;
     const dados = {
       estatisticas,
-      emProgresso,
+      emProgresso: emProgresso && !contabilizado, // terço contado não fica "em andamento"
       misterioAtual,
       decadaAtual,
       passoAtual,
@@ -88,12 +80,12 @@ export default function useRosario() {
     } catch (e) {
       console.error('Erro ao salvar dados do rosário:', e);
     }
-  }, [carregado, estatisticas, emProgresso, misterioAtual, decadaAtual, passoAtual, tempoDecorrido, pausado]);
+  }, [carregado, estatisticas, emProgresso, contabilizado, misterioAtual, decadaAtual, passoAtual, tempoDecorrido, pausado]);
 
   // Timer
   useEffect(() => {
     let intervalo;
-    if (emProgresso && !pausado && tempoInicio) {
+    if (emProgresso && !chegouAoFim && !pausado && tempoInicio) {
       intervalo = setInterval(() => {
         setTempoDecorrido(Math.floor((Date.now() - tempoInicio) / 1000));
       }, 1000);
@@ -101,12 +93,13 @@ export default function useRosario() {
     return () => {
       if (intervalo) clearInterval(intervalo);
     };
-  }, [emProgresso, pausado, tempoInicio]);
+  }, [emProgresso, chegouAoFim, pausado, tempoInicio]);
 
   // Iniciar rosário com um mistério específico
   const iniciarRosario = useCallback((tipoMisterio) => {
     setMisterioAtual(tipoMisterio);
     setPassoAtual(0);
+    setContabilizado(false);
     setEmProgresso(true);
     setPausado(false);
     setTempoInicio(Date.now());
@@ -139,33 +132,10 @@ export default function useRosario() {
     setPassoAtual(passoInicialDaDecada(passos, numeroDecada));
   }, [passos]);
 
-  // Completar rosário
-  const completarRosario = useCallback(() => {
-    if (!misterioAtual) return;
-
-    // Atualizar estatísticas
-    setEstatisticas(prev => ({
-      rosariosCompletos: prev.rosariosCompletos + 1,
-      tempoTotal: prev.tempoTotal + tempoDecorrido,
-      ultimoRosario: new Date().toISOString(),
-      porMisterio: {
-        ...prev.porMisterio,
-        [misterioAtual]: prev.porMisterio[misterioAtual] + 1
-      }
-    }));
-
-    // Resetar estado
+  // Encerrar: volta à escolha dos mistérios (no meio do terço, descarta o andamento)
+  const encerrar = useCallback(() => {
     setEmProgresso(false);
-    setPausado(false);
-    setMisterioAtual(null);
-    setPassoAtual(0);
-    setTempoInicio(null);
-    setTempoDecorrido(0);
-  }, [misterioAtual, tempoDecorrido]);
-
-  // Cancelar rosário
-  const cancelar = useCallback(() => {
-    setEmProgresso(false);
+    setContabilizado(false);
     setPausado(false);
     setMisterioAtual(null);
     setPassoAtual(0);
@@ -224,8 +194,7 @@ export default function useRosario() {
     avancar,
     voltar,
     irParaDecada,
-    completarRosario,
-    cancelar,
+    encerrar,
     resetarEstatisticas,
 
     // Utilidades

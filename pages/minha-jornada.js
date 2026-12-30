@@ -3,7 +3,9 @@ import Link from 'next/link'
 import Layout from '../components/Layout'
 import SEO from '../components/SEO'
 import { useAlbum } from '../hooks/useAlbum'
+import { diaLocal } from '../lib/datas'
 import useNovena from '../hooks/useNovena'
+import { emAndamento, hrefNovena } from '../lib/novenasRegras'
 import { useProgresso } from '../hooks/useProgresso'
 import { useFavoritos } from '../hooks/useFavoritos'
 import { useOracoes } from '../hooks/useOracoes'
@@ -191,30 +193,31 @@ function CartaoRosario({ stats, misterioDeHoje }) {
 }
 
 function CartaoNovenas({ novenas }) {
-  // useNovena devolve o que estiver no localStorage: normaliza antes de usar.
-  const emProgresso = Array.isArray(novenas?.emProgresso) ? novenas.emProgresso.filter((n) => n && n.slug) : []
-  const ativa = emProgresso[0]
-  const concluidas = Array.isArray(novenas?.completadas) ? novenas.completadas.length : 0
-  const duracao = ativa ? Number(ativa.duracao) || 9 : 9
+  const andamento = emAndamento(novenas, diaLocal())
+  const ativa = andamento[0]
+  const concluidas = novenas.completadas.length
   return (
     <Cartao
       icone="🕯️"
       titulo="Novenas"
-      numero={ativa ? `Dia ${Math.min(ativa.diaAtual || 1, duracao)} / ${duracao}` : concluidas ? `${concluidas} concluída${concluidas > 1 ? 's' : ''}` : 'Nenhuma ainda'}
+      numero={ativa ? `${ativa.marcados} / ${ativa.duracao} dias` : concluidas ? `${concluidas} concluída${concluidas > 1 ? 's' : ''}` : 'Nenhuma ainda'}
       contexto={
         ativa
-          ? `${ativa.nome}${emProgresso.length > 1 ? ` · +${emProgresso.length - 1} em andamento` : ''}`
+          ? `${ativa.nome}${ativa.rezouHoje ? ' · ✓ rezada hoje' : ''}${andamento.length > 1 ? ` · +${andamento.length - 1} em andamento` : ''}`
           : 'Nove dias de oração por uma intenção.'
       }
       acao={
-        <Link href={ativa ? `/novenas/${ativa.slug}` : '/novenas'} className={ativa ? botaoPrimario : botaoSecundario}>
-          {ativa ? 'Continuar' : 'Começar uma novena'} →
+        <Link
+          href={ativa ? hrefNovena(ativa.slug, { rezar: !ativa.pronta && !ativa.rezouHoje }) : '/novenas'}
+          className={ativa && !(ativa.rezouHoje && !ativa.pronta) ? botaoPrimario : botaoSecundario}
+        >
+          {!ativa ? 'Começar uma novena' : ativa.pronta ? 'Concluir' : ativa.rezouHoje ? 'Ver novena' : `Rezar o dia ${ativa.proximoDia}`} →
         </Link>
       }
     >
       {ativa && (
         <div className="mt-3">
-          <Barra valor={Array.isArray(ativa.diasCompletados) ? ativa.diasCompletados.length : 0} total={duracao} rotulo={`Progresso na ${ativa.nome}`} />
+          <Barra valor={ativa.marcados} total={ativa.duracao} rotulo={`Progresso na ${ativa.nome}`} />
         </div>
       )}
     </Cartao>

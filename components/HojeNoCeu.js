@@ -11,6 +11,7 @@ import useDiaAtual from '../hooks/useDiaAtual'
 import { dataPorExtenso } from '../lib/datas'
 import { hrefCelebracao, hrefDiaCalendario } from '../lib/calendarioLink'
 import { getNovenasEmAndamento } from '../lib/jornada'
+import { hrefNovena } from '../lib/novenasRegras'
 import { novenaDaEpoca } from '../lib/novenasDaEpoca'
 
 /**
@@ -198,8 +199,8 @@ function NovenaEmAndamento({ hoje }) {
   const status = n.pronta
     ? 'Todos os dias rezados. Falta só finalizar.'
     : n.rezouHoje
-      ? `Dia ${n.marcados} de ${n.duracao} rezado hoje. Volte amanhã.`
-      : `Dia ${n.diaAtual} de ${n.duracao}`
+      ? `Dia ${n.ultimoRezado} de ${n.duracao} rezado hoje. Volte amanhã.`
+      : `Dia ${n.proximoDia} de ${n.duracao}`
   return (
     <div className="px-6 py-4 border-t border-cosmic-border flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <div className="min-w-0">
@@ -210,7 +211,7 @@ function NovenaEmAndamento({ hoje }) {
         </p>
         <p className="text-sm text-neutral-400">{status}</p>
       </div>
-      <Link href={`/novenas/${n.slug}`} className={n.rezouHoje && !n.pronta ? botaoSecundario : botaoPrimario}>
+      <Link href={hrefNovena(n.slug, { rezar: !n.pronta && !n.rezouHoje })} className={n.rezouHoje && !n.pronta ? botaoSecundario : botaoPrimario}>
         {n.pronta ? 'Finalizar' : n.rezouHoje ? 'Ver novena' : 'Rezar o dia de hoje'}
       </Link>
     </div>

@@ -162,6 +162,8 @@ e cada santo tem ao menos uma conexão.
 
 ## Etapa 3: Rosário e Novenas como experiência
 
+- [x] 30/12/2026: novena rezada num painel próprio, um dia de cada vez, contando na sequência; textos dos dias no HTML; terço contado ao chegar ao fim. Falta: texto das leituras bíblicas (hoje só a referência), lembrete da novena em andamento, usar as intenções de `/intencoes` na novena e no terço.
+
 Branch sugerida: `feature/oracao-guiada`
 
 ### 3.1 Rosário
