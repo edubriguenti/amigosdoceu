@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2026-12-30: novena rezada um dia de cada vez, e terço que sempre conta
 
-- **PR:** #NUM
+- **PR:** #122
 - **Problema:** (1) Terminar o terço e sair por "Voltar ao Início" ou "Minha Jornada" não o registrava: só o botão "Finalizar" contava, e Minha Jornada mostrava "0 completos · Terço em andamento". (2) Para rezar um dia da novena no celular era preciso rolar cerca de 1.400 px, abrir o dia numa lista e depois marcar um círculo. (3) Rezar a novena não contava na sequência de oração, ao contrário do terço e das orações. (4) Os textos dos dias só existiam depois de iniciar a novena: não dava para ler antes, nem os buscadores os viam. (5) Marcar dias fora de ordem apontava o próximo dia errado; desmarcar um dia fazia o site dizer que a pessoa já tinha rezado hoje; duas abas abertas apagavam o progresso uma da outra. (6) "Resetar" apagava as estatísticas do rosário num toque, sem perguntar.
 - **Solução:** `components/novenas/RezarNovena.js`, um painel com a intenção da pessoa, leitura, meditação, oração do dia, Pai-Nosso, Ave-Maria e Glória, e "Amém" para marcar o dia. A página mostra primeiro o dia de hoje, e a home e Minha Jornada abrem direto na oração (`?rezar=1`). `components/novenas/DiasDaNovena.js` deixa os nove dias legíveis para todos e no HTML. Regras puras em `lib/novenasRegras.js`; `hooks/useNovena.js` virou estado único. O terço conta uma vez, ao chegar ao fim, e o relógio para ali.
 - **Benefício:** rezar a novena de hoje leva um toque a partir da home, e nada do que a pessoa rezou se perde.
