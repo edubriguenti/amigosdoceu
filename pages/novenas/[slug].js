@@ -1,12 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import { coletar } from '../../hooks/useAlbum';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Layout from '../../components/Layout';
 import SEO from '../../components/SEO';
 import NovenaTracker from '../../components/NovenaTracker';
+import DiasDaNovena from '../../components/novenas/DiasDaNovena';
+import RezarNovena from '../../components/novenas/RezarNovena';
 import ImagemSagrada from '../../components/ImagemSagrada';
 import { iconeDaCategoria } from '../../lib/iconesCategoria';
-import useNovena from '../../hooks/useNovena';
+import useNovena, {
+  iniciarNovena, marcarDiaCompleto, desmarcarDiaCompleto, atualizarIntencao, completarNovena, cancelarNovena,
+} from '../../hooks/useNovena';
+import { diaLocal } from '../../lib/datas';
+import { hrefNovena, situacao } from '../../lib/novenasRegras';
+import rosario from '../../data/rosario.json';
 import novenas from '../../data/novenas.json';
 import santos from '../../data/santos.json';
 import Link from 'next/link';
@@ -36,6 +44,10 @@ export async function getStaticProps({ params }) {
     props: {
       novena,
       santoRelacionado,
+      encerramento: ['paiNosso', 'aveMaria', 'gloria'].map((id) => ({
+        nome: rosario.oracoes[id].nome,
+        texto: rosario.oracoes[id].texto,
+      })),
       // o santo já aparece no card acima; aqui entram as demais conexões
       relacionadas: getRelacionadas('novena', novena.slug, { excluirTipos: ['santo'] }),
       figurinhaSanto: santoRelacionado ? resumoFigurinha('santo', santoRelacionado.slug) : null,
@@ -43,33 +55,50 @@ export async function getStaticProps({ params }) {
   };
 }
 
-export default function NovenaPage({ novena, santoRelacionado, relacionadas, figurinhaSanto }) {
-  const api = useNovena();
-  const {
-    iniciarNovena,
-    getNovenaEmProgresso,
-    cancelarNovena,
-    atualizarIntencao,
-    getHistoricoNovena,
-    isLoaded
-  } = api;
+export default function NovenaPage({ novena, santoRelacionado, relacionadas, figurinhaSanto, encerramento }) {
+  const router = useRouter();
+  const { getNovenaEmProgresso, getHistoricoNovena, isLoaded } = useNovena();
 
-  const [intencaoTexto, setIntencaoTexto] = useState('');
+  // null = ainda não editou nesta visita: vale a intenção salva
+  const [rascunho, setRascunho] = useState(null);
   const [concluidaAgora, setConcluidaAgora] = useState(false);
   const [figurinhaNova, setFigurinhaNova] = useState(false);
   const [intencaoSalva, setIntencaoSalva] = useState(false);
+  // { dia, proximo } fixos enquanto o painel está aberto (marcar o dia muda o "próximo")
+  const [rezando, setRezando] = useState(null);
+  const conclusao = useRef(null);
 
-  // Única fonte de estado: o mesmo hook alimenta a página e o tracker
   const novenaEmProgresso = isLoaded ? getNovenaEmProgresso(novena.slug) : null;
   const historico = isLoaded ? getHistoricoNovena(novena.slug) : [];
+  const estado = novenaEmProgresso ? situacao(novenaEmProgresso, diaLocal()) : null;
+  const intencaoTexto = rascunho ?? novenaEmProgresso?.intencao ?? '';
+
+  const abrirDia = (numero, diasCompletados = novenaEmProgresso?.diasCompletados || []) => {
+    setRezando({
+      dia: novena.dias.find((d) => d.dia === numero),
+      proximo: novena.dias.find((d) => d.dia !== numero && !diasCompletados.includes(d.dia)) || null,
+    });
+  };
+
+  // Link "Rezar o dia de hoje" (home e Minha Jornada): abre a oração e limpa a URL,
+  // para voltar ou recarregar não reabrir o painel.
+  const pedidoParaRezar = router.isReady && isLoaded && router.query.rezar === '1';
+  useEffect(() => {
+    if (!pedidoParaRezar) return;
+    if (estado && !estado.pronta && !estado.rezouHoje) abrirDia(estado.proximoDia);
+    router.replace(hrefNovena(novena.slug), undefined, { shallow: true, scroll: false });
+    // Só o pedido dispara; o resto é o estado do momento em que ele chega.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pedidoParaRezar]);
 
   useEffect(() => {
-    if (isLoaded) {
-      setIntencaoTexto(getNovenaEmProgresso(novena.slug)?.intencao || '');
-    }
-  }, [isLoaded, novena.slug]);
+    if (concluidaAgora) conclusao.current?.scrollIntoView({ block: 'center' });
+  }, [concluidaAgora]);
 
-  const handleFinalizada = () => {
+  const handleConcluir = () => {
+    completarNovena(novena.slug);
+    setRezando(null);
+    setRascunho(null);
     setConcluidaAgora(true);
     if (santoRelacionado) {
       setFigurinhaNova(coletar(`santo:${santoRelacionado.slug}`, 'novena').nova);
@@ -77,22 +106,22 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   };
 
   const handleIniciarNovena = () => {
-    iniciarNovena(novena);
-    if (intencaoTexto.trim()) {
-      atualizarIntencao(novena.slug, intencaoTexto.trim());
-    }
+    iniciarNovena(novena, intencaoTexto);
+    setRascunho(null);
     setConcluidaAgora(false);
+    abrirDia(1, []);
   };
 
   const handleCancelarNovena = () => {
     if (confirm('Tem certeza que deseja cancelar esta novena? Seu progresso será perdido.')) {
       cancelarNovena(novena.slug);
-      setIntencaoTexto('');
+      setRascunho(null);
     }
   };
 
   const handleSalvarIntencao = () => {
-    atualizarIntencao(novena.slug, intencaoTexto.trim());
+    atualizarIntencao(novena.slug, intencaoTexto);
+    setRascunho(null);
     setIntencaoSalva(true);
   };
 
@@ -128,7 +157,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
               className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8 mb-8"
             >
               {/* Imagem */}
-              {novena.imagem && (
+              {novena.imagem && !novenaEmProgresso && (
                 <div className="relative aspect-[4/3] mb-6 rounded-xl overflow-hidden bg-cosmic-surface-2 max-w-md mx-auto">
                   <ImagemSagrada
                     src={novena.imagem}
@@ -178,7 +207,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
               </div>
 
               {/* Tags */}
-              {novena.tags && novena.tags.length > 0 && (
+              {novena.tags && novena.tags.length > 0 && !novenaEmProgresso && (
                 <div className="flex flex-wrap justify-center gap-2">
                   {novena.tags.map((tag, idx) => (
                     <span
@@ -204,6 +233,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
             {/* Conclusão: aparece logo depois de finalizar */}
             {concluidaAgora && !novenaEmProgresso && (
               <motion.div
+                ref={conclusao}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="status"
@@ -243,10 +273,10 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                 className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 md:p-8 mb-8"
               >
                 <h2 className="text-2xl font-serif font-bold text-neutral-100 mb-4 text-center">
-                  Iniciar Novena
+                  Rezar esta novena
                 </h2>
                 <p className="text-neutral-300 mb-6 text-center">
-                  Inicie esta novena e acompanhe seu progresso ao longo dos {novena.duracao} dias.
+                  Um dia de cada vez: leitura, meditação e oração. O site guarda em que dia você está.
                 </p>
 
                 {/* Formulário de intenção */}
@@ -257,7 +287,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   <textarea
                     id="novena-intencao-inicio"
                     value={intencaoTexto}
-                    onChange={(e) => setIntencaoTexto(e.target.value)}
+                    onChange={(e) => setRascunho(e.target.value)}
                     placeholder="Escreva a intenção pela qual você está rezando esta novena..."
                     rows={3}
                     className="w-full px-4 py-2 resize-none border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
@@ -269,12 +299,20 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                     onClick={handleIniciarNovena}
                     className="min-h-11 px-8 py-3 rounded-full transition-colors font-medium text-lg bg-cosmic-gold text-[#1b1406] hover:bg-amber-300"
                   >
-                    Iniciar Novena
+                    Começar e rezar o 1º dia
                   </button>
                 </div>
               </motion.div>
             ) : (
               <>
+                <NovenaTracker
+                  novena={novena}
+                  progresso={novenaEmProgresso}
+                  situacao={estado}
+                  onRezar={(dia) => abrirDia(dia)}
+                  onConcluir={handleConcluir}
+                />
+
                 {/* Campo de intenção editável */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -282,14 +320,14 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="rounded-2xl border border-cosmic-border bg-cosmic-surface p-6 mb-8"
                 >
-                  <h3 className="text-xl font-serif font-bold text-neutral-100 mb-3">
+                  <h2 className="text-xl font-serif font-bold text-neutral-100 mb-3">
                     Sua Intenção
-                  </h3>
+                  </h2>
                   <textarea
                     aria-label="Sua intenção de oração"
                     value={intencaoTexto}
                     onChange={(e) => {
-                      setIntencaoTexto(e.target.value);
+                      setRascunho(e.target.value);
                       setIntencaoSalva(false);
                     }}
                     placeholder="Escreva sua intenção de oração..."
@@ -315,16 +353,16 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   </div>
                 </motion.div>
 
-                {/* Tracker de progresso */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  <NovenaTracker novena={novena} api={api} onFinalizar={handleFinalizada} />
-                </motion.div>
               </>
             )}
+
+            <DiasDaNovena
+              dias={novena.dias}
+              progresso={novenaEmProgresso && {
+                diasCompletados: novenaEmProgresso.diasCompletados,
+                onAlternar: (dia, rezado) => (rezado ? desmarcarDiaCompleto : marcarDiaCompleto)(novena.slug, dia),
+              }}
+            />
 
             {/* Santo relacionado */}
             {santoRelacionado && (
@@ -366,11 +404,27 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
       <EntidadesRelacionadas grupos={relacionadas} titulo="Relacionada a" />
       {figurinhaSanto && (
         <p className="max-w-4xl mx-auto px-4 mt-6 pb-4">
-          <Link href={figurinhaSanto.href} className="text-sm text-cosmic-blue-light hover:underline">
+          <Link href={figurinhaSanto.href} className="inline-flex items-center min-h-11 text-sm text-cosmic-blue-light hover:underline">
             🃏 Ver a figurinha de {santoRelacionado.nome} no Álbum Sagrado →
           </Link>
         </p>
       )}
+
+      <AnimatePresence>
+        {rezando && (
+          <RezarNovena
+            key="rezar-novena"
+            novena={novena}
+            dia={rezando.dia}
+            proximo={rezando.proximo}
+            intencao={novenaEmProgresso?.intencao}
+            encerramento={encerramento}
+            onAmem={(dia) => marcarDiaCompleto(novena.slug, dia)}
+            onConcluir={handleConcluir}
+            onClose={() => setRezando(null)}
+          />
+        )}
+      </AnimatePresence>
     </Layout>
   );
 }

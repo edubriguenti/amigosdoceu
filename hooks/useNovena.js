@@ -1,316 +1,95 @@
-import { useState, useEffect } from 'react';
-
-const STORAGE_KEY = 'amigos-do-ceu-novenas';
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { diaLocal } from '../lib/datas'
+import {
+  NOVENAS_VAZIO, normalizarNovenas, novenaEmProgresso,
+  iniciar, marcarDia, desmarcarDia, definirIntencao, concluir, cancelar, refOracaoNovena,
+} from '../lib/novenasRegras'
+import { registrarOracaoHoje } from './useOracoes'
 
 /**
- * Hook para gerenciar novenas em progresso e completadas
- * @returns {Object} Métodos e estado das novenas
+ * Novenas do usuário (regras em lib/novenasRegras.js).
+ *
+ * Mesmo padrão do useAlbum/useOracoes: o localStorage é a fonte da verdade, num estado único
+ * para todas as telas, e as mutações leem → decidem → gravam de forma síncrona. Assim, uma
+ * aba antiga não apaga o que foi rezado em outra.
  */
-export default function useNovena() {
-  const [novenas, setNovenas] = useState({
-    emProgresso: [],
-    completadas: []
-  });
-  const [isLoaded, setIsLoaded] = useState(false);
 
-  // Carregar novenas do localStorage
-  useEffect(() => {
-    const carregarNovenas = () => {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const data = JSON.parse(saved);
-          // Tolera formato antigo/corrompido
-          setNovenas({
-            emProgresso: Array.isArray(data?.emProgresso) ? data.emProgresso : [],
-            completadas: Array.isArray(data?.completadas) ? data.completadas : []
-          });
-        }
-      } catch (error) {
-        console.error('Erro ao carregar novenas:', error);
-      } finally {
-        setIsLoaded(true);
-      }
-    };
+const STORAGE_KEY = 'amigos-do-ceu-novenas'
 
-    carregarNovenas();
-  }, []);
+let cache = null
+const listeners = new Set()
 
-  // Salvar novenas no localStorage
-  useEffect(() => {
-    if (isLoaded) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(novenas));
-      } catch (error) {
-        console.error('Erro ao salvar novenas:', error);
-      }
+function lerDoStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return normalizarNovenas(raw ? JSON.parse(raw) : null)
+  } catch (e) {
+    console.error('Novenas: erro ao carregar:', e)
+    return normalizarNovenas(null)
+  }
+}
+
+function getEstado() {
+  if (typeof window === 'undefined') return NOVENAS_VAZIO
+  if (!cache) cache = lerDoStorage()
+  return cache
+}
+
+function mudar(fn) {
+  const atual = getEstado()
+  const novo = fn(atual)
+  if (novo === atual) return
+  cache = novo
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(novo))
+  } catch (e) {
+    console.error('Novenas: erro ao salvar:', e)
+  }
+  listeners.forEach((l) => l())
+}
+
+function subscribe(listener) {
+  listeners.add(listener)
+  const onStorage = (e) => {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      cache = lerDoStorage()
+      listeners.forEach((l) => l())
     }
-  }, [novenas, isLoaded]);
+  }
+  window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+  }
+}
 
-  /**
-   * Iniciar uma nova novena
-   * @param {Object} novena - Dados da novena
-   * @returns {Object} Novena iniciada
-   */
-  const iniciarNovena = (novena) => {
-    const novenaIniciada = {
-      id: novena.id,
-      slug: novena.slug,
-      nome: novena.nome,
-      imagem: novena.imagem,
-      duracao: novena.duracao,
-      dataInicio: new Date().toISOString(),
-      diaAtual: 1,
-      diasCompletados: [],
-      intencao: ''
-    };
+const getServerSnapshot = () => NOVENAS_VAZIO
+const agora = () => new Date().toISOString()
 
-    setNovenas(prev => ({
-      ...prev,
-      emProgresso: [...prev.emProgresso, novenaIniciada]
-    }));
+export const iniciarNovena = (novena, intencao = '') =>
+  mudar((e) => iniciar(e, novena, { agora: agora(), intencao }))
 
-    return novenaIniciada;
-  };
+/** Marca o dia da novena e conta como oração de hoje (sequência de Minha Jornada). */
+export function marcarDiaCompleto(slug, dia) {
+  mudar((e) => marcarDia(e, slug, dia, { hoje: diaLocal(), agora: agora() }))
+  registrarOracaoHoje(refOracaoNovena(slug))
+}
 
-  /**
-   * Verificar se uma novena está em progresso
-   * @param {string} slug - Slug da novena
-   * @returns {Object|null} Novena em progresso ou null
-   */
-  const getNovenaEmProgresso = (slug) => {
-    return novenas.emProgresso.find(n => n.slug === slug) || null;
-  };
+export const desmarcarDiaCompleto = (slug, dia) => mudar((e) => desmarcarDia(e, slug, dia))
+export const atualizarIntencao = (slug, intencao) => mudar((e) => definirIntencao(e, slug, intencao))
+export const completarNovena = (slug) => mudar((e) => concluir(e, slug, { agora: agora() }))
+export const cancelarNovena = (slug) => mudar((e) => cancelar(e, slug))
 
-  /**
-   * Marcar dia como completado
-   * @param {string} slug - Slug da novena
-   * @param {number} dia - Número do dia
-   */
-  const marcarDiaCompleto = (slug, dia) => {
-    setNovenas(prev => {
-      const novasEmProgresso = prev.emProgresso.map(novena => {
-        if (novena.slug === slug) {
-          const diasCompletados = [...novena.diasCompletados];
-          if (!diasCompletados.includes(dia)) {
-            diasCompletados.push(dia);
-          }
-
-          const novoDiaAtual = dia < novena.duracao ? dia + 1 : novena.duracao;
-
-          return {
-            ...novena,
-            diasCompletados: diasCompletados.sort((a, b) => a - b),
-            diaAtual: novoDiaAtual,
-            ultimaAtualizacao: new Date().toISOString()
-          };
-        }
-        return novena;
-      });
-
-      return {
-        ...prev,
-        emProgresso: novasEmProgresso
-      };
-    });
-  };
-
-  /**
-   * Desmarcar dia como completado
-   * @param {string} slug - Slug da novena
-   * @param {number} dia - Número do dia
-   */
-  const desmarcarDiaCompleto = (slug, dia) => {
-    setNovenas(prev => {
-      const novasEmProgresso = prev.emProgresso.map(novena => {
-        if (novena.slug === slug) {
-          const diasCompletados = novena.diasCompletados.filter(d => d !== dia);
-
-          return {
-            ...novena,
-            diasCompletados: diasCompletados.sort((a, b) => a - b),
-            ultimaAtualizacao: new Date().toISOString()
-          };
-        }
-        return novena;
-      });
-
-      return {
-        ...prev,
-        emProgresso: novasEmProgresso
-      };
-    });
-  };
-
-  /**
-   * Atualizar intenção da novena
-   * @param {string} slug - Slug da novena
-   * @param {string} intencao - Intenção da novena
-   */
-  const atualizarIntencao = (slug, intencao) => {
-    setNovenas(prev => {
-      const novasEmProgresso = prev.emProgresso.map(novena => {
-        if (novena.slug === slug) {
-          return {
-            ...novena,
-            intencao
-          };
-        }
-        return novena;
-      });
-
-      return {
-        ...prev,
-        emProgresso: novasEmProgresso
-      };
-    });
-  };
-
-  /**
-   * Completar novena (mover para completadas)
-   * @param {string} slug - Slug da novena
-   */
-  const completarNovena = (slug) => {
-    setNovenas(prev => {
-      const novena = prev.emProgresso.find(n => n.slug === slug);
-      if (!novena) return prev;
-
-      const novenaCompletada = {
-        ...novena,
-        dataCompletada: new Date().toISOString()
-      };
-
-      return {
-        emProgresso: prev.emProgresso.filter(n => n.slug !== slug),
-        completadas: [novenaCompletada, ...prev.completadas]
-      };
-    });
-  };
-
-  /**
-   * Cancelar/remover novena em progresso
-   * @param {string} slug - Slug da novena
-   */
-  const cancelarNovena = (slug) => {
-    setNovenas(prev => ({
-      ...prev,
-      emProgresso: prev.emProgresso.filter(n => n.slug !== slug)
-    }));
-  };
-
-  /**
-   * Remover novena das completadas
-   * @param {string} slug - Slug da novena
-   * @param {string} dataCompletada - Data de completamento para identificar
-   */
-  const removerNovenaConcluida = (slug, dataCompletada) => {
-    setNovenas(prev => ({
-      ...prev,
-      completadas: prev.completadas.filter(
-        n => !(n.slug === slug && n.dataCompletada === dataCompletada)
-      )
-    }));
-  };
-
-  /**
-   * Reiniciar uma novena completada
-   * @param {string} slug - Slug da novena
-   * @param {Object} novenaData - Dados completos da novena
-   */
-  const reiniciarNovena = (slug, novenaData) => {
-    cancelarNovena(slug); // Remove se já estiver em progresso
-    return iniciarNovena(novenaData);
-  };
-
-  /**
-   * Calcular progresso da novena
-   * @param {string} slug - Slug da novena
-   * @returns {Object} Progresso { percentual, diasCompletados, diasRestantes }
-   */
-  const getProgresso = (slug) => {
-    const novena = getNovenaEmProgresso(slug);
-    if (!novena) return null;
-
-    const diasCompletados = novena.diasCompletados.length;
-    const diasRestantes = novena.duracao - diasCompletados;
-    const percentual = Math.round((diasCompletados / novena.duracao) * 100);
-
-    return {
-      percentual,
-      diasCompletados,
-      diasRestantes,
-      diaAtual: novena.diaAtual
-    };
-  };
-
-  /**
-   * Verificar se um dia está completado
-   * @param {string} slug - Slug da novena
-   * @param {number} dia - Número do dia
-   * @returns {boolean}
-   */
-  const isDiaCompleto = (slug, dia) => {
-    const novena = getNovenaEmProgresso(slug);
-    return novena ? novena.diasCompletados.includes(dia) : false;
-  };
-
-  /**
-   * Verificar se novena está completamente finalizada
-   * @param {string} slug - Slug da novena
-   * @returns {boolean}
-   */
-  const isNovenaCompleta = (slug) => {
-    const novena = getNovenaEmProgresso(slug);
-    if (!novena) return false;
-    return novena.diasCompletados.length === novena.duracao;
-  };
-
-  /**
-   * Obter histórico de novenas completadas de uma novena específica
-   * @param {string} slug - Slug da novena
-   * @returns {Array} Lista de vezes que a novena foi completada
-   */
-  const getHistoricoNovena = (slug) => {
-    return novenas.completadas.filter(n => n.slug === slug);
-  };
-
-  /**
-   * Obter estatísticas gerais
-   * @returns {Object} Estatísticas
-   */
-  const getEstatisticas = () => {
-    const totalEmProgresso = novenas.emProgresso.length;
-    const totalCompletadas = novenas.completadas.length;
-
-    // Contar quantas vezes cada novena foi completada
-    const novenasCompletadasUnicas = {};
-    novenas.completadas.forEach(n => {
-      novenasCompletadasUnicas[n.slug] = (novenasCompletadasUnicas[n.slug] || 0) + 1;
-    });
-
-    return {
-      totalEmProgresso,
-      totalCompletadas,
-      novenasCompletadasUnicas
-    };
-  };
+export default function useNovena() {
+  const novenas = useSyncExternalStore(subscribe, getEstado, getServerSnapshot)
+  // `isLoaded` só vira true após a hidratação: use para evitar mismatch SSR/cliente.
+  const [isLoaded, setIsLoaded] = useState(false)
+  useEffect(() => setIsLoaded(true), [])
 
   return {
     novenas,
     isLoaded,
-    iniciarNovena,
-    getNovenaEmProgresso,
-    marcarDiaCompleto,
-    desmarcarDiaCompleto,
-    atualizarIntencao,
-    completarNovena,
-    cancelarNovena,
-    removerNovenaConcluida,
-    reiniciarNovena,
-    getProgresso,
-    isDiaCompleto,
-    isNovenaCompleta,
-    getHistoricoNovena,
-    getEstatisticas
-  };
+    getNovenaEmProgresso: (slug) => novenaEmProgresso(novenas, slug),
+    getHistoricoNovena: (slug) => novenas.completadas.filter((n) => n.slug === slug),
+  }
 }

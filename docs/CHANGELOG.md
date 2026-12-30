@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-30: novena rezada um dia de cada vez, e terço que sempre conta
+
+- **PR:** #NUM
+- **Problema:** (1) Terminar o terço e sair por "Voltar ao Início" ou "Minha Jornada" não o registrava: só o botão "Finalizar" contava, e Minha Jornada mostrava "0 completos · Terço em andamento". (2) Para rezar um dia da novena no celular era preciso rolar cerca de 1.400 px, abrir o dia numa lista e depois marcar um círculo. (3) Rezar a novena não contava na sequência de oração, ao contrário do terço e das orações. (4) Os textos dos dias só existiam depois de iniciar a novena: não dava para ler antes, nem os buscadores os viam. (5) Marcar dias fora de ordem apontava o próximo dia errado; desmarcar um dia fazia o site dizer que a pessoa já tinha rezado hoje; duas abas abertas apagavam o progresso uma da outra. (6) "Resetar" apagava as estatísticas do rosário num toque, sem perguntar.
+- **Solução:** `components/novenas/RezarNovena.js`, um painel com a intenção da pessoa, leitura, meditação, oração do dia, Pai-Nosso, Ave-Maria e Glória, e "Amém" para marcar o dia. A página mostra primeiro o dia de hoje, e a home e Minha Jornada abrem direto na oração (`?rezar=1`). `components/novenas/DiasDaNovena.js` deixa os nove dias legíveis para todos e no HTML. Regras puras em `lib/novenasRegras.js`; `hooks/useNovena.js` virou estado único. O terço conta uma vez, ao chegar ao fim, e o relógio para ali.
+- **Benefício:** rezar a novena de hoje leva um toque a partir da home, e nada do que a pessoa rezou se perde.
+- **Mudanças de comportamento:** começar a novena já abre o 1º dia; "Finalizar" do terço virou "Concluir" e "Voltar ao Início" saiu (faziam o mesmo caminho). Marcar um dia na lista também conta como oração de hoje. Novenas em andamento continuam de onde estavam.
+- **Testes:** `npm test` 148/148 (12 novos); `npm run lint` 0 erros (8 avisos preexistentes, eram 9); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px): novena inteira do começo à conclusão, Esc sem marcar, duas abas, novena no formato antigo parada há três dias, dados corrompidos, `?rezar=1`, terço do primeiro passo ao fim, saída por Minha Jornada, recarregar e retomar; alvos de 44px, sem rolagem horizontal e sem erros de página.
+- **Limitações:** a leitura bíblica aparece só como referência (o site não tem o texto). Terços perdidos antes desta correção não podem ser recuperados. Sem teste com leitor de tela.
+
 ## 2026-12-29: página do santo com ficha, relações legíveis e caminho para outros santos
 
 - **PR:** #121
