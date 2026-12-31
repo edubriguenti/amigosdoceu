@@ -2,7 +2,7 @@ import { memo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-function TrilhaCardImpl({ trilha, conexoesDescobertas = 0 }) {
+function TrilhaCardImpl({ trilha, conexoesDescobertas = 0, concluida = false }) {
   const pct = trilha.totalConexoes ? Math.round((conexoesDescobertas / trilha.totalConexoes) * 100) : 0
   return (
     <Link
@@ -22,9 +22,9 @@ function TrilhaCardImpl({ trilha, conexoesDescobertas = 0 }) {
       <div className="relative h-full flex flex-col justify-end p-4">
         <h3 className="font-serif text-base md:text-lg text-white mb-1 leading-tight">{trilha.nome}</h3>
         <p className="text-xs text-neutral-300 mb-3 line-clamp-2">{trilha.descricao}</p>
-        <div className="flex items-center justify-between text-xs text-neutral-400 mb-1">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs text-neutral-400 mb-1">
           <span>{conexoesDescobertas}/{trilha.totalConexoes} conexões</span>
-          <span>{pct}%</span>
+          {concluida ? <span className="font-semibold text-emerald-300">✓ Concluída</span> : <span>{pct}%</span>}
         </div>
         <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
           <div

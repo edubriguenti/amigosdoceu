@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import { useConexoes } from '../../contexts/ConexoesContext'
 import { useFavoritos } from '../../hooks/useFavoritos'
+import useLeitura from '../../hooks/useLeitura'
 import LinhaLuminosa from './LinhaLuminosa'
 import EmptyState from './EmptyState'
 
@@ -14,9 +15,11 @@ const LIMITE_BOLINHAS = 7
  * Símbolo central pulsa devagar; linha luminosa intensifica no hover.
  */
 export default function ConexaoEmDestaque() {
-  const { conexaoAtiva, conexoesFiltradas, proximaConexao, conexaoAnterior, setConexaoAtiva } = useConexoes()
+  const { conexaoAtiva, conexoesFiltradas, proximaConexao, conexaoAnterior, setConexaoAtiva, aoLerConexao, progresso } = useConexoes()
   const { toggleFavorito, isFavorito, loaded: favLoaded } = useFavoritos()
   const [hover, setHover] = useState(false)
+  // O tema fica logo abaixo dos dois textos: chegar a ele é ter passado pelos dois.
+  const fimDosTextosRef = useLeitura(progresso.loaded ? conexaoAtiva?.id : null, aoLerConexao)
 
   const favorito = favLoaded && conexaoAtiva ? isFavorito('conexoes', conexaoAtiva.slug) : false
 
@@ -110,7 +113,7 @@ export default function ConexaoEmDestaque() {
         </AnimatePresence>
 
         {/* Tema */}
-        <div className="flex justify-center mt-5">
+        <div ref={fimDosTextosRef} className="flex justify-center mt-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs md:text-sm bg-white/5 border border-cosmic-border rounded-full text-neutral-300">
             <span className="text-cosmic-blue-light">TEMA:</span>
             <span className="font-medium">{conexaoAtiva.tema}</span>

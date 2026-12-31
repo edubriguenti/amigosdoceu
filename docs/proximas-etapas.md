@@ -206,6 +206,8 @@ Branch sugerida: `improve/navegacao-mobile`
 
 ## Etapa 5: descoberta (depois)
 
+- [x] 31/12/2026: trilhas das Conexões se concluem, contam a leitura na própria página e apontam a próxima; dia do desafio e da sequência no fuso da pessoa. Falta: ligar o desafio à conexão correspondente (só 7 dos 20 têm uma com o mesmo versículo) e mais conexões por trilha.
+
 - [x] Busca global em `/busca` (2026-10-21). Próximo: busca no texto das orações e tolerância a erros de digitação.
 - [x] Campo de busca na home (2026-11-13), que não tem header e não levava à `/busca`; `SearchAction` do JSON-LD agora aponta para `/busca?q=` (antes `/santos?q=`, que ignora o parâmetro). Resta: `/busca` depende de JavaScript para mostrar resultados.
 - [x] Peregrinações na busca (2026-11-12): rotas, etapas (pelas cidades) e paradas sem página, com link direto para a etapa.

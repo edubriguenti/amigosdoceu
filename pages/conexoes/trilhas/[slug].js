@@ -1,7 +1,12 @@
+import { useCallback, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import SEO from '../../../components/SEO'
-import { getTrilhas, getConexoesByTrilha, getTrilhaById } from '../../../lib/conexoesData'
+import DescobertaToast from '../../../components/conexoes/DescobertaToast'
+import useLeitura from '../../../hooks/useLeitura'
+import { useProgresso } from '../../../hooks/useProgresso'
+import { getTrilhas, getConexoesByTrilha, getTrilhaById, mapaDeTrilhas } from '../../../lib/conexoesData'
+import { contarLidas, trilhaParaContinuar } from '../../../lib/conexoesProgresso'
 
 export async function getStaticPaths() {
   return {
@@ -14,10 +19,33 @@ export async function getStaticProps({ params }) {
   const trilha = getTrilhaById(params.slug)
   if (!trilha) return { notFound: true }
   const conexoes = getConexoesByTrilha(trilha.id)
-  return { props: { trilha, conexoes } }
+  return { props: { trilha, conexoes, trilhas: mapaDeTrilhas() } }
 }
 
-export default function TrilhaPage({ trilha, conexoes }) {
+/** Fim do texto de uma conexão: parar aqui (ver useLeitura) conta como leitura. */
+function FimDaLeitura({ id, lida, aoLer }) {
+  const ref = useLeitura(id, aoLer)
+  return (
+    <p ref={ref} className={`min-h-[20px] text-sm font-medium ${lida ? 'text-emerald-300' : 'text-neutral-400'}`}>
+      {lida && '✓ Lida'}
+    </p>
+  )
+}
+
+export default function TrilhaPage({ trilha, conexoes, trilhas }) {
+  const { loaded, conexoesDescobertas, registrarLeitura } = useProgresso(trilhas)
+  const [descoberta, setDescoberta] = useState(null)
+  const fecharAviso = useCallback(() => setDescoberta(null), [])
+
+  const lidas = contarLidas(trilhas.find((t) => t.id === trilha.id), conexoesDescobertas)
+  const terminou = lidas === conexoes.length
+  const outra = trilhaParaContinuar(trilhas.filter((t) => t.id !== trilha.id), conexoesDescobertas)
+
+  function aoLer(id) {
+    const { nova, trilha: concluida, xpGanho } = registrarLeitura(id)
+    if (nova) setDescoberta({ conexao: conexoes.find((c) => c.id === id), trilha: concluida, xpGanho })
+  }
+
   const url = `https://amigosdoceu.vercel.app/conexoes/trilhas/${trilha.id}`
 
   const structuredData = {
@@ -47,14 +75,14 @@ export default function TrilhaPage({ trilha, conexoes }) {
       <div className="min-h-screen bg-cosmic-bg text-neutral-100">
         {/* Header próprio (sem MinimalHeader externo, mantemos o tema cosmic da página /conexoes) */}
         <header className="border-b border-cosmic-border bg-cosmic-surface/40 backdrop-blur-md sticky top-0 z-30">
-          <div className="max-w-5xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
-            <Link href="/conexoes" className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors">
+          <div className="max-w-5xl mx-auto px-4 md:px-8 py-1 flex items-center justify-between">
+            <Link href="/conexoes" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
               Voltar para Conexões
             </Link>
-            <Link href="/" className="text-sm text-neutral-400 hover:text-white transition-colors">
+            <Link href="/" className="inline-flex min-h-[44px] items-center text-sm text-neutral-400 hover:text-white transition-colors">
               Amigos do Céu
             </Link>
           </div>
@@ -64,9 +92,28 @@ export default function TrilhaPage({ trilha, conexoes }) {
           <p className="text-xs tracking-[0.25em] font-semibold text-cosmic-gold uppercase mb-3">Trilha temática</p>
           <h1 className="font-serif text-3xl md:text-5xl text-white mb-3">{trilha.nome}</h1>
           <p className="text-neutral-300 text-base md:text-lg max-w-2xl">{trilha.descricao}</p>
-          <p className="text-sm text-neutral-500 mt-4">
-            {conexoes.length} {conexoes.length === 1 ? 'conexão disponível' : 'conexões disponíveis'}
-          </p>
+          <div className="mt-5 max-w-sm">
+            <p className="text-sm text-neutral-300">
+              {!loaded || lidas === 0
+                ? `${conexoes.length} conexões para ler`
+                : terminou
+                ? '✓ Trilha concluída'
+                : `${lidas} de ${conexoes.length} conexões lidas`}
+            </p>
+            <div
+              className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"
+              role="progressbar"
+              aria-label={`Progresso na trilha ${trilha.nome}`}
+              aria-valuemin={0}
+              aria-valuemax={conexoes.length}
+              aria-valuenow={lidas}
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-[width] duration-500"
+                style={{ width: `${(lidas / conexoes.length) * 100}%` }}
+              />
+            </div>
+          </div>
         </section>
 
         <section className="max-w-5xl mx-auto px-4 md:px-8 pb-16 space-y-6">
@@ -85,7 +132,7 @@ export default function TrilhaPage({ trilha, conexoes }) {
                 </div>
                 <Link
                   href={`/conexoes?ref=${c.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-cosmic-blue/10 hover:bg-cosmic-blue/20 border border-cosmic-blue/40 rounded-lg text-sm text-cosmic-blue-light transition-colors"
+                  className="inline-flex items-center min-h-[44px] gap-2 px-4 py-2 bg-cosmic-blue/10 hover:bg-cosmic-blue/20 border border-cosmic-blue/40 rounded-lg text-sm text-cosmic-blue-light transition-colors"
                 >
                   Explorar
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -120,13 +167,22 @@ export default function TrilhaPage({ trilha, conexoes }) {
                     <p className="text-sm text-neutral-200 leading-relaxed">{c.tradicaoCatolica}</p>
                   </div>
                 )}
+                <FimDaLeitura id={loaded ? c.id : null} lida={conexoesDescobertas.includes(c.id)} aoLer={aoLer} />
               </div>
             </motion.article>
           ))}
         </section>
 
         <div className="border-t border-cosmic-border bg-cosmic-surface/40">
-          <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 text-center">
+          <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 flex flex-wrap items-center justify-center gap-3 text-center">
+            {loaded && terminou && outra && (
+              <Link
+                href={`/conexoes/trilhas/${outra.id}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cosmic-gold px-5 py-3 text-sm font-medium text-[#1b1406] transition-colors hover:bg-amber-300"
+              >
+                Próxima trilha: {outra.nome} →
+              </Link>
+            )}
             <Link
               href="/conexoes"
               className="inline-flex items-center gap-2 px-5 py-3 bg-cosmic-blue/15 hover:bg-cosmic-blue/25 border border-cosmic-blue/40 rounded-lg text-sm text-cosmic-blue-light transition-colors"
@@ -138,6 +194,7 @@ export default function TrilhaPage({ trilha, conexoes }) {
             </Link>
           </div>
         </div>
+        <DescobertaToast descoberta={descoberta} onFechar={fecharAviso} />
       </div>
     </>
   )

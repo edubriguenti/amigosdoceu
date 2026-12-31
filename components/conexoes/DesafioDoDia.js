@@ -1,46 +1,48 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useConexoes } from '../../contexts/ConexoesContext'
+import { registrarDesafio } from '../../hooks/useProgresso'
+import { XP_DESAFIO } from '../../lib/conexoesProgresso'
 import { getDesafioDoDia } from '../../lib/conexoesData'
 
 export default function DesafioDoDia() {
   const { progresso } = useConexoes()
   const [desafio, setDesafio] = useState(null)
-  const [escolhida, setEscolhida] = useState(null)
-  const [confirmada, setConfirmada] = useState(false)
+  const [selecao, setSelecao] = useState(null)
   const [shakeId, setShakeId] = useState(null)
 
+  // Só depois do mount (o relógio não pode ser lido no HTML estático). Quem deixa a aba aberta
+  // de um dia para o outro recebe o desafio novo ao voltar.
   useEffect(() => {
-    setDesafio(getDesafioDoDia())
+    const atualizar = () => {
+      if (document.visibilityState !== 'visible') return
+      const doDia = getDesafioDoDia()
+      setDesafio((atual) => (atual?.data === doDia.data ? atual : doDia))
+    }
+    atualizar()
+    document.addEventListener('visibilitychange', atualizar)
+    return () => document.removeEventListener('visibilitychange', atualizar)
   }, [])
 
-  // Se já respondeu hoje, mostra estado anterior
-  useEffect(() => {
-    if (!progresso.loaded || !desafio) return
-    if (progresso.desafioRespondidoHoje?.id === desafio.id) {
-      const correta = desafio.alternativas.find((a) => a.correta)
-      const acertou = progresso.desafioRespondidoHoje.acertou
-      setEscolhida(acertou ? correta?.id : null)
-      setConfirmada(true)
-    }
-  }, [progresso.loaded, progresso.desafioRespondidoHoje, desafio])
+  useEffect(() => setSelecao(null), [desafio?.data])
 
-  if (!desafio) {
+  if (!desafio || !progresso.loaded) {
     return <div className="bg-cosmic-surface/70 border border-cosmic-border rounded-2xl p-5 h-64 animate-pulse" />
   }
 
   const correta = desafio.alternativas.find((a) => a.correta)
-  const jaRespondidoHoje = progresso.desafioRespondidoHoje?.id === desafio.id
+  const resposta = progresso.desafiosRespondidos[desafio.data] || null
+  const confirmada = Boolean(resposta)
+  // Respostas antigas não guardavam a alternativa escolhida: nelas só o acerto é conhecido.
+  const escolhida = resposta ? resposta.escolha || (resposta.acertou ? correta.id : null) : selecao
 
   function confirmar() {
-    if (!escolhida || confirmada || jaRespondidoHoje) return
-    const acertou = escolhida === correta?.id
-    if (!acertou) {
+    if (!escolhida || confirmada) return
+    if (escolhida !== correta.id) {
       setShakeId(escolhida)
       setTimeout(() => setShakeId(null), 500)
     }
-    setConfirmada(true)
-    progresso.registrarDesafio(desafio.id, acertou)
+    registrarDesafio(desafio, escolhida)
   }
 
   return (
@@ -71,7 +73,7 @@ export default function DesafioDoDia() {
               role="radio"
               aria-checked={selecionada}
               disabled={confirmada}
-              onClick={() => !confirmada && setEscolhida(alt.id)}
+              onClick={() => setSelecao(alt.id)}
               animate={shakeId === alt.id ? { x: [0, -4, 4, -4, 4, 0] } : {}}
               transition={{ duration: 0.4 }}
               className={`w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-blue-light ${
@@ -104,15 +106,18 @@ export default function DesafioDoDia() {
 
       <AnimatePresence>
         {confirmada && (
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             role="status"
             aria-live="polite"
             className="text-xs text-neutral-400 leading-relaxed mb-4"
           >
-            {desafio.explicacao}
-          </motion.p>
+            <p className={`mb-1 text-sm font-semibold ${resposta.acertou ? 'text-emerald-300' : 'text-amber-200'}`}>
+              {resposta.acertou ? `Você acertou! +${XP_DESAFIO} XP` : `Não foi desta vez. A resposta é ${correta.texto}.`}
+            </p>
+            <p>{desafio.explicacao}</p>
+          </motion.div>
         )}
       </AnimatePresence>
 
@@ -126,7 +131,7 @@ export default function DesafioDoDia() {
           Confirmar resposta
         </button>
       ) : (
-        <p className="text-center text-xs text-neutral-500">
+        <p className="text-center text-xs text-neutral-400">
           Volte amanhã para o próximo desafio.
         </p>
       )}
