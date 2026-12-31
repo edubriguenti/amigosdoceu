@@ -213,15 +213,19 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 **`lib/jornada.js`** - Pure, React-free readers of other features' localStorage for Minha Jornada (rosário, intenções, Vida de Cristo progress, peregrinações). Each one tolerates missing/corrupt data and returns defaults.
 
+**`lib/conexoesProgresso.js`** - Pure rules of the Conexões progress: `lerConexao`, `concluirTrilhas` (idempotent, also retroactive), `responderDesafio` (first answer of the day counts, stores `escolha`), `sequenciaAtual` (0 after an empty day; tolerates old UTC dates), `proximaALer`, `trilhaParaContinuar`, `escolherDesafio(desafios, iso)`. Days are always the user's civil day (`diaLocal()`), never `toISOString()` (UTC turns at 21h in Brazil). Tested in `tests/conexoesProgresso.test.mjs`.
+
 **`lib/conexoesData.js`** - Aggregation layer for `data/conexoes/`:
 - `getEventos()`, `getTrilhas()`, `getAllConexoes()`
 - `getConexaoBySlug(slug)`, `getConexoesByEvento(id)`, `getConexoesByTrilha(id)`
-- `getDesafioDoDia(date)` — picks daily challenge via deterministic full-date hash (stable per day, not just `getDate() % len`)
+- `mapaDeTrilhas()` — `[{ id, nome, conexoes: [id] }]` for the progress rules
+- `getDesafioDoDia(iso = diaLocal())` — picks daily challenge via deterministic full-date hash (stable per day)
 
 ### Hooks (`hooks/`)
 
 - `useFavoritos.js` — Favorites (`santos`, `igrejas`, `aparicoes`, `oracoes`, `conexoes`; ids in `TIPOS_FAVORITOS`) and personal lists; keys `amigosdoceu_favoritos` / `amigosdoceu_listas`. **One shared store** (same sync-localStorage pattern as `useAlbum`): never keep a per-component copy, a gallery mounts dozens of buttons. Rules are pure in `lib/favoritosRegras.js` (normalize, toggle, lists, `mesclar` for undo/restore, `lerCopia`), tested in `tests/favoritosRegras.test.mjs`. Only `{ slug, nome, addedAt }` is stored; `/favoritos` resolves name/image from the current data. `<FavoritoButton>` needs a valid `tipo` (tested).
-- `useProgresso.js` — Conexões progress (XP, level, title-by-tier, daily streak, discovered connections, completed trails, daily challenges). Storage key: `amigos-do-ceu:progresso-conexoes`. XP rules: +10 first-view, +25 correct quiz, +50 trail completion. Streak increments only when previous activity was yesterday.
+- `useProgresso.js` — Conexões progress (XP, level, streak, connections read, completed trails, daily challenges); rules in `lib/conexoesProgresso.js`. Storage key: `amigos-do-ceu:progresso-conexoes`. One shared store, same sync-localStorage pattern as `useAlbum`. `useProgresso(trilhas)` needs `mapaDeTrilhas()` as a **stable reference** (module constant or page prop): it completes trails already fully read. XP: +10 per connection, +25 correct quiz, +50 per completed trail.
+- `useLeitura.js` — `ref` for the end of a text; calls back once it stays on screen for 3 s. It is the only thing that makes a connection count as read (`/conexoes` and `/conexoes/trilhas/[slug]`): opening the page or navigating to a connection doesn't.
 - `useTTS.js` — Web Speech API wrapper: `{ isSupported, isSpeaking, speak(text), stop() }`. Cancels previous utterance and on unmount. UI must hide controls when `!isSupported`.
 - `useOracoes.js` — Prayed prayers (`amigos-do-ceu:oracoes`, `{ dias: { 'YYYY-MM-DD': [ref] } }`, refs `oracao:<slug>` / `santo:<slug>` / `rosario:<misterio>` / `novena:<slug>`). `registrarOracaoHoje(ref)` always uses `diaLocal()` (no retroactive dates); `oracaoRegistradaHoje(ref)` is a sync getter. Same sync-localStorage pattern as `useAlbum`. `components/BotaoRezei.js` ("🙏 Rezei") only records progress — it never gives stickers.
 - `useNovena.js` — Novenas in progress and completed (`amigos-do-ceu-novenas`, rules in `lib/novenasRegras.js`). One shared store, same sync-localStorage pattern as `useAlbum`; mutations are module exports (`iniciarNovena`, `marcarDiaCompleto`…). `marcarDiaCompleto` also registers `novena:<slug>` as a prayer of the day.
@@ -232,7 +236,7 @@ All detail pages use Next.js dynamic routes with the `[slug]` pattern.
 
 ### Contexts (`contexts/`)
 
-- `ConexoesContext.js` — Lightweight provider for the `/conexoes` page. Wraps `useProgresso` + `useTTS`, manages `eventoAtivo`/`conexaoAtiva`/`descobertaRecente`, handles deep-linking via `?ref=<slug>` (read on mount, written via `router.replace shallow` on selection), triggers the "Conexão descoberta" toast on first view of a connection. Components consume via `useConexoes()`.
+- `ConexoesContext.js` — Lightweight provider for the `/conexoes` page. Wraps `useProgresso` + `useTTS`, manages `eventoAtivo`/`conexaoAtiva`/`descobertaRecente`, handles deep-linking via `?ref=<slug>` (read on mount, written via `router.replace shallow` on selection), opens on the first unread connection when there is no `?ref`, triggers the "Conexão descoberta" / "Trilha concluída" toast when a connection is read. Components consume via `useConexoes()`.
 
 ### Styling System
 

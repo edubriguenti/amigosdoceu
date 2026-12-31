@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2026-12-31: Conexões da Bíblia com progresso que confere, e trilhas que se concluem
+
+- **PR:** #123
+- **Problema:** (1) nenhuma trilha podia ser concluída: o bônus de 50 XP nunca foi programado, e quem lia as 28 conexões continuava com "0 trilhas concluídas". (2) Ler a página de uma trilha não contava nada. (3) O dia virava às 21h no Brasil (data em UTC): o desafio trocava no meio da noite e a sequência somava um dia a mais. (4) A sequência antiga continuava aparecendo depois de semanas sem uso. (5) Abrir `/conexoes` já dava a primeira conexão como descoberta, e a página abria sempre na mesma. (6) Errar o desafio não dizia "errou", e ao recarregar sumia a alternativa marcada. (7) Duas abas abertas apagavam o progresso uma da outra.
+- **Solução:** regras puras em `lib/conexoesProgresso.js` e estado único em `hooks/useProgresso.js`, no dia civil da pessoa. `hooks/useLeitura.js` conta uma conexão quando o fim do texto fica três segundos na tela, em `/conexoes` e nas trilhas. A página da trilha mostra o progresso, "✓ Lida" em cada conexão e, no fim, a próxima trilha. `/conexoes` abre na primeira conexão ainda não lida; Minha Jornada leva direto à trilha em andamento.
+- **Benefício:** a trilha tem começo, meio e fim, e os números mostrados correspondem ao que a pessoa leu.
+- **Mudanças de comportamento:** passar depressa pelas conexões não dá mais XP. Quem já tinha lido uma trilha inteira recebe a conclusão e os 50 XP na próxima visita. O que já foi descoberto continua valendo.
+- **Testes:** `npm test` 156/156 (8 novos); `npm run lint` 0 erros (8 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, 390px e 1280px, fuso de São Paulo): 20h30 e 21h30 do mesmo dia, virada com a aba aberta, errar, recarregar e acertar, trilha do começo ao fim, rolagem rápida, duas abas, `?ref=`, dados antigos e corrompidos, sem rolagem horizontal e sem erros de página.
+- **Limitações:** "lida" é uma estimativa pelo tempo na tela. Quem respondeu ao desafio depois das 21h na véspera da atualização pode encontrar o do dia seguinte já respondido. Sem leitor de tela.
+
 ## 2026-12-30: novena rezada um dia de cada vez, e terço que sempre conta
 
 - **PR:** #122

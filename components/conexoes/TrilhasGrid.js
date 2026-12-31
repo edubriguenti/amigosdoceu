@@ -1,20 +1,17 @@
 import { useMemo } from 'react'
 import { useConexoes } from '../../contexts/ConexoesContext'
-import { getTrilhas, getConexoesByTrilha } from '../../lib/conexoesData'
+import { getTrilhas, mapaDeTrilhas } from '../../lib/conexoesData'
+import { contarLidas } from '../../lib/conexoesProgresso'
 import TrilhaCard from './TrilhaCard'
 
 const trilhas = getTrilhas()
+const mapa = mapaDeTrilhas()
 
 export default function TrilhasGrid() {
   const { progresso } = useConexoes()
 
   const descobertasPorTrilha = useMemo(() => {
-    const set = new Set(progresso.conexoesDescobertas)
-    const acc = {}
-    for (const t of trilhas) {
-      acc[t.id] = getConexoesByTrilha(t.id).filter((c) => set.has(c.id)).length
-    }
-    return acc
+    return Object.fromEntries(mapa.map((t) => [t.id, contarLidas(t, progresso.conexoesDescobertas)]))
   }, [progresso.conexoesDescobertas])
 
   return (
@@ -29,6 +26,7 @@ export default function TrilhasGrid() {
             key={t.id}
             trilha={t}
             conexoesDescobertas={descobertasPorTrilha[t.id] || 0}
+            concluida={progresso.trilhasConcluidas.includes(t.id)}
           />
         ))}
       </div>

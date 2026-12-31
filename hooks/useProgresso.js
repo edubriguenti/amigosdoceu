@@ -1,160 +1,102 @@
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { diaLocal } from '../lib/datas'
+import {
+  PROGRESSO_VAZIO, XP_POR_NIVEL, concluirTrilhas, lerConexao, nivelDe, normalizarProgresso,
+  responderDesafio, sequenciaAtual,
+} from '../lib/conexoesProgresso'
+
+/**
+ * Progresso em Conexões da Bíblia (regras em lib/conexoesProgresso.js).
+ *
+ * Mesmo padrão do useAlbum/useOracoes: o localStorage é a fonte da verdade, num estado único
+ * para todas as telas, e as mutações leem → decidem → gravam de forma síncrona.
+ */
 
 const STORAGE_KEY = 'amigos-do-ceu:progresso-conexoes'
 
-const XP_POR_NIVEL = 200
+let cache = null
+const listeners = new Set()
 
-const TITULOS = [
-  { min: 1, max: 3, nome: 'Peregrino' },
-  { min: 4, max: 7, nome: 'Buscador da Verdade' },
-  { min: 8, max: 12, nome: 'Discípulo' },
-  { min: 13, max: Infinity, nome: 'Guardião das Promessas' },
-]
-
-const ESTADO_INICIAL = {
-  xp: 0,
-  conexoesDescobertas: [],
-  trilhasConcluidas: [],
-  desafiosRespondidos: {},
-  ultimaAtividade: null,
-  streak: 0,
-}
-
-/** Garante tipos válidos mesmo com localStorage antigo ou corrompido. */
-function normalizar(bruto) {
-  const e = bruto && typeof bruto === 'object' && !Array.isArray(bruto) ? bruto : {}
-  const num = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : 0)
-  const lista = (v) => (Array.isArray(v) ? v : [])
-  return {
-    xp: num(e.xp),
-    conexoesDescobertas: lista(e.conexoesDescobertas),
-    trilhasConcluidas: lista(e.trilhasConcluidas),
-    desafiosRespondidos: e.desafiosRespondidos && typeof e.desafiosRespondidos === 'object' ? e.desafiosRespondidos : {},
-    ultimaAtividade: typeof e.ultimaAtividade === 'string' ? e.ultimaAtividade : null,
-    streak: num(e.streak),
+function lerDoStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return normalizarProgresso(raw ? JSON.parse(raw) : null)
+  } catch (e) {
+    console.error('Conexões: erro ao carregar:', e)
+    return normalizarProgresso(null)
   }
 }
 
-function tituloPorNivel(nivel) {
-  const faixa = TITULOS.find((t) => nivel >= t.min && nivel <= t.max)
-  return faixa ? faixa.nome : 'Peregrino'
+function getEstado() {
+  if (typeof window === 'undefined') return PROGRESSO_VAZIO
+  if (!cache) cache = lerDoStorage()
+  return cache
 }
 
-function ymd(date) {
-  return date.toISOString().slice(0, 10)
+function setEstado(novo) {
+  if (novo === getEstado()) return
+  cache = novo
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(novo))
+  } catch (e) {
+    console.error('Conexões: erro ao salvar:', e)
+  }
+  listeners.forEach((l) => l())
 }
 
-function diferencaDias(de, para) {
-  const a = new Date(de + 'T00:00:00')
-  const b = new Date(para + 'T00:00:00')
-  return Math.round((b - a) / 86400000)
+function subscribe(listener) {
+  listeners.add(listener)
+  const onStorage = (e) => {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      cache = lerDoStorage()
+      listeners.forEach((l) => l())
+    }
+  }
+  window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+  }
 }
 
-export function useProgresso() {
-  const [estado, setEstado] = useState(ESTADO_INICIAL)
+const getServerSnapshot = () => PROGRESSO_VAZIO
+
+/** Registra a resposta do desafio mostrado (`desafio.data` é o dia dele). */
+export function registrarDesafio(desafio, escolha) {
+  const acertou = desafio.alternativas.some((a) => a.correta && a.id === escolha)
+  setEstado(responderDesafio(getEstado(), { dia: desafio.data, hoje: diaLocal(), id: desafio.id, escolha, acertou }))
+}
+
+/** @param {{ id: string, nome: string, conexoes: string[] }[]} trilhas referência estável (props ou constante de módulo) */
+export function useProgresso(trilhas) {
+  const estado = useSyncExternalStore(subscribe, getEstado, getServerSnapshot)
+  // `loaded` só vira true após a hidratação: use para evitar mismatch SSR/cliente.
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) setEstado(normalizar(JSON.parse(raw)))
-    } catch (e) {
-      console.error('Erro ao carregar progresso:', e)
-    }
+    setEstado(concluirTrilhas(getEstado(), trilhas).estado)
     setLoaded(true)
-  }, [])
+  }, [trilhas])
 
-  useEffect(() => {
-    if (!loaded || typeof window === 'undefined') return
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado))
-    } catch (e) {
-      console.error('Erro ao salvar progresso:', e)
-    }
-  }, [estado, loaded])
-
-  const tocarAtividade = useCallback((prev) => {
-    const hoje = ymd(new Date())
-    if (prev.ultimaAtividade === hoje) return prev
-    let streak = prev.streak
-    if (prev.ultimaAtividade && diferencaDias(prev.ultimaAtividade, hoje) === 1) {
-      streak += 1
-    } else {
-      streak = 1
-    }
-    return { ...prev, ultimaAtividade: hoje, streak }
-  }, [])
-
-  const registrarVisualizacao = useCallback(
+  /** Registra a leitura e devolve `{ nova, trilha, xpGanho }`. */
+  const registrarLeitura = useCallback(
     (conexaoId) => {
-      let resultado = { jaDescoberta: true, xpGanho: 0 }
-      setEstado((prev) => {
-        if (prev.conexoesDescobertas.includes(conexaoId)) {
-          return tocarAtividade(prev)
-        }
-        resultado = { jaDescoberta: false, xpGanho: 10 }
-        const next = tocarAtividade({
-          ...prev,
-          xp: prev.xp + 10,
-          conexoesDescobertas: [...prev.conexoesDescobertas, conexaoId],
-        })
-        return next
-      })
+      const { estado: novo, ...resultado } = lerConexao(getEstado(), conexaoId, { hoje: diaLocal(), trilhas })
+      setEstado(novo)
       return resultado
     },
-    [tocarAtividade]
+    [trilhas]
   )
-
-  const registrarDesafio = useCallback(
-    (desafioId, acertou) => {
-      const hoje = ymd(new Date())
-      let xpGanho = 0
-      setEstado((prev) => {
-        if (prev.desafiosRespondidos[hoje]) return prev
-        if (acertou) xpGanho = 25
-        return tocarAtividade({
-          ...prev,
-          xp: prev.xp + xpGanho,
-          desafiosRespondidos: {
-            ...prev.desafiosRespondidos,
-            [hoje]: { id: desafioId, acertou },
-          },
-        })
-      })
-      return { xpGanho }
-    },
-    [tocarAtividade]
-  )
-
-  const desafioRespondidoHoje = useMemo(() => {
-    const hoje = ymd(new Date())
-    return estado.desafiosRespondidos[hoje] || null
-  }, [estado.desafiosRespondidos])
-
-  const nivel = Math.floor(estado.xp / XP_POR_NIVEL) + 1
-  const xpAtualNoNivel = estado.xp % XP_POR_NIVEL
-  const xpProximoNivel = XP_POR_NIVEL
-  const titulo = tituloPorNivel(nivel)
-
-  const resetar = useCallback(() => {
-    setEstado(ESTADO_INICIAL)
-  }, [])
 
   return {
     loaded,
     xp: estado.xp,
-    nivel,
-    xpAtualNoNivel,
-    xpProximoNivel,
-    titulo,
-    streak: estado.streak,
+    ...nivelDe(estado.xp),
+    xpProximoNivel: XP_POR_NIVEL,
+    streak: loaded ? sequenciaAtual(estado, diaLocal()) : 0,
     conexoesDescobertas: estado.conexoesDescobertas,
     trilhasConcluidas: estado.trilhasConcluidas,
     desafiosRespondidos: estado.desafiosRespondidos,
-    desafioRespondidoHoje,
-    registrarVisualizacao,
-    registrarDesafio,
-    resetar,
+    registrarLeitura,
   }
 }

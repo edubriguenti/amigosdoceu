@@ -12,7 +12,8 @@ import { useOracoes } from '../hooks/useOracoes'
 import { usePeregrinacoes } from '../hooks/usePeregrinacoes'
 import useDiaAtual from '../hooks/useDiaAtual'
 import { getPaginas } from '../lib/albumData'
-import { getTrilhas } from '../lib/conexoesData'
+import { mapaDeTrilhas } from '../lib/conexoesData'
+import { trilhaParaContinuar } from '../lib/conexoesProgresso'
 import { getRotas } from '../lib/peregrinacoesData'
 import { janelaDeDias, REVALIDATE_HOJE } from '../lib/hoje'
 import { getIntencoesResumo, getPeregrinacoesResumo, getProgressoCristo, getRosarioStats, INTENCOES_PADRAO, ROSARIO_PADRAO } from '../lib/jornada'
@@ -26,7 +27,7 @@ export async function getStaticProps() {
       ...janelaDeDias(),
       paginas: getPaginas().map((p) => ({ slug: p.slug, titulo: p.titulo, icone: p.icone || null, ids: [...p.figurinhaIds] })),
       eventos: vidaCristo.map((e) => ({ slug: e.slug, titulo: e.title })),
-      totalTrilhas: getTrilhas().length,
+      trilhas: mapaDeTrilhas(),
       rotas: getRotas().map((r) => ({ slug: r.slug, nome: r.nome, etapas: r.etapas.map((e) => ({ numero: e.numero, origem: e.origem, destino: e.destino })) })),
     },
   }
@@ -224,8 +225,9 @@ function CartaoNovenas({ novenas }) {
   )
 }
 
-function CartaoConexoes({ progresso, totalTrilhas }) {
+function CartaoConexoes({ progresso, trilhas }) {
   const comecou = progresso.xp > 0
+  const trilha = comecou ? trilhaParaContinuar(trilhas, progresso.conexoesDescobertas) : null
   return (
     <Cartao
       icone="🧭"
@@ -233,13 +235,14 @@ function CartaoConexoes({ progresso, totalTrilhas }) {
       numero={`Nível ${progresso.nivel}`}
       contexto={`${progresso.titulo} · ${progresso.xp} XP${progresso.streak ? ` · 🔥 ${progresso.streak} dia${progresso.streak > 1 ? 's' : ''}` : ''}`}
       acao={
-        <Link href="/conexoes" className={comecou ? botaoPrimario : botaoSecundario}>
-          {comecou ? 'Continuar trilha' : 'Começar a explorar'} →
+        <Link href={trilha ? `/conexoes/trilhas/${trilha.id}` : '/conexoes'} className={trilha ? botaoPrimario : botaoSecundario}>
+          {trilha ? (trilha.lidas > 0 ? 'Continuar trilha' : 'Começar outra trilha') : comecou ? 'Rever as conexões' : 'Começar a explorar'} →
         </Link>
       }
     >
       <p className="mt-2 text-xs text-neutral-400">
-        {progresso.trilhasConcluidas.length} de {totalTrilhas} trilhas concluídas
+        {progresso.trilhasConcluidas.length} de {trilhas.length} trilhas concluídas
+        {trilha && ` · ${trilha.nome}: ${trilha.lidas} de ${trilha.total} lidas`}
       </p>
     </Cartao>
   )
@@ -284,12 +287,12 @@ function CartaoPeregrinacoes({ resumos }) {
   )
 }
 
-export default function MinhaJornada({ paginas, eventos, totalTrilhas, rotas, dias, hojeServidor }) {
+export default function MinhaJornada({ paginas, eventos, trilhas, rotas, dias, hojeServidor }) {
   const album = useAlbum()
   const oracoes = useOracoes()
   const dia = useDiaAtual(dias, hojeServidor)
   const { novenas, isLoaded: novenasLoaded } = useNovena()
-  const progresso = useProgresso()
+  const progresso = useProgresso(trilhas)
   const { getTotalCount, loaded: favoritosLoaded } = useFavoritos()
   const peregrinacoes = usePeregrinacoes()
 
@@ -339,7 +342,7 @@ export default function MinhaJornada({ paginas, eventos, totalTrilhas, rotas, di
               <CartaoCristo progresso={cristo} />
               <CartaoRosario stats={rosario} misterioDeHoje={misterioDeHoje} />
               <CartaoNovenas novenas={novenas} />
-              <CartaoConexoes progresso={progresso} totalTrilhas={totalTrilhas} />
+              <CartaoConexoes progresso={progresso} trilhas={trilhas} />
               <div className="sm:col-span-2">
                 <CartaoPeregrinacoes resumos={resumosPeregrinacoes} />
               </div>

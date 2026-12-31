@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import Layout from '../components/Layout'
 import SEO from '../components/SEO'
-import { ConexoesProvider } from '../contexts/ConexoesContext'
+import { ConexoesProvider, useConexoes } from '../contexts/ConexoesContext'
 import HeroConexoes from '../components/conexoes/HeroConexoes'
 import TimelineInterativa from '../components/conexoes/TimelineInterativa'
 import ConexaoEmDestaque from '../components/conexoes/ConexaoEmDestaque'
@@ -11,6 +11,11 @@ import ProgressoUsuario from '../components/conexoes/ProgressoUsuario'
 import TrilhasGrid from '../components/conexoes/TrilhasGrid'
 import BeneficiosFooter from '../components/conexoes/BeneficiosFooter'
 import DescobertaToast from '../components/conexoes/DescobertaToast'
+
+function AvisoDeDescoberta() {
+  const { descobertaRecente, limparDescoberta } = useConexoes()
+  return <DescobertaToast descoberta={descobertaRecente} onFechar={limparDescoberta} />
+}
 
 export default function ConexoesPage() {
   const conteudoRef = useRef(null)
@@ -73,7 +78,7 @@ export default function ConexoesPage() {
 
             <TrilhasGrid />
             <BeneficiosFooter />
-            <DescobertaToast />
+            <AvisoDeDescoberta />
           </div>
         </ConexoesProvider>
       </Layout>

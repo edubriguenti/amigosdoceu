@@ -2,13 +2,15 @@ import { createContext, useContext, useState, useCallback, useEffect, useMemo, u
 import { useRouter } from 'next/router'
 import { useProgresso } from '../hooks/useProgresso'
 import { useTTS } from '../hooks/useTTS'
-import { getAllConexoes, getConexaoBySlug, getConexoesByEvento } from '../lib/conexoesData'
+import { getAllConexoes, getConexaoBySlug, getConexoesByEvento, mapaDeTrilhas } from '../lib/conexoesData'
+import { proximaALer } from '../lib/conexoesProgresso'
 
 const ConexoesContext = createContext(null)
+const TRILHAS = mapaDeTrilhas()
 
 export function ConexoesProvider({ children }) {
   const router = useRouter()
-  const progresso = useProgresso()
+  const progresso = useProgresso(TRILHAS)
   const tts = useTTS()
 
   const todasConexoes = useMemo(() => getAllConexoes(), [])
@@ -39,16 +41,28 @@ export function ConexoesProvider({ children }) {
     }
   }, [router.isReady, router.query.ref])
 
-  // Registrar visualização sempre que conexão muda (após hidratação)
+  // Sem link direto, a página abre na primeira conexão que a pessoa ainda não leu.
+  const abriuRef = useRef(false)
   useEffect(() => {
-    if (!progresso.loaded || !conexaoAtiva) return
-    const r = progresso.registrarVisualizacao(conexaoAtiva.id)
-    if (!r.jaDescoberta) {
-      setDescobertaRecente({ conexao: conexaoAtiva, xpGanho: r.xpGanho })
-    }
+    if (abriuRef.current || !router.isReady || !progresso.loaded) return
+    abriuRef.current = true
+    if (!router.query.ref) setConexaoAtivaState(proximaALer(todasConexoes, progresso.conexoesDescobertas))
+  }, [router.isReady, router.query.ref, progresso.loaded, progresso.conexoesDescobertas, todasConexoes])
+
+  // Trocar de conexão interrompe a leitura em voz alta da anterior.
+  useEffect(() => {
     tts.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [conexaoAtiva?.id, progresso.loaded])
+  }, [conexaoAtiva?.id])
+
+  const { registrarLeitura } = progresso
+  const aoLerConexao = useCallback(
+    (id) => {
+      const { nova, trilha, xpGanho } = registrarLeitura(id)
+      if (nova) setDescobertaRecente({ conexao: todasConexoes.find((c) => c.id === id), trilha, xpGanho })
+    },
+    [registrarLeitura, todasConexoes]
+  )
 
   const setEventoAtivo = useCallback(
     (id) => {
@@ -94,6 +108,7 @@ export function ConexoesProvider({ children }) {
     setConexaoAtiva,
     proximaConexao,
     conexaoAnterior,
+    aoLerConexao,
     descobertaRecente,
     limparDescoberta,
     progresso,
