@@ -22,6 +22,9 @@ export default function useRosario() {
   // O terço que acabou já entrou nas estatísticas? (conta uma vez só, ao chegar ao fim)
   const [contabilizado, setContabilizado] = useState(false);
 
+  // Intenções do caderno (ids) pelas quais este terço é rezado
+  const [intencoes, setIntencoes] = useState([]);
+
   // Timer
   const [tempoInicio, setTempoInicio] = useState(null);
   const [tempoDecorrido, setTempoDecorrido] = useState(0);
@@ -45,6 +48,7 @@ export default function useRosario() {
           setEmProgresso(true);
           setMisterioAtual(andamento.misterio);
           setPassoAtual(andamento.passo);
+          setIntencoes(andamento.intencoes);
           setPausado(true); // Sempre retomar como pausado
           setTempoDecorrido(andamento.tempo);
         }
@@ -73,14 +77,15 @@ export default function useRosario() {
       decadaAtual,
       passoAtual,
       tempoDecorrido,
-      pausado
+      pausado,
+      intencoes
     };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
     } catch (e) {
       console.error('Erro ao salvar dados do rosário:', e);
     }
-  }, [carregado, estatisticas, emProgresso, contabilizado, misterioAtual, decadaAtual, passoAtual, tempoDecorrido, pausado]);
+  }, [carregado, estatisticas, emProgresso, contabilizado, misterioAtual, decadaAtual, passoAtual, tempoDecorrido, pausado, intencoes]);
 
   // Timer
   useEffect(() => {
@@ -96,8 +101,9 @@ export default function useRosario() {
   }, [emProgresso, chegouAoFim, pausado, tempoInicio]);
 
   // Iniciar rosário com um mistério específico
-  const iniciarRosario = useCallback((tipoMisterio) => {
+  const iniciarRosario = useCallback((tipoMisterio, idsIntencoes = []) => {
     setMisterioAtual(tipoMisterio);
+    setIntencoes(idsIntencoes);
     setPassoAtual(0);
     setContabilizado(false);
     setEmProgresso(true);
@@ -138,6 +144,7 @@ export default function useRosario() {
     setContabilizado(false);
     setPausado(false);
     setMisterioAtual(null);
+    setIntencoes([]);
     setPassoAtual(0);
     setTempoInicio(null);
     setTempoDecorrido(0);
@@ -184,6 +191,7 @@ export default function useRosario() {
     passos,
     emProgresso,
     pausado,
+    intencoes,
     tempoDecorrido,
     estatisticas,
 

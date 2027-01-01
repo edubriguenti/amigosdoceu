@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import Layout from '../../components/Layout'
 import SEO from '../../components/SEO'
 import CategoriasRapidas from '../../components/CategoriasRapidas'
 import FavoritoCartao from '../../components/FavoritoCartao'
+import AvisoDesfazer from '../../components/AvisoDesfazer'
 import ModalBase from '../../components/album/ModalBase'
 import { useFavoritos } from '../../hooks/useFavoritos'
 import { comoTexto, contarFavoritos, lerCopia, TIPOS_FAVORITOS } from '../../lib/favoritosRegras'
-import { diaLocal } from '../../lib/datas'
+import { baixarArquivo } from '../../lib/baixarArquivo'
 import { getAllConexoes } from '../../lib/conexoesData'
 import santos from '../../data/santos.json'
 import igrejas from '../../data/igrejas.json'
@@ -43,15 +44,6 @@ const CAMPO = 'w-full rounded-lg border border-cosmic-border bg-cosmic-bg px-4 p
 const GRADE = 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5'
 
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`
-
-function baixar(conteudo, tipo, extensao) {
-  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `favoritos-amigos-do-ceu-${diaLocal()}.${extensao}`
-  a.click()
-  URL.revokeObjectURL(url)
-}
 
 export default function FavoritosPage({ catalogo }) {
   const {
@@ -165,10 +157,10 @@ export default function FavoritosPage({ catalogo }) {
               <div className="flex flex-wrap gap-3">
                 {(total > 0 || listas.length > 0) && (
                   <>
-                    <button type="button" className={SECUNDARIO} onClick={() => baixar(JSON.stringify({ favoritos, listas }, null, 2), 'application/json', 'json')}>
+                    <button type="button" className={SECUNDARIO} onClick={() => baixarArquivo('favoritos', JSON.stringify({ favoritos, listas }, null, 2), 'json')}>
                       Baixar cópia
                     </button>
-                    <button type="button" className={SECUNDARIO} onClick={() => baixar(comoTexto(estado, (tipo, slug) => catalogo[tipo]?.[slug]?.detalhe), 'text/plain', 'txt')}>
+                    <button type="button" className={SECUNDARIO} onClick={() => baixarArquivo('favoritos', comoTexto(estado, (tipo, slug) => catalogo[tipo]?.[slug]?.detalhe), 'txt')}>
                       Baixar como texto
                     </button>
                   </>
@@ -190,7 +182,7 @@ export default function FavoritosPage({ catalogo }) {
         )}
       </div>
 
-      <Aviso
+      <AvisoDesfazer
         aviso={aviso}
         onFechar={useCallback(() => setAviso(null), [])}
         onDesfazer={() => {
@@ -278,33 +270,6 @@ function Vazio() {
         <Link href="/igrejas" className={SECUNDARIO}>Ver igrejas</Link>
         <Link href="/aparicoes" className={SECUNDARIO}>Ver aparições</Link>
       </div>
-    </div>
-  )
-}
-
-/** Resultado da última ação, com "Desfazer" quando algo foi removido. Fica acima da barra inferior. */
-function Aviso({ aviso, onFechar, onDesfazer }) {
-  useEffect(() => {
-    if (!aviso) return
-    const t = setTimeout(onFechar, 10000)
-    return () => clearTimeout(t)
-  }, [aviso, onFechar])
-
-  return (
-    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-24 z-40 flex justify-center md:bottom-6">
-      {aviso && (
-        <div className="pointer-events-auto flex max-w-lg items-center gap-2 rounded-xl border border-cosmic-gold/50 bg-cosmic-surface-2 py-1 pl-4 pr-1 text-sm text-neutral-100 shadow-2xl">
-          <span className="min-w-0 py-2">{aviso.texto}</span>
-          {aviso.anterior && (
-            <button type="button" onClick={onDesfazer} className={`min-h-11 shrink-0 rounded-lg px-3 font-semibold text-cosmic-gold hover:underline ${FOCO}`}>
-              Desfazer
-            </button>
-          )}
-          <button type="button" onClick={onFechar} aria-label="Fechar aviso" className={`h-11 w-11 shrink-0 rounded-lg text-xl text-neutral-300 hover:text-white ${FOCO}`}>
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
-      )}
     </div>
   )
 }

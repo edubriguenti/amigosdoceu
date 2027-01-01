@@ -5,6 +5,8 @@ import { registrarOracaoHoje, useOracoes } from '../hooks/useOracoes';
 import { refOracaoRosario } from '../lib/rosarioConclusao';
 import { motion, AnimatePresence } from 'framer-motion';
 import useRosario from '../hooks/useRosario';
+import useIntencoes, { registrarRezadas } from '../hooks/useIntencoes';
+import OferecerPor from './intencoes/OferecerPor';
 import rosarioData from '../data/rosario.json';
 import ModoContemplativo from './rosario/ModoContemplativo';
 
@@ -16,6 +18,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
     passos,
     emProgresso,
     pausado,
+    intencoes: idsOferecidos,
     tempoDecorrido,
     estatisticas,
     iniciarRosario,
@@ -63,6 +66,14 @@ export default function RosarioVirtual({ figurinhas = {} }) {
     if (coletar(figurinhaConclusao.id, 'rosario').nova) setFigurinhaNova(true);
   }, [chegouAoFim, figurinhaConclusao]);
 
+  // O terço rezado até o fim conta, uma vez no dia, para cada intenção por que foi oferecido.
+  const { intencoes, loaded: intencoesCarregadas } = useIntencoes();
+  const [escolhidas, setEscolhidas] = useState([]);
+  useEffect(() => {
+    if (chegouAoFim) registrarRezadas(idsOferecidos);
+  }, [chegouAoFim, idsOferecidos]);
+  const oferecidas = intencoes.filter((i) => idsOferecidos.includes(i.id)).map((i) => i.texto);
+
   const mostrarContemplativo = contemplativo && emProgresso && !chegouAoFim;
 
   // Tela de seleção de mistério
@@ -83,6 +94,10 @@ export default function RosarioVirtual({ figurinhas = {} }) {
             </p>
           </motion.div>
 
+          {intencoesCarregadas && (
+            <OferecerPor intencoes={intencoes} escolhidas={escolhidas} onMudar={setEscolhidas} />
+          )}
+
           {/* Seleção de Mistério */}
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             {Object.entries(rosarioData.misterios).map(([tipo, dados], index) => {
@@ -94,7 +109,10 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  onClick={() => iniciarRosario(tipo)}
+                  onClick={() => {
+                    iniciarRosario(tipo, escolhidas);
+                    setEscolhidas([]);
+                  }}
                   className={`relative p-6 rounded-2xl border bg-cosmic-surface hover:bg-cosmic-surface-2 transition-colors text-left ${
                     ehDoDia ? 'border-cosmic-gold ring-2 ring-cosmic-gold' : 'border-cosmic-border'
                   }`}
@@ -211,6 +229,7 @@ export default function RosarioVirtual({ figurinhas = {} }) {
           passoAtual={passoAtual}
           cor={misterioInfo.cor}
           nomeMisterio={misterioInfo.nome}
+          oferecidas={oferecidas}
           tempo={formatarTempo(tempoDecorrido)}
           pausado={pausado}
           onAvancar={avancar}
@@ -251,6 +270,11 @@ export default function RosarioVirtual({ figurinhas = {} }) {
           <div className="text-center text-sm text-neutral-400 mt-2">
             {progresso}% completo
           </div>
+          {oferecidas.length > 0 && !estaCompleto && (
+            <p className="mt-3 border-t border-cosmic-border pt-3 text-sm text-neutral-200 break-words">
+              <span className="font-semibold text-cosmic-gold">Oferecido por:</span> {oferecidas.join(' · ')}
+            </p>
+          )}
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -281,6 +305,17 @@ export default function RosarioVirtual({ figurinhas = {} }) {
                         ? 'Oração de hoje registrada: 1 dia de sequência'
                         : `${resumoOracoes.sequencia} dias seguidos de oração`}
                     </p>
+                  )}
+                  {oferecidas.length > 0 && (
+                    <div className="mx-auto mb-4 max-w-md rounded-xl border border-cosmic-gold/30 bg-cosmic-gold/10 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-cosmic-gold">Você rezou por</p>
+                      <ul className="mt-1 text-neutral-100">
+                        {oferecidas.map((t, i) => <li key={i} className="break-words">{t}</li>)}
+                      </ul>
+                      <p className="mt-2 text-sm text-neutral-300">
+                        Anotado em <Link href="/intencoes" className="underline">Minhas Intenções</Link>.
+                      </p>
+                    </div>
                   )}
                   {figurinhaConclusao && (
                     <p role="status" className="mb-6 text-cosmic-gold font-medium">
