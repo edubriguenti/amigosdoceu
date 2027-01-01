@@ -162,7 +162,7 @@ e cada santo tem ao menos uma conexão.
 
 ## Etapa 3: Rosário e Novenas como experiência
 
-- [x] 30/12/2026: novena rezada num painel próprio, um dia de cada vez, contando na sequência; textos dos dias no HTML; terço contado ao chegar ao fim. Falta: texto das leituras bíblicas (hoje só a referência), lembrete da novena em andamento, usar as intenções de `/intencoes` na novena e no terço.
+- [x] 30/12/2026: novena rezada num painel próprio, um dia de cada vez, contando na sequência; textos dos dias no HTML; terço contado ao chegar ao fim. Falta: texto das leituras bíblicas (hoje só a referência), lembrete da novena em andamento. (01/01/2027: as intenções de `/intencoes` já entram na novena e no terço.)
 
 Branch sugerida: `feature/oracao-guiada`
 
@@ -199,6 +199,7 @@ Branch sugerida: `improve/navegacao-mobile`
 3e. [x] 26/12/2026: favoritos sem perda de dados, `/favoritos` no tema escuro com listas, orações, conexões e cópia de segurança. Próximo: página de créditos das imagens do Wikimedia; painel de filtros e barra de resultados de `/santos` e `/igrejas` (`FilterPanel`, `SearchResults`, `SearchBar`) no tema escuro; `/santos` com 35 mil px de altura no celular; `/busca` com 138 kB de dados (limite do Next: 128 kB).
 3f. [x] 27/12/2026: galerias de santos, igrejas e aparições com filtros e ordem na URL, tema escuro e dois cartões por linha no celular (`components/GaleriaFiltrada.js`). Próximo: página de créditos das imagens do Wikimedia (o link do rodapé não leva a lugar nenhum); `/busca` com 138 kB de dados (limite do Next: 128 kB); convite de notificações (`NotificacoesLiturgicas`) ainda em branco; `/intencoes` sem cópia de segurança e com muito texto antes do caderno.
 3g. [x] 28/12/2026: lembretes sem erro no Android, calendário para assinar (`/calendario.ics`) e convite no tema do site; calendário e santos fora do bundle comum. Próximo: `/intencoes` (cópia de segurança, editar intenção, dados corrompidos ou duas abas abertas podem apagar o que foi salvo, muito texto antes do caderno); `/busca` com 138 kB de dados; página de créditos das imagens; fontes locais, para o build não depender do Google Fonts.
+3h. [x] 01/01/2027: `/intencoes` refeita, sem perda de dados, com edição e cópia de segurança, ligada ao terço e à novena. Próximo: fontes locais, para o build não depender do Google Fonts (falhou em 28/12 e 01/01); página de créditos das imagens (o link do rodapé não leva a lugar nenhum); `/busca` com 138 kB de dados.
 4. [ ] Unificar os tokens de cor: o tema escuro `cosmic` já virou o padrão do site todo,
    então documentar isso e remover os restos do tema claro antigo.
 

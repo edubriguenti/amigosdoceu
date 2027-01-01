@@ -12,6 +12,8 @@ import { iconeDaCategoria } from '../../lib/iconesCategoria';
 import useNovena, {
   iniciarNovena, marcarDiaCompleto, desmarcarDiaCompleto, atualizarIntencao, completarNovena, cancelarNovena,
 } from '../../hooks/useNovena';
+import useIntencoes, { registrarRezadas } from '../../hooks/useIntencoes';
+import DoCaderno from '../../components/intencoes/DoCaderno';
 import { diaLocal } from '../../lib/datas';
 import { hrefNovena, situacao } from '../../lib/novenasRegras';
 import rosario from '../../data/rosario.json';
@@ -60,7 +62,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   const { getNovenaEmProgresso, getHistoricoNovena, isLoaded } = useNovena();
 
   // null = ainda não editou nesta visita: vale a intenção salva
-  const [rascunho, setRascunho] = useState(null);
+  const [rascunho, setRascunho] = useState(null); // { texto, id } (id = intenção do caderno)
   const [concluidaAgora, setConcluidaAgora] = useState(false);
   const [figurinhaNova, setFigurinhaNova] = useState(false);
   const [intencaoSalva, setIntencaoSalva] = useState(false);
@@ -71,7 +73,12 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   const novenaEmProgresso = isLoaded ? getNovenaEmProgresso(novena.slug) : null;
   const historico = isLoaded ? getHistoricoNovena(novena.slug) : [];
   const estado = novenaEmProgresso ? situacao(novenaEmProgresso, diaLocal()) : null;
-  const intencaoTexto = rascunho ?? novenaEmProgresso?.intencao ?? '';
+  const { intencoes } = useIntencoes();
+  // Intenção vinda do caderno: vale o texto de lá, mesmo que tenha sido editado depois.
+  const doCaderno = intencoes.find((i) => i.id === novenaEmProgresso?.intencaoId);
+  const intencaoSalvaTexto = doCaderno?.texto ?? novenaEmProgresso?.intencao ?? '';
+  const intencaoTexto = rascunho ? rascunho.texto : intencaoSalvaTexto;
+  const intencaoId = rascunho ? rascunho.id : doCaderno?.id ?? null;
 
   const abrirDia = (numero, diasCompletados = novenaEmProgresso?.diasCompletados || []) => {
     setRezando({
@@ -106,7 +113,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   };
 
   const handleIniciarNovena = () => {
-    iniciarNovena(novena, intencaoTexto);
+    iniciarNovena(novena, intencaoTexto, intencaoId);
     setRascunho(null);
     setConcluidaAgora(false);
     abrirDia(1, []);
@@ -120,7 +127,7 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
   };
 
   const handleSalvarIntencao = () => {
-    atualizarIntencao(novena.slug, intencaoTexto);
+    atualizarIntencao(novena.slug, intencaoTexto, intencaoId);
     setRascunho(null);
     setIntencaoSalva(true);
   };
@@ -287,11 +294,12 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                   <textarea
                     id="novena-intencao-inicio"
                     value={intencaoTexto}
-                    onChange={(e) => setRascunho(e.target.value)}
+                    onChange={(e) => setRascunho({ texto: e.target.value, id: null })}
                     placeholder="Escreva a intenção pela qual você está rezando esta novena..."
                     rows={3}
                     className="w-full px-4 py-2 resize-none border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
                   />
+                  <DoCaderno intencoes={intencoes} ativa={intencaoId} onEscolher={(i) => { setRascunho({ texto: i.texto, id: i.id }); setIntencaoSalva(false); }} />
                 </div>
 
                 <div className="text-center">
@@ -327,13 +335,14 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
                     aria-label="Sua intenção de oração"
                     value={intencaoTexto}
                     onChange={(e) => {
-                      setRascunho(e.target.value);
+                      setRascunho({ texto: e.target.value, id: null });
                       setIntencaoSalva(false);
                     }}
                     placeholder="Escreva sua intenção de oração..."
                     rows={3}
                     className="w-full px-4 py-2 resize-none mb-3 border border-white/20 bg-cosmic-bg text-neutral-100 placeholder:text-neutral-500 rounded-lg focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
                   />
+                  <DoCaderno intencoes={intencoes} ativa={intencaoId} onEscolher={(i) => { setRascunho({ texto: i.texto, id: i.id }); setIntencaoSalva(false); }} />
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       onClick={handleSalvarIntencao}
@@ -417,9 +426,12 @@ export default function NovenaPage({ novena, santoRelacionado, relacionadas, fig
             novena={novena}
             dia={rezando.dia}
             proximo={rezando.proximo}
-            intencao={novenaEmProgresso?.intencao}
+            intencao={intencaoSalvaTexto}
             encerramento={encerramento}
-            onAmem={(dia) => marcarDiaCompleto(novena.slug, dia)}
+            onAmem={(dia) => {
+              marcarDiaCompleto(novena.slug, dia);
+              if (doCaderno) registrarRezadas([doCaderno.id]);
+            }}
             onConcluir={handleConcluir}
             onClose={() => setRezando(null)}
           />

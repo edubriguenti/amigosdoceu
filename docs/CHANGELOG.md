@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2027-01-01: caderno de intenções que não perde nada, ligado ao terço e à novena
+
+- **PR:** #PRNUM
+- **Problema:** (1) perda de dados: com `/intencoes` aberta em duas abas, anotar na segunda apagava o que foi anotado na primeira; conteúdo corrompido era apagado ao abrir a página. (2) Não dava para corrigir uma intenção, desfazer uma remoção nem fazer cópia de segurança. (3) No celular, a primeira intenção aparecia depois de 1.512 px de texto. (4) Tocar duas vezes em "Rezei" apagava a data da última oração. (5) O caderno não conversava com a oração: quem rezava o terço ou a novena por alguém tinha de voltar e marcar à mão.
+- **Solução:** regras puras em `lib/intencoesRegras.js` e estado único em `hooks/useIntencoes.js`. Página refeita no tema do site: editar, "Rezei por todas", "Desfazer", filtro só com as categorias em uso, graças alcançadas à parte, baixar e restaurar cópia (a restauração soma). Ao começar o terço, a pessoa escolhe por quais intenções o oferece; elas aparecem durante a oração, também no modo contemplativo, e o dia é anotado ao chegar ao fim. Na novena, a intenção pode vir do caderno, e o "Amém" de cada dia também é anotado.
+- **Benefício:** o que a pessoa anota fica guardado, e rezar por alguém vira parte do terço e da novena.
+- **Mudanças de comportamento:** remover não pede mais confirmação (tem "Desfazer"); numa graça alcançada, "Rezei" some até tocar em "Voltar a rezar". Intenções antigas continuam valendo. `AvisoDesfazer` e `baixarArquivo` saíram de `/favoritos` para uso comum.
+- **Testes:** `npm test` 166/166 (10 novos); `npm run lint` 0 erros (8 avisos preexistentes); validadores de álbum, relações, imagens e peregrinações sem erros; `npm run build` ok. Playwright (build de produção, caderno em 390px e 1280px, terço e novena em 390px): duas abas, dados corrompidos, armazenamento cheio, cópia baixada e restaurada, arquivo errado, terço inteiro com recarga no meio, novena com intenção do caderno editada depois, `/favoritos`; no caderno, alvos de 44px e sem rolagem horizontal. A primeira intenção passou de 1.512 para 358 px do topo no celular.
+- **Limitações:** sem leitor de tela. O que já foi apagado pelo erro antigo não volta. Desmarcar um dia da novena não desfaz a anotação no caderno. O primeiro `npm run build` voltou a falhar em `next/font` (Google Fonts) e passou ao repetir.
+
 ## 2026-12-31: Conexões da Bíblia com progresso que confere, e trilhas que se concluem
 
 - **PR:** #123

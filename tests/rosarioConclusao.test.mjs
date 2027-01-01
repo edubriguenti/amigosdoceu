@@ -15,7 +15,7 @@ test('estatísticas corrompidas viram zeros e preservam o que é válido', () =>
 })
 
 test('terço em andamento: só com mistério conhecido', () => {
-  assert.deepEqual(lerEmAndamento({ emProgresso: true, misterioAtual: 'luminosos', passoAtual: 7, tempoDecorrido: 60 }), { misterio: 'luminosos', passo: 7, tempo: 60 })
+  assert.deepEqual(lerEmAndamento({ emProgresso: true, misterioAtual: 'luminosos', passoAtual: 7, tempoDecorrido: 60 }), { misterio: 'luminosos', passo: 7, tempo: 60, intencoes: [] })
   assert.equal(lerEmAndamento({ emProgresso: true, misterioAtual: 'toString' }), null)
   assert.equal(lerEmAndamento({ emProgresso: true, misterioAtual: null }), null)
   assert.equal(lerEmAndamento({ emProgresso: false, misterioAtual: 'gozosos' }), null)

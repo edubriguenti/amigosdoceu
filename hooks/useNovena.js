@@ -66,8 +66,8 @@ function subscribe(listener) {
 const getServerSnapshot = () => NOVENAS_VAZIO
 const agora = () => new Date().toISOString()
 
-export const iniciarNovena = (novena, intencao = '') =>
-  mudar((e) => iniciar(e, novena, { agora: agora(), intencao }))
+export const iniciarNovena = (novena, intencao = '', intencaoId = null) =>
+  mudar((e) => iniciar(e, novena, { agora: agora(), intencao, intencaoId }))
 
 /** Marca o dia da novena e conta como oração de hoje (sequência de Minha Jornada). */
 export function marcarDiaCompleto(slug, dia) {
@@ -76,7 +76,8 @@ export function marcarDiaCompleto(slug, dia) {
 }
 
 export const desmarcarDiaCompleto = (slug, dia) => mudar((e) => desmarcarDia(e, slug, dia))
-export const atualizarIntencao = (slug, intencao) => mudar((e) => definirIntencao(e, slug, intencao))
+export const atualizarIntencao = (slug, intencao, intencaoId = null) =>
+  mudar((e) => definirIntencao(e, slug, intencao, intencaoId))
 export const completarNovena = (slug) => mudar((e) => concluir(e, slug, { agora: agora() }))
 export const cancelarNovena = (slug) => mudar((e) => cancelar(e, slug))
 

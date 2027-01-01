@@ -13,7 +13,7 @@ const COR_CONTA = {
  * Anterior/Próximo e teclado (← → espaço Esc). Só apresenta; o estado vem do useRosario.
  */
 export default function ModoContemplativo({
-  passos, passoAtual, cor, nomeMisterio, tempo, pausado,
+  passos, passoAtual, cor, nomeMisterio, oferecidas = [], tempo, pausado,
   onAvancar, onVoltar, onPausar, onRetomar, onSair,
 }) {
   const raiz = useRef(null);
@@ -83,6 +83,9 @@ export default function ModoContemplativo({
           <p className="text-xs text-white/70" aria-live="off">
             {pausado ? 'Pausado' : tempo}
           </p>
+          {oferecidas.length > 0 && (
+            <p className="truncate text-xs text-secondary-300">Por: {oferecidas.join(' · ')}</p>
+          )}
         </div>
         <button type="button" onClick={onSair} aria-label="Sair do modo contemplativo (Esc)"
           className={`${botao} bg-white/10 hover:bg-white/20`}>
