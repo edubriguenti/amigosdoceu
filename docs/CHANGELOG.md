@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2027-01-01: caderno de intenções que não perde nada, ligado ao terço e à novena
 
-- **PR:** #PRNUM
+- **PR:** #124
 - **Problema:** (1) perda de dados: com `/intencoes` aberta em duas abas, anotar na segunda apagava o que foi anotado na primeira; conteúdo corrompido era apagado ao abrir a página. (2) Não dava para corrigir uma intenção, desfazer uma remoção nem fazer cópia de segurança. (3) No celular, a primeira intenção aparecia depois de 1.512 px de texto. (4) Tocar duas vezes em "Rezei" apagava a data da última oração. (5) O caderno não conversava com a oração: quem rezava o terço ou a novena por alguém tinha de voltar e marcar à mão.
 - **Solução:** regras puras em `lib/intencoesRegras.js` e estado único em `hooks/useIntencoes.js`. Página refeita no tema do site: editar, "Rezei por todas", "Desfazer", filtro só com as categorias em uso, graças alcançadas à parte, baixar e restaurar cópia (a restauração soma). Ao começar o terço, a pessoa escolhe por quais intenções o oferece; elas aparecem durante a oração, também no modo contemplativo, e o dia é anotado ao chegar ao fim. Na novena, a intenção pode vir do caderno, e o "Amém" de cada dia também é anotado.
 - **Benefício:** o que a pessoa anota fica guardado, e rezar por alguém vira parte do terço e da novena.
