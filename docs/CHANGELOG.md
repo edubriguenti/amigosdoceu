@@ -4,7 +4,7 @@ Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapa
 
 ## 2027-01-02: páginas de igreja e de aparição com mapa, ficha e lugares próximos
 
-- **PR:** #NNN
+- **PR:** #125
 - **Problema:** (1) as páginas de igreja e de aparição não mostravam onde o lugar fica; a de igreja não tinha nem link para um mapa. (2) Estilo, tipo, capacidade, cidade e temas estavam cadastrados e não apareciam. (3) Nenhuma data do calendário, e Nossa Senhora de Lourdes (11/02) e de Fátima (13/05) nem estavam nele. (4) Fora as conexões, a visita acabava ali: nenhuma sugestão de outro lugar. (5) No celular, a foto ocupava 60% da tela antes do título. (6) Para o Google, cada aparição era um evento com data marcada, organizado por "Amigos do Céu", e as igrejas usavam um tipo que não existe no schema.org. (7) Miniaturas que falhavam em "Conexões" viravam o ícone de imagem quebrada.
 - **Solução:** página comum em `components/lugares/PaginaLugar.js`, com regras puras em `lib/fichaLugar.js`: ficha com links para a galeria filtrada, mapa do lugar, lugares mais próximos com a distância, "Conheça também" com o motivo e as datas do calendário com link para o próximo dia. `/mapa?lugar=tipo:slug` abre o mapa geral no lugar, com o balão aberto. SEO em `lib/seoLugares.js`.
 - **Benefício:** quem abre uma igreja ou aparição vê onde ela fica, quando é celebrada e o que visitar em seguida.
