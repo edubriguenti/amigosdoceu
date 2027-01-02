@@ -5,6 +5,7 @@ import SEO from '../../components/SEO'
 import RotaCard from '../../components/peregrinacoes/RotaCard'
 import { usePeregrinacoes } from '../../hooks/usePeregrinacoes'
 import { getRotas } from '../../lib/peregrinacoesData'
+import { getLocais } from '../../lib/paginaLugar'
 import { esbocoDaRota } from '../../lib/peregrinacoesEsboco'
 import igrejasData from '../../data/igrejas.json'
 import aparicoesData from '../../data/aparicoes.json'
@@ -20,30 +21,10 @@ const MapaInterativo = dynamic(() => import('../../components/MapaInterativo'), 
 
 // Só o que o mapa usa vai para a página (os JSONs completos ficam no servidor).
 export async function getStaticProps() {
-  const comCoordenada = (x) => Number.isFinite(x.latitude) && Number.isFinite(x.longitude)
   const rotas = getRotas()
   return {
     props: {
-      locais: [
-        ...igrejasData.filter(comCoordenada).map((i) => ({
-          tipo: 'igreja',
-          slug: i.slug,
-          nome: i.nome,
-          local: i.local || null,
-          quando: i.ano ? `Construção: ${i.ano}` : null,
-          latitude: i.latitude,
-          longitude: i.longitude,
-        })),
-        ...aparicoesData.filter(comCoordenada).map((a) => ({
-          tipo: 'aparicao',
-          slug: a.slug,
-          nome: a.nome,
-          local: a.local || null,
-          quando: a.data || null,
-          latitude: a.latitude,
-          longitude: a.longitude,
-        })),
-      ],
+      locais: getLocais().map(({ imagem: _, ...l }) => l),
       rotas,
       esbocos: Object.fromEntries(rotas.map((r) => [r.slug, esbocoDaRota(r.slug)])),
       totais: { igrejas: igrejasData.length, aparicoes: aparicoesData.length },

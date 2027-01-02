@@ -3,8 +3,11 @@ import Link from 'next/link'
 
 const FOCO = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-gold rounded'
 
-/** Ficha do santo. `linhas` e `temas` vêm prontos de lib/fichaSanto.js (getStaticProps). */
-export default function FichaSanto({ linhas, temas }) {
+/**
+ * Ficha de um santo, igreja ou aparição. `linhas` e `temas` vêm prontos de lib/fichaSanto.js
+ * ou lib/fichaLugar.js (getStaticProps); `larga` faz a linha ocupar a largura toda.
+ */
+export default function Ficha({ linhas, temas }) {
   if (!linhas.length && !temas.length) return null
   return (
     <section aria-labelledby="ficha-titulo" className="mt-6 rounded-2xl border border-cosmic-border bg-cosmic-surface/50 p-5">
@@ -12,8 +15,8 @@ export default function FichaSanto({ linhas, temas }) {
         Ficha
       </h2>
       <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2">
-        {linhas.map(({ rotulo, valores }) => (
-          <div key={rotulo} className={rotulo === 'Padroados' ? 'col-span-full' : 'min-w-0'}>
+        {linhas.map(({ rotulo, valores, larga }) => (
+          <div key={rotulo} className={larga ? 'col-span-full' : 'min-w-0'}>
             <dt className="text-sm text-neutral-400">{rotulo}</dt>
             <dd className="flex min-h-11 flex-wrap items-center gap-x-4 text-neutral-100">
               {valores.map(({ texto, href }) => (

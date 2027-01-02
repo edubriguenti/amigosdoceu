@@ -2,6 +2,16 @@
 
 Registro cumulativo, mais recente primeiro. Planejamento em `docs/proximas-etapas.md`.
 
+## 2027-01-02: páginas de igreja e de aparição com mapa, ficha e lugares próximos
+
+- **PR:** #NNN
+- **Problema:** (1) as páginas de igreja e de aparição não mostravam onde o lugar fica; a de igreja não tinha nem link para um mapa. (2) Estilo, tipo, capacidade, cidade e temas estavam cadastrados e não apareciam. (3) Nenhuma data do calendário, e Nossa Senhora de Lourdes (11/02) e de Fátima (13/05) nem estavam nele. (4) Fora as conexões, a visita acabava ali: nenhuma sugestão de outro lugar. (5) No celular, a foto ocupava 60% da tela antes do título. (6) Para o Google, cada aparição era um evento com data marcada, organizado por "Amigos do Céu", e as igrejas usavam um tipo que não existe no schema.org. (7) Miniaturas que falhavam em "Conexões" viravam o ícone de imagem quebrada.
+- **Solução:** página comum em `components/lugares/PaginaLugar.js`, com regras puras em `lib/fichaLugar.js`: ficha com links para a galeria filtrada, mapa do lugar, lugares mais próximos com a distância, "Conheça também" com o motivo e as datas do calendário com link para o próximo dia. `/mapa?lugar=tipo:slug` abre o mapa geral no lugar, com o balão aberto. SEO em `lib/seoLugares.js`.
+- **Benefício:** quem abre uma igreja ou aparição vê onde ela fica, quando é celebrada e o que visitar em seguida.
+- **Mudanças de comportamento:** Lourdes e Fátima entram no calendário, na busca, em Santos do Dia e no feed `/calendario.ics?tipos=todas`, como "Memória" (no calendário romano, são facultativas). São Pedro e São Paulo e São Tiago passam a citar também a Basílica de São Pedro e a Catedral de Santiago. O mapa pequeno só é baixado quando a seção chega perto da tela e, no celular, não prende o dedo ao rolar. O JavaScript inicial das duas páginas subiu cerca de 10 kB.
+- **Testes:** `tests/fichaLugar.test.mjs` (10 testes novos; 176 no total), lint sem erros, build e os quatro validadores. No navegador, em 390 px e 1280 px: sem rolagem lateral nem erros, alvos de toque de 44 px, mapa, balão e links do calendário.
+- **Limitações:** neste ambiente o acesso ao OpenStreetMap e ao Wikimedia é bloqueado, então o fundo do mapa e as fotos não foram vistos. Seis das sete aparições ainda usam uma ilustração provisória.
+
 ## 2027-01-01: caderno de intenções que não perde nada, ligado ao terço e à novena
 
 - **PR:** #124

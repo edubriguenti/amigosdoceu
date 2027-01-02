@@ -38,7 +38,7 @@ function AjustarTamanho() {
   return null
 }
 
-export default function MapaBase({ centro = [20, 0], zoom = 2, limites = null, rolarComRoda = true, rotulo = 'Mapa', className = '', children }) {
+export default function MapaBase({ centro = [20, 0], zoom = 2, limites = null, rolarComRoda = true, arrastarComDedo = true, rotulo = 'Mapa', className = '', children }) {
   return (
     <div className={`mapa-moldura ${className}`}>
       <div className="mapa-antigo" role="region" aria-label={rotulo}>
@@ -48,6 +48,8 @@ export default function MapaBase({ centro = [20, 0], zoom = 2, limites = null, r
           bounds={limites || undefined}
           boundsOptions={{ padding: [30, 30] }}
           scrollWheelZoom={rolarComRoda}
+          // Num mapa pequeno no meio do texto, o dedo precisa rolar a página, não o mapa.
+          dragging={arrastarComDedo || !window.matchMedia('(pointer: coarse)').matches}
           // Altura já no primeiro render: sem isso o Leaflet inicia com tamanho zero e
           // calcula o enquadramento e o recorte das linhas errados.
           style={{ height: '100%', width: '100%' }}

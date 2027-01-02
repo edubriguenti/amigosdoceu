@@ -4,7 +4,7 @@ import Layout from '../../components/Layout'
 import SEO from '../../components/SEO'
 import FavoritoButton from '../../components/FavoritoButton'
 import RelacionamentosSanto from '../../components/RelacionamentosSanto'
-import FichaSanto from '../../components/FichaSanto'
+import Ficha from '../../components/Ficha'
 import saints from '../../data/santos.json'
 import { motion } from 'framer-motion'
 import FigurinhaNoSite from '../../components/album/FigurinhaNoSite'
@@ -153,7 +153,7 @@ export default function SaintPage({ saint, figurinha, festa, relacionadas, ficha
             <div className="prose max-w-none">
               <p>{saint.descricao}</p>
             </div>
-            <FichaSanto linhas={ficha} temas={temas} />
+            <Ficha linhas={ficha} temas={temas} />
             {saint.oracao && (
               <section id="oracao" aria-labelledby="oracao-titulo" className="mt-6 rounded-2xl border border-cosmic-border bg-cosmic-surface/50 p-5 scroll-mt-20">
                 <h2 id="oracao-titulo" className="text-xs font-semibold uppercase tracking-widest text-cosmic-gold mb-2">🙏 Oração</h2>
