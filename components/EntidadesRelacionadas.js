@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import ImagemSagrada from './ImagemSagrada'
 import { miniaturaWikimedia } from './album/Figurinha'
 
 /**
@@ -26,7 +26,7 @@ function ItemConexao({ item }) {
         <span className="relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-cosmic-surface-2 flex items-center justify-center text-xl">
           {imagem ? (
             // Miniatura da Commons: os originais (até 10.000px) fazem o Wikimedia responder 429
-            <Image src={miniaturaWikimedia(imagem)} alt="" fill sizes="48px" className="object-cover" />
+            <ImagemSagrada src={miniaturaWikimedia(imagem)} icone={ICONE[item.tipo]} compacto alt="" sizes="48px" className="object-cover" />
           ) : (
             <span aria-hidden="true">{ICONE[item.tipo]}</span>
           )}

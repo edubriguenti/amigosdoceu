@@ -103,6 +103,15 @@
       "cor": "vermelho",
       "santos": ["sao-paulo-miki"]
     },
+    "11": {
+      "nome": "Nossa Senhora de Lourdes",
+      "tipo": "Memória",
+      "descricao": "Primeira aparição a Santa Bernadette, em 1858, e Dia Mundial do Enfermo",
+      "cor": "branco",
+      "santos": [],
+      "igrejas": ["santuario-lourdes"],
+      "aparicoes": ["nossa-senhora-de-lourdes"]
+    },
     "14": {
       "nome": "Santos Cirilo, Monge, e Metódio, Bispo",
       "tipo": "Memória",
@@ -186,6 +195,15 @@
       "descricao": "Dois dos Doze Apóstolos de Jesus",
       "cor": "vermelho",
       "santos": []
+    },
+    "13": {
+      "nome": "Nossa Senhora de Fátima",
+      "tipo": "Memória",
+      "descricao": "Primeira aparição aos três pastorinhos na Cova da Iria, em 1917",
+      "cor": "branco",
+      "santos": [],
+      "igrejas": ["santuario-fatima"],
+      "aparicoes": ["nossa-senhora-de-fatima"]
     },
     "14": {
       "nome": "São Matias, Apóstolo",
@@ -279,7 +297,8 @@
       "tipo": "Solenidade",
       "descricao": "Apóstolos e colunas da Igreja",
       "cor": "vermelho",
-      "santos": ["sao-pedro", "sao-paulo-apostolo"]
+      "santos": ["sao-pedro", "sao-paulo-apostolo"],
+      "igrejas": ["basilica-sao-pedro"]
     }
   },
   "julho": {
@@ -323,7 +342,8 @@
       "tipo": "Festa",
       "descricao": "Irmão de São João, apóstolo e primeiro dos Doze a dar a vida por Cristo",
       "cor": "vermelho",
-      "santos": ["sao-tiago-maior"]
+      "santos": ["sao-tiago-maior"],
+      "igrejas": ["santiago-compostela"]
     },
     "26": {
       "nome": "São Joaquim e Santa Ana",

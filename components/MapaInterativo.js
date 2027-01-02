@@ -3,15 +3,18 @@
  * no estilo de mapa antigo (components/mapa/MapaBase.js).
  *
  * Depende de `window`: importe com next/dynamic({ ssr: false }) — ver pages/mapa/index.js.
+ * `?lugar=tipo:slug` (hrefNoMapa) abre o mapa já no lugar, com o balão aberto.
  * Props (já enxutas, vindas do getStaticProps):
  *   locais = [{ tipo: 'igreja'|'aparicao', slug, nome, local, quando, latitude, longitude }]
  *   rotas  = [{ slug, nome, distanciaKm, totalEtapas, inicio, destino }]
  */
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { Marker, Polyline, Popup, Tooltip } from 'react-leaflet'
 import MapaBase, { Enquadrar } from './mapa/MapaBase'
 import { CORES_MAPA, iconeLugar } from './mapa/icones'
+import { hrefLugar, lerLugarDaQuery } from '../lib/lugarLinks'
 import { distanciaKm, limites } from '../lib/geo'
 import { arquivoTrajeto } from '../lib/peregrinacoesRegras'
 
@@ -21,13 +24,23 @@ const FILTROS = [
   { id: 'aparicao', rotulo: 'Aparições' },
 ]
 
-const hrefLocal = (l) => (l.tipo === 'igreja' ? `/igrejas/${l.slug}` : `/aparicoes/${l.slug}`)
 const numero = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 0 })
 
 const botaoFiltro = (ativo) =>
   `min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-gold ${
     ativo ? 'bg-cosmic-gold text-[#1b1406]' : 'border border-cosmic-border bg-cosmic-surface-2 text-neutral-100 hover:border-cosmic-gold/60'
   }`
+
+/**
+ * Abre o balão do lugar pedido na URL. Fica depois dos marcadores, dentro do mapa: o
+ * MapContainer só os cria quando o Leaflet está pronto, depois dos efeitos de quem o usa.
+ */
+function AbrirBalao({ lugar, marcadores }) {
+  useEffect(() => {
+    if (lugar) marcadores.current[`${lugar.tipo}:${lugar.slug}`]?.openPopup()
+  }, [lugar, marcadores])
+  return null
+}
 
 export default function MapaInterativo({ locais, rotas = [] }) {
   const [filtro, setFiltro] = useState('todos')
@@ -37,6 +50,20 @@ export default function MapaInterativo({ locais, rotas = [] }) {
   const [aviso, setAviso] = useState('')
   const [localizando, setLocalizando] = useState(false)
   const [enquadramento, setEnquadramento] = useState(null)
+
+  // O componente só existe no cliente (ssr: false), mas a query pode chegar depois do mount.
+  const { query } = useRouter()
+  const lugar = useMemo(() => lerLugarDaQuery(query.lugar, locais), [query.lugar, locais])
+  const marcadores = useRef({})
+  useEffect(() => {
+    if (!lugar) return
+    const { latitude, longitude } = lugar
+    setFiltro('todos')
+    setEnquadramento([
+      [latitude - 0.05, longitude - 0.05],
+      [latitude + 0.05, longitude + 0.05],
+    ])
+  }, [lugar])
 
   // Traçado real de cada rota (uma linha por rota, juntando as etapas).
   useEffect(() => {
@@ -202,17 +229,30 @@ export default function MapaInterativo({ locais, rotas = [] }) {
           })}
 
         {visiveis.map((l) => (
-          <Marker key={`${l.tipo}:${l.slug}`} position={[l.latitude, l.longitude]} icon={iconeLugar(l.tipo)} title={l.nome} alt={l.nome}>
+          <Marker
+            key={`${l.tipo}:${l.slug}`}
+            ref={(m) => {
+              marcadores.current[`${l.tipo}:${l.slug}`] = m
+            }}
+            // Aparição e santuário dividem o mesmo ponto: o lugar pedido fica por cima.
+            zIndexOffset={l === lugar ? 500 : 0}
+            position={[l.latitude, l.longitude]}
+            icon={iconeLugar(l.tipo)}
+            title={l.nome}
+            alt={l.nome}
+          >
             <Popup>
               <strong className="font-serif text-base">{l.nome}</strong>
               {l.local && <span className="block mt-1 text-sm">{l.local}</span>}
               {l.quando && <span className="block text-sm">{l.quando}</span>}
-              <Link href={hrefLocal(l)} className="block mt-2 text-sm">
+              <Link href={hrefLugar(l)} className="block mt-2 text-sm">
                 Conhecer →
               </Link>
             </Popup>
           </Marker>
         ))}
+
+        <AbrirBalao lugar={lugar} marcadores={marcadores} />
 
         {posicao && (
           <Marker position={posicao} icon={iconeLugar('usuario', 24)} title="Você está aqui" alt="Você está aqui" zIndexOffset={1000}>
@@ -230,7 +270,7 @@ export default function MapaInterativo({ locais, rotas = [] }) {
             {maisProximos.map((l) => (
               <li key={`${l.tipo}:${l.slug}`} className="flex items-center justify-between gap-4 py-3">
                 <span className="min-w-0">
-                  <Link href={hrefLocal(l)} className="font-serif text-neutral-50 underline decoration-cosmic-gold/50 underline-offset-4 hover:text-cosmic-gold">
+                  <Link href={hrefLugar(l)} className="font-serif text-neutral-50 underline decoration-cosmic-gold/50 underline-offset-4 hover:text-cosmic-gold">
                     {l.nome}
                   </Link>
                   {l.local && <span className="block text-sm text-neutral-400">{l.local}</span>}
